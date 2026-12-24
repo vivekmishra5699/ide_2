@@ -20,6 +20,7 @@ cd "$(dirname "$0")/.."
 
 NAME="ide_2"
 VERSION="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
+COPYRIGHT="$(grep -m1 '^Copyright' LICENSE)"
 APP="target/release/$NAME.app"
 WORK="target/app-build"
 mkdir -p "$WORK" dist
@@ -85,7 +86,10 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 
-# Licence notices for the bundled icon fonts (Codicons: CC BY 4.0, Seti: MIT).
+# Licences: ide_2's own, every library linked in, and the bundled icon fonts
+# (Codicons: CC BY 4.0, Seti: MIT).
+cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
+python3 scripts/third-party-licenses.py "$APP/Contents/Resources/THIRD-PARTY-LICENSES.txt"
 cp crates/app/assets/icons/NOTICE.md "$APP/Contents/Resources/NOTICE.md"
 cp crates/app/assets/icons/LICENSE-codicons.txt "$APP/Contents/Resources/LICENSE-codicons.txt"
 
@@ -106,6 +110,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleVersion</key>                     <string>$VERSION</string>
     <key>LSApplicationCategoryType</key>           <string>public.app-category.developer-tools</string>
     <key>LSMinimumSystemVersion</key>              <string>$MACOSX_DEPLOYMENT_TARGET</string>
+    <key>NSHumanReadableCopyright</key>            <string>$COPYRIGHT</string>
     <key>NSHighResolutionCapable</key>             <true/>
     <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
     <key>NSPrincipalClass</key>                    <string>NSApplication</string>
@@ -196,7 +201,12 @@ What it uses from your Mac
 TXT
 fi
 rm -f "$DMG"
-hdiutil create -quiet -volname "$NAME $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG"
+# hdiutil sometimes fails with "Resource busy" on build machines; try again.
+for attempt in 1 2 3; do
+    hdiutil create -quiet -volname "$NAME $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" && break
+    [[ $attempt -lt 3 ]] || { echo "✗ could not make the disk image" >&2; exit 1; }
+    sleep 5
+done
 
 if [[ -n "${IDE2_SIGN_IDENTITY:-}" ]]; then
     codesign --force --sign "$IDE2_SIGN_IDENTITY" "$DMG"

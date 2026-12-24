@@ -1,0 +1,82 @@
+# Pushing a tag such as v0.2.0 builds ide_2 for Apple silicon and Intel and
+# publishes the disk image on the Releases page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      RUSTUP_TOOLCHAIN: "1.95.0"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the version in Cargo.toml
+        run: |
+          version="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but Cargo.toml says $version."
+            exit 1
+          fi
+          if ! grep -qxF "## Version $version" crates/app/help/whats-new.md; then
+            echo "::error::crates/app/help/whats-new.md has no '## Version $version' section."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Install Rust
+        run: >
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          --target aarch64-apple-darwin --target x86_64-apple-darwin
+
+      - name: Build the app and the disk image
+        run: |
+          cargo fetch --locked
+          scripts/build-app.sh
+
+      - name: Check the disk image
+        run: |
+          # The same file name every time, so that a link to the newest
+          # version never changes.
+          mv "dist/ide_2-$VERSION.dmg" dist/ide_2-mac.dmg
+          mount="$(mktemp -d)"
+          hdiutil attach -quiet -nobrowse -readonly -mountpoint "$mount" dist/ide_2-mac.dmg
+          app="$mount/ide_2.app"
+          codesign --verify --deep --strict "$app"
+          for program in ide2 ide2-exthost; do
+            archs="$(lipo -archs "$app/Contents/MacOS/$program")"
+            [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]
+          done
+          test "$("$app/Contents/MacOS/ide2" --version)" = "ide2 $VERSION"
+          # The Intel half runs here only when the machine has Rosetta.
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            test "$(arch -x86_64 "$app/Contents/MacOS/ide2" --version)" = "ide2 $VERSION"
+            echo "::notice::The Intel version starts."
+          else
+            echo "::notice::No Rosetta here, so the Intel version was not started."
+          fi
+          test -s "$app/Contents/Resources/THIRD-PARTY-LICENSES.txt"
+          hdiutil detach -quiet "$mount" || true
+          (cd dist && shasum -a 256 ide_2-mac.dmg | tee ide_2-mac.dmg.sha256)
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "**Download \`ide_2-mac.dmg\` below.** It runs on macOS 11 or later, on Apple silicon and Intel."
+            echo
+            echo "Drag ide_2 into Applications and open it. macOS says it can't verify the app, because it isn't signed with an Apple developer certificate. Click **Done**, then open **System Settings › Privacy & Security** and click **Open Anyway**. You only do this once."
+            echo
+            echo "## What's new"
+            awk -v head="## Version $VERSION" '$0 == head {on = 1; next} /^## / {on = 0} on' crates/app/help/whats-new.md
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/ide_2-mac.dmg dist/ide_2-mac.dmg.sha256 \
+            --verify-tag --title "ide_2 $VERSION" --notes-file notes.md

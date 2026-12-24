@@ -158,7 +158,17 @@ Debugging is well tested for Python, Node.js, TypeScript and Dart. Rust, Go, C a
 
 ## Install
 
-There is no download yet, so you build it yourself.
+**[Download ide_2 for Mac](https://github.com/vivekmishra5699/ide_2/releases/latest/download/ide_2-mac.dmg)** (macOS 11 or later, Apple silicon and Intel)
+
+1. Open the disk image and drag ide_2 into **Applications**.
+2. Open ide_2. macOS says it can't verify the app, because it isn't signed with an Apple developer certificate. Click **Done**.
+3. Open **System Settings › Privacy & Security**, scroll down to the message about ide_2 and click **Open Anyway**. You only do this once.
+
+Older versions and release notes are on the [Releases page](https://github.com/vivekmishra5699/ide_2/releases). ide_2 doesn't update itself, so check there for new ones.
+
+**Optional tools.** The Claude panel needs [Claude Code](https://claude.com/claude-code), installed and signed in. Many language servers need Node.js. **Help › Setup Check** shows what is missing and can install most of it.
+
+### Build it yourself
 
 **You need**
 
@@ -176,15 +186,23 @@ scripts/build-app.sh --native
 
 This makes `target/release/ide_2.app` and a disk image in `dist/`. Without `--native`, the script builds one app for both Apple silicon and Intel, which takes longer.
 
-The app isn't signed with an Apple developer certificate. If you send it to another Mac, macOS blocks it the first time: open **System Settings › Privacy & Security** and choose **Open Anyway**.
-
 **Or run it straight from the source**
 
 ```sh
 cargo run --release -p ide-app -- path/to/your/project
 ```
 
-**Optional tools.** The Claude panel needs [Claude Code](https://claude.com/claude-code), installed and signed in. Many language servers need Node.js. **Help › Setup Check** shows what is missing and can install most of it.
+### Publish a new version
+
+1. Change `version` in `Cargo.toml`, run `cargo check` so that `Cargo.lock` follows, and describe the changes under `## Version X.Y.Z` in `crates/app/help/whats-new.md`.
+2. Commit, then push a tag with the same number:
+
+   ```sh
+   git tag v0.2.0
+   git push origin main v0.2.0
+   ```
+
+GitHub then builds the disk image and publishes it on the Releases page. The download link above always points to the newest version.
 
 ## Shortcuts
 
@@ -257,4 +275,4 @@ The scripts in `qa/` go further: they open the real app in an invisible window, 
 
 Copyright (c) 2026 Vivek Mishra
 
-ide_2 is released under the [MIT License](LICENSE). You can use, change and share it, as long as you keep the copyright notice above and the licence text with it. The icon fonts have their own licences, listed in [NOTICE.md](crates/app/assets/icons/NOTICE.md).
+ide_2 is released under the [MIT License](LICENSE). You can use, change and share it, as long as you keep the copyright notice above and the licence text with it. The icon fonts have their own licences, listed in [NOTICE.md](crates/app/assets/icons/NOTICE.md). The app also contains the licences of every library it uses, in `THIRD-PARTY-LICENSES.txt`.
