@@ -1,0 +1,35 @@
+# Two conversations and the debugger (stub CLI, tagged request ids): the
+# first starts loop.py with debug_start (it never stops: the call waits);
+# the user switches to a second one, which asks debug_status (it may: it is
+# on screen) and then has its own turn stopped. The first one's waiting call
+# is not answered "the user stopped Claude's turn" (waits=["Start#1"] stays);
+# back in the first, Stop answers it there and the "Claude" chips go.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+cmd ToggleChat
+wait 1500
+cmd chatsend:[[ide debug_start {"file":"loop.py","timeout":120}]] start it
+wait 4000
+dump
+cmd threads:new
+wait 300
+cmd chatsend:[[ide debug_status {}]] how is it going
+wait 2000
+dump
+cmd chatsend:[[slow 8]] a long turn of the second
+wait 1200
+clickzone ChatStop
+wait 1000
+dump
+shot @OUT@/switch_second_stopped.png
+cmd threads:switch:0
+wait 500
+clickzone ChatStop
+wait 1500
+dump
+shot @OUT@/switch_first_stopped.png
+key shift+f5
+wait 1500
+dump
+quit

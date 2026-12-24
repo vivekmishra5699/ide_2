@@ -1,0 +1,41 @@
+# didChange stays exact through bursts of mixed multi-byte edits (rope-based
+# change ranges, lsp_sync.rs): pyright's diagnostics for undefined names land
+# on the right line and column. Run with LSP=1 on a folder holding
+#   t.py = "def f():\n    return 1\n\n\ndef g():\n    return 2\n"
+# (`commit` drops the leading spaces, so the lines land unindented.)
+# Expected STATE diag lines, 1-based line, char columns (verified identical
+# to the build before this change, and to the BUF lines):
+#   step 1: "nope1" 2:12-2:17
+#   step 2: "nope2" 2:12-2:17, "nope1" 4:12-4:17
+#   step 3: "nope3" 2:10-2:15 (x = "😀" + nope3), "nope1" 4:12-4:17
+wait 800
+cmd open:t.py
+wait 9000
+cmd goto:2:0
+commit     a = "é😀日" + nope1
+key enter
+wait 4000
+dump
+# A burst: two lines above with emoji, a deletion inside one, an edit after.
+cmd goto:1:0
+commit # 😀😀 é
+key enter
+commit b = "日本😀" + nope2
+key enter
+cmd goto:1:2
+key delete
+key delete
+commit 🙂
+wait 4000
+dump
+# Remove the second added line, add a name in g() after more emoji.
+cmd goto:2:0
+key shift+down
+key backspace
+cmd goto:6:4
+commit x = "😀" + nope3 
+key enter
+wait 4000
+dump
+buf 1 9
+quit

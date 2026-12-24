@@ -1,0 +1,20 @@
+# Typing in a 20,000-line file with a profile loaded (~130 notes). The
+# frame times (perf[typing]) do not include the per-keystroke work of
+# moving the notes with the text: that is `STATE profile-perf: note syncs=`
+# (the first sync hashes the whole file; each keystroke after it re-hashes
+# only the lines it touched). Run with IDE2_PERF=1.
+wait 1200
+cmd open:big20k.py
+wait 500
+cmd RunWithProfiler
+wait 9000
+cmd goto:976:0
+cmd line:960
+wait 300
+cmd perf:reset
+cmd bench:type80
+wait 7000
+cmd perf:report:with-profile
+dump
+shot @OUT@/perf_20k.png
+quit

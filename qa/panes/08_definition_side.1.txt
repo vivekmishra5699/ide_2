@@ -1,0 +1,29 @@
+# Open Definition to the Side: the definition opens in the pane to the
+# right (made when there is none, reused when there is), the caret's pane
+# keeps its file; the left pane's problem squiggle and inline problem are
+# drawn while it has no focus.
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd goto:10:14
+cmd OpenDefinitionToSide
+wait 3000
+dump
+cmd FocusGroupLeft
+cmd goto:9:24
+cmd OpenDefinitionToSide
+wait 3000
+dump
+shot $OUT/shots/08_definition_side.png
+# cmd-alt-click on `Circle` (line 4) from the left pane (x includes the
+# run-mark slot the tests track added to the gutter: +14 px).
+cmd FocusGroupLeft
+click 614 162 cmd alt
+wait 3000
+dump
+# Two places (the class and its constructor): the first, from the picker.
+key enter
+wait 600
+dump
+shot $OUT/shots/08_cmd_alt_click.png
+quit

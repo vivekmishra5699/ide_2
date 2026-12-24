@@ -1,0 +1,24 @@
+wait 2000
+cmd StructuralSearch
+wait 300
+cmd ssr:pattern:$A.unwrap()
+wait 4000
+dump
+cmd ssr:pattern:let $X = $Y;
+wait 4000
+dump
+cmd ssr:pattern:if let Some($X) = $E { $$$B }
+wait 4000
+dump
+cmd ssr:pattern:$A.unwrap()
+cmd ssr:rel:notinside
+cmd ssr:constraint:fn $F($$$P) { $$$B }
+wait 4000
+dump
+cmd ssr:constraint:
+cmd ssr:pattern:$X.clone()
+cmd ssr:replace:$X.to_owned()
+wait 4000
+dump
+shot $OUT/shots/20_perf_crates.png
+quit

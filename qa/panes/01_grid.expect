@@ -1,0 +1,13 @@
+# 2x2: two columns, each split top / bottom.
+1 STATE panes: n=4 focused=3 zoom=- tree=row\(0.50: col\(0.50: 0, 3\), col\(0.50: 1, 2\)\)
+1 STATE pane 0: rect=284,28,842,452 tabs=2 shows=alpha.conf
+1 STATE pane 3: rect=284,452,842,876 tabs=2 shows=delta.conf
+1 STATE pane 1: rect=842,28,1400,452 tabs=2 shows=beta.conf
+1 STATE pane 2: rect=842,452,1400,876 tabs=2 shows=gamma.conf
+1 STATE panedividers: v@842 h@452 h@452
+# Each pane got its own typing (the click put the caret on line 2).
+1 STATE tabstrip: g0\[untitled alpha.conf\*\] g1\[alpha.conf\* beta.conf\*\] g2\[beta.conf\* gamma.conf\*\] g3\[alpha.conf\* >delta.conf\*\]
+1 BUF     2 \| A0server
+1 BUF     2 \| B1beta line 1
+1 BUF     2 \| G2gamma line 1
+1 BUF     2 \| D3delta line 1

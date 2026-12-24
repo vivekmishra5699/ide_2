@@ -1,0 +1,40 @@
+wait 1200
+cmd open:web/app.js
+wait 400
+drag 284 500 600 500
+wait 200
+key cmd+alt+shift+f
+wait 300
+text fetch($$$ARGS)
+wait 900
+dump
+clickzone Ssr(Focus(Constraint))
+text try { $$$B } catch ($E) { $$$C }
+wait 900
+dump
+shot $OUT/shots/04_not_inside_try.png
+clickzone Ssr(Relation(0))
+wait 900
+dump
+shot $OUT/shots/05_inside_try.png
+clickzone Ssr(Relation(1))
+wait 900
+clickzone Ssr(Focus(Replace))
+text safeFetch($$$ARGS)
+wait 300
+dump
+move 300 400
+shot $OUT/shots/06_preview_constraint.png
+clickzone Ssr(Apply(0, 0))
+wait 900
+dump
+buf 13 17
+shot $OUT/shots/07_after_apply_one.png
+cmd Undo
+wait 300
+buf 13 17
+dump
+clickzone Ssr(Apply(0, 0))
+wait 900
+dump
+quit

@@ -1,0 +1,24 @@
+wait 1500
+cmd FocusSourceControl
+wait 300
+clickzone AiMessage
+wait 500
+dump
+shot $OUT/shots/06a-streaming.png
+wait 1800
+dump
+shot $OUT/shots/06b-written.png
+clickzone GitFocusCommit
+key cmd+a
+key backspace
+clickzone AiMessage
+wait 450
+clickzone AiMessage
+wait 1200
+dump
+clickzone AiMessage
+wait 2500
+clickzone GitCommit
+wait 2500
+dump
+quit

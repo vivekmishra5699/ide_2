@@ -1,0 +1,29 @@
+# The user's own debug session is theirs: Claude's debug_start refuses to
+# stop it (and says what it can do instead); the other tools work on it.
+wait 1500
+cmd open:crash.py
+cmd FocusDebug
+wait 500
+cmd goto:9:1
+key f9
+key f5
+wait 4000
+dump
+cmd idetool:debug_start:{"file":"billing.py"}
+wait 500
+cmd idetool:debug_status:{}
+wait 300
+cmd idetool:debug_variables:{}
+wait 1000
+cmd idetool:debug_evaluate:{"expression":"n.upper()"}
+wait 1000
+dump
+shot @OUT@/user_session_kept.png
+key shift+f5
+wait 1500
+cmd idetool:debug_start:{"file":"billing.py"}
+wait 4000
+dump
+cmd idetool:debug_stop:{}
+wait 1000
+quit

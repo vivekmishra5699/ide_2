@@ -1,0 +1,36 @@
+# (qa2-nav) The debugger in a pane tree. Paused in hover.py at line 7; a
+# split puts loop.py in a focused right pane, hover.py stays in the left
+# (unfocused) one.
+# * The pointer resting on `size` (line 5) in the LEFT pane shows its value
+#   without focusing that pane: `STATE dbg hover=Some("pane0:size@5:5=12
+#   (int)")`, the focus still on group 1 (before the fix: no value, the
+#   hover only measured the focused pane), drawn under `size` in the left
+#   pane (`19_hover_unfocused.png`; before: clamped into the focused pane).
+# * 2×2 panes, the lower left focused: the floating toolbar sits on that
+#   pane's breadcrumb row (`19_toolbar_2x2.png`; before: always on the top
+#   row, over the upper pane's breadcrumbs).
+wait 1500
+cmd open:hover.py
+wait 3000
+cmd dbg:add:7
+key f5
+wait 6000
+cmd SplitEditor
+wait 500
+cmd open:loop.py
+wait 1000
+dump
+cmd dbg:hoverpane:0:5:6
+wait 1500
+dump
+shot @OUT@/19_hover_unfocused.png
+cmd SplitEditorDown
+wait 400
+cmd FocusGroupLeft
+cmd SplitEditorDown
+wait 600
+dump
+shot @OUT@/19_toolbar_2x2.png
+key shift+f5
+wait 1500
+quit

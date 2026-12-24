@@ -1,0 +1,57 @@
+wait 1500
+# 1. An uncaught exception pauses the program; the report names it.
+cmd idetool:debug_start:{"file":"crash.py"}
+wait 5000
+shot @OUT@/edge_exception.png
+cmd idetool:debug_evaluate:{"expression":"sorted(table)"}
+wait 800
+# 2. A second debug_start while a session is live replaces it.
+cmd idetool:debug_set_breakpoints:{"file":"billing.py","lines":[36],"condition":"inv.customer == 'carol'"}
+wait 300
+cmd idetool:debug_set_breakpoints:{"file":"billing.py","lines":[46],"log_message":"customer={customer}"}
+wait 300
+cmd idetool:debug_start:{"file":"billing.py"}
+wait 5000
+# 3. The condition held only for carol; the logpoints printed.
+cmd idetool:debug_evaluate:{"expression":"inv.customer"}
+wait 800
+cmd idetool:debug_output:{}
+cmd idetool:debug_list:{}
+cmd idetool:debug_clear_breakpoints:{"file":"billing.py","lines":[46]}
+cmd idetool:debug_continue:{}
+wait 3000
+# 4. No breakpoints: continue waits for the timeout; the program keeps running.
+cmd idetool:debug_start:{"file":"loop.py","timeout":3}
+wait 4500
+cmd idetool:debug_status:{}
+# 5. Two calls at once: a continue waiting, then pause; both answered by the stop.
+cmd idetool:debug_continue:{"timeout":20}
+wait 1500
+cmd idetool:debug_pause:{}
+wait 2500
+dump
+# 6. Parallel inspections while paused.
+cmd idetool:debug_variables:{}
+cmd idetool:debug_evaluate:{"expression":"count * 2"}
+cmd idetool:debug_stack_trace:{}
+wait 1500
+# 7. Stepping while running is refused; the user stops the session while continue waits.
+cmd idetool:debug_continue:{"timeout":30}
+wait 800
+cmd idetool:debug_step:{}
+wait 300
+cmd DebugStop
+wait 2500
+# 8. The program exits while continue waits.
+cmd idetool:debug_start:{"file":"billing.py","stop_on_entry":true}
+wait 5000
+cmd idetool:debug_clear_breakpoints:{}
+cmd idetool:debug_continue:{}
+wait 4000
+# 9. debug_stop ends a running program.
+cmd idetool:debug_start:{"file":"loop.py","timeout":2}
+wait 3000
+cmd idetool:debug_stop:{}
+wait 1500
+dump
+quit

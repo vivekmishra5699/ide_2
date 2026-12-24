@@ -1,0 +1,41 @@
+# (qa2-nav) An extension's key binding in the keymap: qa.looper binds ⌃⌥⇧L
+# to `looper.hello` (prints HELLO in its channel).
+# Run: EXTS=qa/exthost/fixtures qa/exthost/run.sh 12_ext_keybindings.txt OUT qa.looper
+# 1. ⌃⌥⇧L in the editor runs it (`host-channel "Looper" … last="HELLO"`).
+# 2. The Keyboard Shortcuts editor lists it (`STATE keymap-row: looper.hello
+#    | … | Extension`); ⌘⌫ removes it (keybindings.json gets
+#    `-looper.hello`, `KEYFILE`).
+# 3. After Restart Extension Host the row is still gone and ⌃⌥⇧L does
+#    nothing (the channel's last line stays READY: the host's new channel).
+wait 2500
+cmd open:src/lint.js
+wait 3000
+key ctrl+alt+shift+l
+wait 600
+cmd surface:channel:Looper
+dump
+cmd keymap:editor:open
+cmd keymap:editor:search:looper
+wait 400
+dump
+cmd keymap:editor:select:looper.hello
+key cmd+backspace
+wait 600
+dump
+cmd keymap:file
+cmd keymap:editor:close
+wait 300
+cmd RestartExtensionHost
+wait 5000
+cmd keymap:editor:open
+cmd keymap:editor:search:looper
+wait 400
+dump
+cmd keymap:editor:close
+wait 300
+cmd open:src/lint.js
+key ctrl+alt+shift+l
+wait 800
+cmd surface:channel:Looper
+dump
+quit

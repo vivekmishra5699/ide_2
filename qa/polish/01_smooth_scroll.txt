@@ -1,0 +1,47 @@
+# Smooth scrolling: Page Down glides (starts, runs ~120 ms at the display's
+# rate, ends exactly on the target, then nothing is drawn); a long go-to
+# glides only at the end; a mouse click mid-glide lands on what is shown;
+# trackpad scrolling is not animated. Run with POLISH_ENV='IDE2_SCROLL_TRACE=1 IDE2_PERF=1'.
+cmd polish:smooth:on
+cmd open:src/long.py
+wait 1200
+click 600 300
+wait 200
+cmd perf:reset
+key pagedown
+wait 40
+dump
+wait 400
+dump
+cmd perf:report:pagedown
+# Idle afterwards: no frames.
+cmd perf:reset
+wait 1500
+cmd perf:report:idle_after
+# Go to line 2500 (Ctrl+G): only the last half screen glides.
+key ctrl+g
+wait 200
+text 2500
+key enter
+wait 400
+dump
+# Page Up twice quickly: the second retargets mid-glide.
+key pageup
+wait 30
+key pageup
+wait 400
+dump
+# The function to drive another view: glide to row 100.
+cmd polish:scrollto:100
+wait 400
+dump
+# Trackpad pixels: no glide (started count stays).
+scroll 700 400 -120
+wait 300
+dump
+# Smooth scrolling off: Page Down jumps.
+cmd polish:smooth:off
+key pagedown
+wait 300
+dump
+quit

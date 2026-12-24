@@ -1,0 +1,32 @@
+cmd focus:off
+wait 800
+cmd open:src/App.tsx
+wait 8000
+wait 20000
+cmd ToggleProblems
+wait 6000
+wait 20000
+cmd ToggleProblems
+cmd ShowResourceMeter
+wait 6000
+wait 20000
+cmd ShowResourceMeter
+cmd ToggleTimeline
+wait 6000
+wait 20000
+cmd ToggleTimeline
+cmd ToggleTerminal
+wait 6000
+wait 20000
+cmd ToggleTerminal
+cmd SplitEditor
+wait 6000
+wait 20000
+cmd JoinEditorGroups
+cmd FocusSearch
+text useState
+key enter
+wait 6000
+wait 20000
+dump
+quit

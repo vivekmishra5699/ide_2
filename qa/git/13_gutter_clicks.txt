@@ -1,0 +1,30 @@
+# Post-merge QA: the gutter is shared by breakpoints (debug track: a click
+# in the gutter toggles one, a right-click opens its menu) and git change
+# markers (git track: a click on the marker expands the change). A click
+# does exactly one of the two, and both stay reachable.
+# Changes (04's setup): line 2 added, line 15 modified, a deletion at 38.
+# Rows: line N at y = 102 + (N-1)*20 (1400x900, nothing folded).
+wait 1500
+cmd open:app.py
+wait 500
+cmd line:1
+wait 300
+# The breakpoint column of line 15 (a changed line): a breakpoint, no block.
+click 292 382
+wait 200
+dump
+# The change marker of line 15: the block opens, the breakpoint stays.
+clickzone HunkToggle(13)
+wait 200
+dump
+shot $OUT/shots/13-marker-and-breakpoint.png
+# Close it (✕ on the block), then a right-click in the gutter: the
+# breakpoint menu, no block.
+clickzone Hunk(13, Close)
+wait 200
+rclick 292 402
+wait 200
+dump
+shot $OUT/shots/13-gutter-menu.png
+key escape
+quit

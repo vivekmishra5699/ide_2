@@ -1,0 +1,58 @@
+wait 1200
+cmd StructuralSearch
+wait 300
+text console.log($MSG
+wait 700
+dump
+shot $OUT/shots/11_pattern_error.png
+text )
+wait 700
+clickzone Ssr(Focus(Replace))
+text log($MESSAGE)
+wait 300
+dump
+shot $OUT/shots/12_template_error.png
+key cmd+a
+key backspace
+clickzone Ssr(Focus(Pattern))
+key cmd+a
+key backspace
+wait 600
+dump
+clickzone Ssr(Example(4))
+wait 900
+dump
+shot $OUT/shots/13_example_python.png
+clickzone Ssr(Focus(Replace))
+key cmd+a
+key backspace
+clickzone Ssr(Focus(Pattern))
+key cmd+a
+key backspace
+text def $F($$$P):
+key shift+enter
+text $$$BODY
+wait 900
+dump
+shot $OUT/shots/14_python_unindented_error.png
+key home
+key space
+key space
+key space
+key space
+wait 900
+dump
+shot $OUT/shots/15_multiline_python.png
+key cmd+a
+key backspace
+text $A.unwrap()
+wait 900
+dump
+clickzone Ssr(Lang(Some(Rust)))
+wait 800
+clickzone Ssr(Focus(Replace))
+text $A?
+wait 300
+dump
+shot $OUT/shots/16_rust_lang_chip.png
+quit

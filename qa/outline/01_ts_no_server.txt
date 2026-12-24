@@ -1,0 +1,45 @@
+wait 1200
+cmd open:src/shapes.ts
+wait 1500
+dump
+cmd FocusOutline
+wait 600
+dump
+shot $OUT/shots/01_panel.png
+key down
+key down
+key down
+wait 300
+dump
+key escape
+key ctrl+g
+text 34
+key enter
+wait 400
+dump
+shot $OUT/shots/01_follow.png
+cmd FocusOutline
+text sca
+wait 300
+dump
+shot $OUT/shots/01_filter.png
+key enter
+wait 300
+dump
+cmd outline:filter:
+cmd outline:sort:name
+wait 300
+dump
+cmd outline:sort:kind
+wait 300
+dump
+shot $OUT/shots/01_sort_kind.png
+cmd outline:sort:position
+clickzone Outline(CollapseAll)
+wait 300
+dump
+shot $OUT/shots/01_collapsed.png
+clickzone Outline(Twisty(5))
+wait 300
+dump
+quit

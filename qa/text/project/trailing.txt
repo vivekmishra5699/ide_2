@@ -1,0 +1,4 @@
+trailing spaces   
+	then a tab	
+none here
+  two lead  

@@ -1,0 +1,76 @@
+# Highlighting stays exact through edits (rope-fed incremental parse):
+# compares the colours on screen with a fresh parse after each step
+# (`STATE hlcheck: … mismatches=0`). Run: qa/perf/run.sh qa/perf/scenarios/highlight_edits.txt PROJ OUT
+# with IN=<gen.py files dir>. Screenshots in OUT.
+wait 800
+cmd open:@IN@/rust_20k.rs
+wait 2500
+cmd line:10000
+wait 500
+cmd perfh:hlcheck
+# Open a block comment above the visible code: everything below turns comment.
+cmd goto:9995:0
+text /*
+wait 1500
+cmd perfh:hlcheck
+shot @OUT@/hl_comment_open.png
+# Close it a few lines further down.
+cmd goto:10003:0
+text */
+wait 1500
+cmd perfh:hlcheck
+shot @OUT@/hl_comment_closed.png
+# A string opened and closed, multi-byte text, a newline burst.
+cmd goto:10010:4
+text let s = "é日本 😀 x";
+key enter
+text let t = 'q';
+wait 1500
+cmd perfh:hlcheck
+# Undo everything typed, then redo it.
+key cmd+z
+key cmd+z
+key cmd+z
+key cmd+z
+key cmd+z
+key cmd+z
+wait 1500
+cmd perfh:hlcheck
+key cmd+shift+z
+key cmd+shift+z
+key cmd+shift+z
+wait 1500
+cmd perfh:hlcheck
+# 200 cursors typing a keyword-changing prefix.
+cmd goto:10004:0
+cmd perfh:cursors:200
+text pub 
+wait 1500
+cmd perfh:hlcheck
+key escape
+# Paste 10,000 lines, undo it.
+cmd perfh:paste:@IN@/paste10k.txt
+wait 2500
+cmd perfh:hlcheck
+key cmd+z
+wait 2500
+cmd perfh:hlcheck
+# Select all + indent, undo (the stretched-tree path).
+key cmd+a
+key cmd+]
+wait 2500
+cmd line:10000
+wait 1500
+cmd perfh:hlcheck
+key cmd+z
+wait 2500
+cmd line:10000
+wait 1500
+cmd perfh:hlcheck
+shot @OUT@/hl_after_indent_undo.png
+# A minified file: long lines are coloured at their start only.
+cmd open:@IN@/minified.js
+wait 2500
+cmd perfh:hlcheck
+shot @OUT@/hl_minified.png
+quit

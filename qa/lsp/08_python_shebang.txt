@@ -1,0 +1,18 @@
+wait 1500
+cmd open:app.py
+wait 6000
+cmd goto:9:2
+wait 1500
+dump
+shot $OUT/shots/08_py_highlights.png
+cmd open:tool
+wait 4000
+dump
+shot $OUT/shots/08_shebang.png
+key cmd+t
+text Dog
+wait 2500
+dump
+shot $OUT/shots/08_py_ws_symbols.png
+key escape
+quit

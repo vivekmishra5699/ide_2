@@ -1,0 +1,24 @@
+wait 1500
+cmd open:app.py
+wait 6000
+dump
+cmd goto:5:11
+key ctrl+f12
+wait 2500
+dump
+cmd open:app.py
+cmd goto:5:11
+key f12
+wait 2500
+dump
+cmd open:app.py
+cmd goto:9:2
+key cmd+shift+f12
+wait 2500
+dump
+cmd open:app.py
+cmd goto:10:15
+key cmd+f12
+wait 1500
+dump
+quit

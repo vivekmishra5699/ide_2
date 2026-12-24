@@ -1,0 +1,41 @@
+wait 1500
+cmd open:src/main.ts
+wait 7000
+dump
+cmd goto:12:8
+wait 400
+dump
+shot $OUT/shots/01_inline_status.png
+cmd lsp:hover:12:8
+wait 2500
+dump
+shot $OUT/shots/01_hover.png
+clickzone Lsp(CopyDiagnostic(0))
+wait 300
+dump
+cmd lsp:hover:13:3
+wait 2500
+dump
+shot $OUT/shots/01_hover_missing.png
+move 420 322
+wait 1800
+dump
+move 425 340
+move 470 362
+wait 900
+dump
+move 700 700
+wait 300
+dump
+clickzone Lsp(DiagnosticMessage)
+wait 1500
+dump
+cmd lsp:inline:all
+cmd goto:1:0
+wait 400
+shot $OUT/shots/01_inline_all.png
+dump
+cmd lsp:inline:off
+wait 300
+dump
+quit

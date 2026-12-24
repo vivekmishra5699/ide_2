@@ -1,0 +1,56 @@
+wait 1500
+key cmd+shift+f
+wait 200
+cmd search:regex
+cmd search:query:REPL
+cmd search:replace:R1\nR2
+wait 900
+clickzone Search(ReplaceAll)
+wait 300
+clickzone Search(ConfirmReplace)
+wait 1200
+key escape
+cmd open:crlf/lib.ts
+wait 5000
+cmd goto:1:17
+cmd RenameSymbol
+wait 400
+key cmd+a
+text newName
+key enter
+wait 2500
+buf 1 1
+cmd open:crlf/fmt.ts
+wait 1500
+cmd FormatDocument
+wait 1500
+buf 1 3
+key cmd+s
+wait 300
+cmd open:crlf/stage.txt
+cmd goto:1:0
+text A
+cmd goto:3:0
+text C
+key cmd+s
+wait 2000
+cmd goto:1:0
+cmd GitStageHunk
+wait 2000
+dump
+cmd open:crlf/tl.txt
+cmd goto:1:0
+text changed 
+key cmd+s
+wait 1500
+cmd ToggleTimeline
+wait 500
+cmd timeline:before:-1
+wait 300
+cmd timeline:restorefile:crlf/tl.txt
+wait 800
+clickzone Timeline(ConfirmYes)
+wait 1500
+cmd timeline:cat:crlf/tl.txt
+dump
+quit

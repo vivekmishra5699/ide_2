@@ -1,0 +1,42 @@
+# (post-merge QA) Smooth scrolling in diff tabs (they scroll their own
+# rows; the editor glide left them alone and drew frames with no motion):
+# ⌥F5 to a far change and a wheel notch glide (`SCROLLANIM … diff=`) and
+# end exactly on the target (`SCROLLANIM end diff=… top=N`, `STATE diff:
+# top=N`), then nothing is drawn; a trackpad scroll does not glide; the
+# Project Diff glides too; a split diff tab glides in its own pane.
+cmd polish:smooth:on
+wait 1500
+cmd open:big.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+dump
+key alt+f5
+wait 30
+key alt+f5
+wait 30
+key alt+f5
+wait 600
+dump
+cmd perf:reset
+wait 1200
+cmd perf:report:idle-after-glide
+wheel 900 400 -3
+wait 600
+dump
+scroll 900 400 -200
+wait 600
+dump
+cmd SplitEditor
+wait 600
+wheel 1200 400 -3
+wait 600
+dump
+cmd JoinEditorGroups
+wait 300
+cmd GitOpenProjectDiff
+wait 2500
+wheel 900 400 -3
+wait 600
+dump
+quit

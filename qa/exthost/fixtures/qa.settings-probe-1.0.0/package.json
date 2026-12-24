@@ -1,0 +1,24 @@
+{
+  "name": "settings-probe",
+  "publisher": "qa",
+  "displayName": "Settings Probe",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "probe.report", "title": "Probe: Report" },
+      { "command": "probe.write", "title": "Probe: Write" },
+      { "command": "probe.secret", "title": "Probe: Secret" }
+    ],
+    "configuration": {
+      "title": "Probe",
+      "properties": {
+        "probe.color": { "type": "string", "default": "red" },
+        "probe.size": { "type": "number", "default": 1 },
+        "probe.binaryPath": { "type": "string", "default": "" }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Leftovers: the status bar counts the workspace's problems (bad.py's error
+# while long.py is in front); completion stays shut in a line comment typed
+# in one burst; ⌘K clears the focused terminal; a quoted path with spaces
+# is a link; search rows end in "…"; an expanded hunk stops at the minimap.
+cmd open:src/bad.py
+wait 4000
+cmd open:src/long.py
+wait 1500
+dump
+shot $OUT/shots/statusbar_totals.png
+# A comment typed faster than the highlighter.
+key cmd+down
+key enter
+text x = 1  # pri
+wait 1500
+dump
+key cmd+z
+key cmd+z
+key cmd+z
+# The terminal.
+cmd ToggleTerminal
+wait 2500
+cmd term:print:echo polish-marker\n
+wait 800
+term
+key cmd+k
+wait 800
+term
+cmd term:print:echo "'src/my dir/file.py:2'"\n
+wait 800
+cmd term:links
+cmd term:clicktext:'src/my dir
+wait 600
+dump
+cmd ToggleTerminal
+# Search rows with an ellipsis.
+cmd FindInFiles
+wait 300
+text value = value * 1
+wait 1500
+shot $OUT/shots/search_ellipsis.png
+key esc
+# An expanded hunk next to the minimap.
+cmd ToggleTerminal
+cmd open:src/long.py
+wait 300
+click 700 300
+cmd line:5
+key end
+text  + 99
+key cmd+s
+wait 1500
+cmd GitToggleHunk
+wait 600
+shot $OUT/shots/hunk_minimap.png
+quit

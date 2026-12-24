@@ -1,0 +1,15 @@
+# Debug Test at Cursor (Python, debugpy): a breakpoint on line 9 inside
+# test_add; ⌃⇧⌘T with the caret in test_add starts unittest under the
+# debugger and stops there with total = 5.
+wait 1500
+cmd open:pyapp/test_unit.py
+wait 1000
+cmd dbg:add:9
+cmd goto:8:9
+key ctrl+cmd+shift+t
+wait 9000
+dump
+shot $OUT/shots/04_debug_python.png
+key shift+f5
+wait 800
+quit

@@ -1,0 +1,40 @@
+wait 1200
+cmd open:py/app.py
+wait 1000
+key ctrl+g
+text 30
+key enter
+cmd SplitEditor
+wait 500
+cmd open:rs/main.rs
+wait 1200
+key ctrl+g
+text 18
+key enter
+wait 300
+zones
+dump
+shot $OUT/shots/08_two_panes.png
+click 545 76
+wait 300
+dump
+shot $OUT/shots/08_left_menu.png
+key up
+key enter
+wait 300
+dump
+click 1096 76
+wait 300
+dump
+shot $OUT/shots/08_right_menu.png
+key up
+key enter
+wait 300
+dump
+rclick 1096 76
+wait 200
+click 908 76
+wait 300
+dump
+key escape
+quit

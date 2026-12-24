@@ -1,0 +1,7 @@
+{
+  "name": "exthost-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": { "eslint": "^10.4.1", "tailwindcss": "^4.0.0" }
+}

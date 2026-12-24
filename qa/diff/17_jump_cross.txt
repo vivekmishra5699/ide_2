@@ -1,0 +1,56 @@
+# (post-merge QA) Jump labels (⌥⌘J + d) where other tracks draw: an
+# expanded change in the unfocused left pane (labels below it were a row
+# too high), the blame column (labels landed in it, 230 px left of the
+# text), a work-tree diff tab (labels used the editor's rows: the wrong
+# rows and the old side's x), CJK text in a narrow pane.
+# Screenshots show the labels on the d's; `STATE jump` the places.
+wait 1500
+cmd open:app.py
+wait 300
+cmd goto:4:0
+key cmd+'
+wait 300
+cmd SplitEditor
+wait 600
+cmd goto:30:0
+wait 300
+key cmd+alt+j
+text d
+wait 300
+dump
+shot $OUT/shots/17a-unfocused-block.png
+key escape
+cmd panes:focus:0
+cmd ToggleBlameColumn
+wait 1500
+key cmd+alt+j
+text d
+wait 300
+dump
+shot $OUT/shots/17b-blame.png
+key escape
+cmd ToggleBlameColumn
+wait 300
+cmd GitOpenChanges
+wait 1500
+key cmd+alt+j
+text d
+wait 300
+dump
+shot $OUT/shots/17c-diff.png
+# `s` labels the nearest place in the diff tab (`a` is not a label: "da"
+# narrows instead): the caret goes there (new line 5, column 6).
+key s
+wait 300
+dump
+cmd panes:focus:1
+cmd open:wide.txt
+cmd panes:dragdiv:0:1000
+wait 600
+key cmd+alt+j
+text d
+wait 300
+dump
+shot $OUT/shots/17d-wrap-cjk.png
+key escape
+quit

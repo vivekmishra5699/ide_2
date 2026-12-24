@@ -1,0 +1,24 @@
+1 STATE tabstrip: g0\[untitled >preview:alpha.conf\]
+# beta replaces alpha in the same tab.
+1 STATE tabstrip: g0\[untitled >preview:beta.conf\]
+1 !STATE tabstrip: g0\[untitled alpha.conf
+# Double-click on the tab keeps it.
+1 STATE tabstrip: g0\[untitled >beta.conf\]
+1 STATE tabstrip: g0\[untitled beta.conf >preview:gamma.conf\]
+# Typing keeps it.
+1 STATE tabstrip: g0\[untitled beta.conf >gamma.conf\*\]
+# Saving keeps it.
+1 STATE tabstrip: g0\[untitled beta.conf gamma.conf\* >delta.conf\]
+1 STATE tabstrip: g0\[untitled beta.conf gamma.conf\* delta.conf >preview:notes.conf\]
+# Dragging keeps it (and moves it one place left).
+1 STATE tabstrip: g0\[untitled beta.conf gamma.conf\* >notes.conf delta.conf\]
+# A double-click in the explorer: a kept tab at once.
+1 SCRIPT dclick 150 200
+1 STATE tabstrip: g0\[untitled beta.conf gamma.conf\* delta.conf >notes.conf\]
+# Search result: alpha as a preview, at the match.
+1 STATE tabstrip: g0\[.*>preview:alpha.conf\]
+# The next explorer click replaces that preview.
+1 STATE tabstrip: g0\[untitled beta.conf gamma.conf\* notes.conf >preview:delta.conf\]
+# Setting off: both kept.
+2 STATE tabstrip: g0\[.*alpha.conf >beta.conf\]
+2 !preview:

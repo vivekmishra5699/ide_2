@@ -1,0 +1,22 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 2500
+cmd ToggleTerminal
+wait 1200
+text node server.js
+key enter
+wait 1500
+key ctrl+shift+m
+wait 3500
+dump
+shot @OUT@/intro.png
+clickzone Resource(DismissIntro)
+wait 600
+cmd theme:Light
+wait 2500
+shot @OUT@/light.png
+cmd theme:Midnight (black)
+wait 500
+quit

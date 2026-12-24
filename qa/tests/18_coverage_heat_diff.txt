@@ -1,0 +1,27 @@
+# (qa2-nav) Coverage against the profiler's heat map and a diff tab.
+# QA_SETUP="python3 …/qa/tests/qa_setup_18.py" appends a busy main to
+# src/calc.js (lines 18–22, committed). The profiler runs it (heat on the
+# busy lines), then Load Coverage File… tints lines 1–16 from lcov.info:
+# both share the gutter's strip; coverage is drawn over it and a toast
+# says so once (`STATE toast … coverage is drawn over the profiler's heat
+# strip`; `18_cov_heat.png`). Then an edit and Git: Open Changes: the diff
+# tab has neither run marks nor coverage nor heat (`18_diff.png`).
+wait 1500
+cmd open:src/calc.js
+wait 1200
+cmd RunWithProfiler
+wait 9000
+cmd LoadCoverageFile
+wait 300
+key enter
+wait 1500
+dump
+shot $OUT/shots/18_cov_heat.png
+cmd goto:2:16
+text  // edited
+wait 1500
+cmd GitOpenChanges
+wait 2000
+dump
+shot $OUT/shots/18_diff.png
+quit

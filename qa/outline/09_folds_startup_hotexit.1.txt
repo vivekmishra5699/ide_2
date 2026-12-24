@@ -1,0 +1,29 @@
+# Phase 1: README.md is the file opened at startup (no session yet): fold
+# its `## Install` section; py/app.py: fold `Dog.speak` and leave the file
+# unsaved (an edit on line 1 that keeps the line count) — hot exit keeps
+# the text, the store keeps the folds. README is the active tab at quit.
+wait 1200
+dump
+key ctrl+g
+text 5
+key enter
+key cmd+alt+[
+wait 200
+cmd open:py/app.py
+wait 1000
+key ctrl+g
+text 26
+key enter
+key cmd+alt+[
+wait 200
+key ctrl+g
+text 1
+key enter
+key end
+text  # edited
+wait 200
+dump
+cmd open:README.md
+wait 300
+dump
+quit

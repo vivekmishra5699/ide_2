@@ -1,0 +1,13 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 15000
+cmd res:sleep:python
+cmd res:sleep:typescript
+wait 15000
+cmd perf:reset
+wait 20000
+cmd perf:report:idle-asleep
+dump
+quit

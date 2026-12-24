@@ -1,0 +1,20 @@
+wait 800
+cmd open:notes.txt
+wait 5000
+cmd ShowResourceMeter
+wait 3000
+key cmd+shift+p
+wait 300
+text Costly: Burn
+wait 300
+key enter
+wait 2500
+text hello there
+wait 4500
+dump
+shot @OUT@/ext.png
+clickzone Resource(Act(ext:ide2test.quiet, Disable))
+wait 4000
+dump
+shot @OUT@/ext2.png
+quit

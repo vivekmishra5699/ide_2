@@ -1,0 +1,36 @@
+cmd focus:off
+wait 800
+cmd open:scripts/sync.py
+cmd goto:3:0
+commit a1 = "é😀" + nope1
+key enter
+commit a2 = "日本" + nope2
+key enter
+cmd goto:1:0
+commit # 😀😀😀
+key enter
+cmd goto:10:5
+key delete
+key delete
+key delete
+commit 😀
+wait 5000
+dump
+buf
+cmd res:sleep:python
+wait 1500
+dump
+cmd goto:20:0
+commit a3 = "é😀" + nope3
+key enter
+commit a4 = "é😀" + nope4
+key enter
+cmd goto:2:0
+key shift+down
+key backspace
+commit # 日本
+key enter
+wait 5000
+dump
+buf
+quit

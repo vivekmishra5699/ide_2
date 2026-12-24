@@ -1,0 +1,29 @@
+# Exception breakpoints from the adapter's own filters (debugpy: Raised /
+# Uncaught / User Uncaught, shown as checkboxes in Breakpoints).
+#  - defaults (Uncaught on): crash.py runs past the caught KeyError and
+#    stops on the uncaught one ("survived the caught one" was printed);
+#  - with Raised ticked (`dbg:exc:raised`, the checkbox's action): it stops
+#    on the caught one first, before "survived…".
+wait 1500
+cmd open:crash.py
+cmd FocusDebug
+wait 300
+key f5
+wait 6000
+dump
+shot @OUT@/03_uncaught.png
+key shift+f5
+wait 1500
+cmd dbg:exc:raised
+wait 200
+key f5
+wait 6000
+dump
+shot @OUT@/03_raised.png
+key f5
+wait 3000
+dump
+key shift+f5
+wait 1000
+dump
+quit

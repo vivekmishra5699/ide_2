@@ -1,0 +1,22 @@
+#env IDE2_PRESSURE_SECS=3,5
+#settings {"lsp_sleep_minutes": 30}
+wait 1000
+cmd open:scripts/work.py
+wait 3000
+cmd open:src/App.tsx
+wait 2000
+cmd res:show
+cmd res:pressure:2,40
+cmd res:sample
+wait 1500
+dump
+wait 8000
+cmd res:sample
+wait 1500
+dump
+shot SHOTS/03_pressure.png
+cmd res:pressure:
+cmd res:sample
+wait 1500
+dump
+quit

@@ -1,0 +1,63 @@
+# debug_start / debug_evaluate / conditional breakpoints ask first: the
+# script presses Allow (`clicknth 0 ChatPermission(`) every 3 s.
+# Live: the user presses Stop in the chat while Claude's debug_start is
+# blocked waiting for a program that never stops; then asks again.
+wait 1500
+cmd open:loop.py
+wait 500
+cmd chatsend:Run loop.py under the debugger with no breakpoints and wait (up to two minutes) until it stops on its own. Then tell me the value of count.
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 1000
+dump
+shot @OUT@/stop_before.png
+clickzone ChatStop
+wait 1500
+dump
+shot @OUT@/stop_after.png
+wait 3000
+cmd chatsend:The program is still running in the debugger. Pause it and tell me the value of count. Leave it paused.
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 1000
+dump
+shot @OUT@/stop_followup.png
+quit

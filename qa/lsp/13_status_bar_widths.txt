@@ -1,0 +1,16 @@
+# (post-merge QA) The status bar's right cluster at this window width
+# (run with IDE2_WINDOW_SIZE=1400x900, 1280x800, 900x700): the problem at
+# the caret, Ln/Col, encoding, LF, Spaces, the server chip, the language,
+# the memory chip; with the side bar and the browser panel open. `zones`
+# lists every click zone (the bar is the bottom 24 px) to check overlap.
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd goto:12:8
+wait 400
+cmd ToggleBrowser
+wait 1500
+shot $OUT/shots/13_status.png
+zones
+dump
+quit

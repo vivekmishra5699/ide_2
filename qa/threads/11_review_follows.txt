@@ -1,0 +1,37 @@
+wait 2500
+cmd ToggleChat
+cmd open:app.py
+wait 300
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[multi app.py]] first conversation edits app.py
+wait 2500
+cmd review:hit:1:keep
+wait 400
+dump
+shot $OUT/shots/01_first_app_hunks.png
+cmd threads:new
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[multi src/shop.py]] second conversation edits shop.py
+wait 2500
+cmd open:src/shop.py
+wait 500
+dump
+shot $OUT/shots/02_second_shop_hunks.png
+cmd open:app.py
+wait 500
+dump
+shot $OUT/shots/03_second_app_no_hunks.png
+cmd threads:switch:0
+wait 500
+dump
+shot $OUT/shots/04_first_again_kept_stays.png
+cmd open:src/shop.py
+wait 500
+dump
+quit

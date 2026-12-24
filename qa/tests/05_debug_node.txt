@@ -1,0 +1,17 @@
+# Debug Test at Cursor (Node, js-debug): a breakpoint on line 8 inside
+# `adds`; a right-click on its run mark → Debug Test runs the file
+# in-process with --test-name-pattern and stops there (sum = 3).
+wait 1500
+cmd open:math.test.js
+wait 1500
+cmd dbg:add:8
+rclick 296 202
+wait 400
+dump
+clickzone CtxItem(1)
+wait 10000
+dump
+shot $OUT/shots/05_debug_node.png
+key shift+f5
+wait 800
+quit

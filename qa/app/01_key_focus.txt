@@ -1,0 +1,62 @@
+wait 1500
+cmd open:main.py
+wait 200
+key cmd+f
+text add
+wait 200
+dump
+cmd ToggleChat
+clickzone ChatFocusInput
+text hello
+wait 200
+dump
+key cmd+a
+key backspace
+clickzone FindBarBody
+text more
+wait 200
+dump
+cmd ToggleChat
+key escape
+cmd ToggleTerminal
+wait 2500
+text echo abc def
+key alt+backspace
+key ctrl+u
+text echo second
+key ctrl+a
+key ctrl+k
+text echo third
+key enter
+wait 800
+term
+buf 1 2
+key cmd+z
+key cmd+/
+key alt+up
+wait 200
+buf 1 2
+cmd ToggleTerminal
+cmd open:main.py
+key cmd+e
+text # x
+key cmd+s
+wait 300
+key cmd+z
+wait 200
+buf 1 1
+cmd FocusExplorer
+wait 200
+key cmd+shift+z
+key cmd+y
+wait 300
+buf 1 1
+cmd FocusSearch
+text zzq
+key cmd+b
+text Q
+wait 200
+buf 1 6
+dump
+key cmd+b
+quit

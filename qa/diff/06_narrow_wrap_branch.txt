@@ -1,0 +1,36 @@
+# 1100x800: the side-by-side setting falls back to unified (too narrow),
+# and comes back side by side when the sidebar is hidden; soft wrap (⌥Z)
+# keeps both sides aligned row for row; horizontal scroll moves both
+# sides; Compare with Branch… lists the commits since the branch split.
+wait 1500
+cmd open:app.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+dump
+shot $OUT/shots/06a-narrow-unified.png
+cmd ToggleSidebar
+wait 600
+dump
+shot $OUT/shots/06b-no-sidebar-split.png
+cmd diff:top:30
+wait 200
+key alt+z
+wait 400
+dump
+shot $OUT/shots/06c-wrapped.png
+key alt+z
+wait 300
+scroll 700 400 0 -200
+wait 300
+dump
+shot $OUT/shots/06d-hscroll.png
+cmd ToggleSidebar
+wait 300
+cmd GitCompareWithBranch
+wait 800
+key enter
+wait 2000
+dump
+shot $OUT/shots/06e-branch.png
+quit

@@ -1,0 +1,34 @@
+# Conditional breakpoint, logpoint and hit count (Python / debugpy), set
+# through the same path as the inline editor (`dbg:cond`/`dbg:log`/`dbg:hit`
+# open it on the line, fill it in and press Enter).
+#  - line 8 `if n == 7`: the only stop is with n=7 (i=2);
+#  - line 9 logpoint `i={i} n={n} total={total}`: five lines in the Debug
+#    Console, no stop;
+#  - then line 8 with hit count 4 instead: stops with n=9.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd dbg:cond:8:n == 7
+cmd dbg:log:9:i={i} n={n} total={total}
+wait 300
+dump
+shot @OUT@/02_glyphs.png
+key f5
+wait 6000
+dump
+shot @OUT@/02_stopped_n7.png
+key f5
+wait 4000
+dump
+cmd dbg:remove:8
+cmd dbg:remove:9
+cmd dbg:hit:8:4
+wait 300
+key f5
+wait 6000
+dump
+shot @OUT@/02_hit4.png
+key shift+f5
+wait 1500
+quit

@@ -1,0 +1,112 @@
+# Project Diff: every uncommitted change in one tab — staged and unstaged
+# sections, a sticky header per file (name, ± counts, Stage / Unstage /
+# Revert / Open File, collapse), three lines of context, folds; scrolling
+# 40 files with frame times; next change across files; Enter opens the
+# file at the line; Stage a file from its header and the view follows the
+# repository.
+wait 1500
+cmd FocusSourceControl
+wait 600
+clickzone DiffTab(OpenProject)
+wait 2500
+dump
+shot $OUT/shots/05a-project-top.png
+cmd perf:reset
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -120
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 40
+scroll 900 500 -330
+wait 300
+cmd perf:report:projectdiff-scroll
+dump
+# The scrollbar track: a click jumps there (about two thirds down).
+click 1393 640
+wait 200
+dump
+shot $OUT/shots/05b-project-scrolled.png
+# Next change, across files (⌥F5), from the keyboard cursor.
+key alt+f5
+wait 100
+key alt+f5
+wait 100
+dump
+# Enter on the cursor's row opens that file at that line.
+key enter
+wait 600
+dump
+cmd PrevTab
+wait 300
+# Stage mod10.py from its header (file 12: six staged, notes.md, then
+# fresh.txt, mod01, mod07…mod10 unstaged).
+cmd diff:reveal:U:gen/mod10.py
+wait 200
+clickzone DiffTab(File(12, Stage))
+wait 2000
+dump
+# Collapse the first file, expand a fold of the second.
+cmd diff:top:0
+wait 200
+clickzone DiffTab(File(0, Collapse))
+wait 300
+clicknth 0 DiffTab(Fold(1,
+wait 300
+cmd diff:top:0
+wait 200
+dump
+shot $OUT/shots/05c-collapsed-unfolded.png
+quit

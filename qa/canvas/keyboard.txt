@@ -1,0 +1,51 @@
+wait 1200
+cmd open:crates/app/src/text.rs
+wait 300
+key cmd+alt+m
+wait 7000
+dump
+key right
+key right
+key down
+wait 400
+dump
+key tab
+wait 400
+dump
+key space
+wait 700
+dump
+shot @OUT@/shots/kb-space-active-file.png
+key 0
+wait 600
+key =
+wait 400
+key =
+wait 400
+dump
+key -
+wait 400
+dump
+text quad
+wait 300
+dump
+shot @OUT@/shots/kb-filter.png
+key backspace
+key backspace
+key backspace
+key backspace
+text mai
+wait 300
+dump
+key enter
+wait 900
+dump
+key cmd+alt+m
+wait 1200
+drag 900 500 700 400
+wait 300
+dump
+key escape
+wait 300
+dump
+quit

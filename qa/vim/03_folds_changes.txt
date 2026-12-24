@@ -1,0 +1,43 @@
+wait 1200
+cmd open:app.ts
+wait 600
+cmd vim:on
+key escape
+text 6G
+text zc
+dump
+shot $OUT/shots/03_fold_closed.png
+text j
+dump
+text k
+dump
+text zo
+dump
+text zM
+dump
+shot $OUT/shots/03_fold_all.png
+text zR
+text 2Gza
+dump
+text za
+text 20Gzfj
+dump
+text zE
+dump
+text 16G
+text A // edited
+key escape
+text 22G
+text o// new line
+key escape
+wait 1500
+text gg]c
+dump
+text ]c
+dump
+text [c
+dump
+text ]c]c
+dump
+shot $OUT/shots/03_change.png
+quit

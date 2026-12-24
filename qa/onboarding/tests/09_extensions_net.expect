@@ -1,0 +1,5 @@
+1 STATE ext: +1: eamodio.gitlens .*here=Partly works
+1 STATE ext: +1: github.vscode-pull-request-github .*Available .*here=Doesn't work
+# Install on one known not to work shows its page first and installs nothing.
+1 STATE ext: detail .*github.vscode-pull-request-github
+1 !vscode-pull-request-github .*Installed

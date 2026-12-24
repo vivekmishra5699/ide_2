@@ -1,0 +1,61 @@
+# Breakpoints from the gutter's right-click menu and the inline editor,
+# their glyphs, the Breakpoints list (toggle, jump, remove, disable all),
+# and breakpoints following edits. 05b (KEEP=1, same config) checks they
+# were saved.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd dbg:gutter:8
+dump
+shot @OUT@/05_gutter_menu.png
+cmd dbg:menu:Add Conditional Breakpoint…
+wait 200
+text n > 4
+wait 200
+dump
+shot @OUT@/05_inline_editor.png
+key enter
+cmd dbg:gutter:15
+cmd dbg:menu:Add Logpoint…
+text v is {v}
+key enter
+cmd dbg:gutter:16
+cmd dbg:menu:Add Hit Count Breakpoint…
+text 2
+key enter
+cmd goto:21:0
+key f9
+cmd dbg:gutter:21
+dump
+cmd dbg:menu:Disable Breakpoint
+wait 300
+dump
+shot @OUT@/05_glyphs_list.png
+# Edits move them: a line inserted at the top, then undone.
+cmd goto:1:0
+text # added
+key enter
+wait 300
+dump
+key cmd+z
+key cmd+z
+wait 300
+dump
+# The list: toggle row 0's checkbox, jump to row 1, remove row 2 (its X shows on hover).
+clickzone Dbg(BpCheck(0))
+wait 200
+clickzone Dbg(Bp(1))
+wait 300
+cmd dbg:point:Dbg(Bp(2))
+wait 300
+clickzone Dbg(BpRemove(2))
+wait 300
+dump
+clickzone Dbg(BpsToggleAll)
+wait 300
+dump
+shot @OUT@/05_all_disabled.png
+clickzone Dbg(BpsToggleAll)
+wait 300
+quit

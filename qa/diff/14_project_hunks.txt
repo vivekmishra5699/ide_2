@@ -1,0 +1,38 @@
+# (post-merge QA) Project Diff per-change buttons (not exercised by the
+# builder): Unstage b.py's staged change, Stage one change of a.py (the
+# other stays unstaged), Revert c.py's change on disk; Revert refused while
+# the file has unsaved edits in a tab; the view follows each.
+wait 1500
+cmd GitOpenProjectDiff
+wait 2500
+dump
+shot $OUT/shots/14a-project.png
+# Files: S:b (0), U:a (1), U:b (2), U:c (3). Unstage b's staged change.
+cmd diff:hunk:0:0:unstage
+wait 2000
+dump
+# Now U:a (0), U:b (1), U:c (2). Stage a's first change.
+cmd diff:hunk:0:0:stage
+wait 2000
+dump
+cmd open:pkg/c.py
+cmd goto:1:0
+text # unsaved
+# Now S:a (0), U:a (1), U:b (2), U:c (3): c.py has unsaved edits, Revert
+# is refused.
+cmd GitOpenProjectDiff
+wait 1500
+dump
+cmd diff:hunk:3:0:revert
+wait 1500
+dump
+cmd open:pkg/c.py
+cmd Undo
+cmd GitOpenProjectDiff
+wait 1500
+dump
+cmd diff:hunk:3:0:revert
+wait 2000
+dump
+shot $OUT/shots/14b-after.png
+quit

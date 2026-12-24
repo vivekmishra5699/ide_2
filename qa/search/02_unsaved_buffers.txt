@@ -1,0 +1,29 @@
+wait 1500
+cmd open:src/api.js
+wait 300
+cmd goto:5:0
+key cmd+enter
+text const unsavedToken = 1;
+wait 200
+key cmd+shift+f
+wait 200
+text unsavedToken
+wait 700
+dump
+shot $OUT/shots/06_unsaved_found.png
+cmd search:query:CURSOR_LIMIT
+wait 600
+dump
+click 800 600
+cmd goto:5:0
+key cmd+shift+k
+wait 100
+buf 1 6
+dump
+wait 900
+dump
+shot $OUT/shots/07_refreshed_after_edit.png
+cmd Undo
+wait 900
+dump
+quit

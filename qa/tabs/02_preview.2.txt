@@ -1,0 +1,9 @@
+# preview_tabs off: every click keeps its tab.
+wait 800
+cmd CloseAllTabs
+click 150 112
+wait 200
+click 150 134
+wait 300
+dump
+quit

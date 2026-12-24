@@ -1,0 +1,13 @@
+# Native File menu: Open Recent submenu, the missing folder greyed out.
+1 STATE menu File > .*Open Recent ▸ \(\S*proj2, \S*gone-project \(disabled\), More…, Clear Recently Opened\)
+1 STATE tabpopup: kind=Recent selected=0 query="" rows=\["proj2 \[\S*\]", "gone-project\(missing\) \[not found · \S*\]"\]
+1 STATE tabpopup: kind=Recent selected=0 query="gone" rows=\["gone-project\(missing\)
+# ⌘⌫ forgot it.
+1 STATE recent: \["proj", "proj2"\] native=\["proj2"\]
+1 STATE tabpopup: kind=Recent selected=0 query="" rows=\["proj2
+# Enter opened proj2 here (no unsaved-changes question).
+1 STATE recent: \["proj2", "proj"\]
+1 STATE menu File > .*Open Recent ▸ \(\S*/proj, More…
+1 Cleared the list of recently opened folders
+1 STATE recent: \["proj2"\] native=\[\]
+1 !Unsaved changes

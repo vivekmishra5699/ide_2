@@ -1,0 +1,16 @@
+# Tailwind CSS IntelliSense (bradlc.vscode-tailwindcss): the extension's
+# server (forked over IPC) gives hover and completion in HTML; the
+# built-in Tailwind add-on must not run beside it.
+wait 2500
+cmd open:index.html
+wait 9000
+dump
+cmd lsp:hover:5:20
+wait 2500
+dump
+cmd goto:5:49
+wait 200
+cmd TriggerCompletion
+wait 8000
+dump
+quit

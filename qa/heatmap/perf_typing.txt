@@ -1,0 +1,28 @@
+# Typing latency with a profile loaded: a 5000-line file with ~150 notes
+# and heat on the lines in view, 80 keystrokes; then the same with the
+# profile cleared. Run with IDE2_PERF=1.
+wait 1200
+cmd open:big.py
+wait 500
+cmd RunWithProfiler
+wait 9000
+cmd goto:1003:0
+cmd line:990
+wait 300
+dump
+shot @OUT@/perf_big.png
+cmd perf:reset
+cmd bench:type80
+wait 5000
+cmd perf:report:with-profile
+dump
+cmd profile:clear
+wait 300
+cmd goto:1503:0
+cmd line:1490
+wait 300
+cmd perf:reset
+cmd bench:type80
+wait 5000
+cmd perf:report:no-profile
+quit

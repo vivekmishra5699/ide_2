@@ -1,0 +1,14 @@
+# The heat map on the light theme (the owner uses the black one; this
+# checks nothing turns unreadable).
+wait 1200
+cmd open:split.py
+wait 500
+cmd RunWithProfiler
+wait 7000
+cmd ToggleTheme
+wait 400
+cmd livevalues:hover:10
+wait 400
+shot @OUT@/light.png
+cmd ToggleTheme
+quit

@@ -1,0 +1,5 @@
+{
+  // A project's extension settings: allowed ones apply, ones naming a program do not.
+  "probe.color": "yellow",
+  "probe.binaryPath": "/from/ide2/project"
+}

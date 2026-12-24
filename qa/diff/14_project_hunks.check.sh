@@ -1,0 +1,5 @@
+echo "CHECK staged: $(git diff --cached --name-only | tr '\n' ' ')  (want pkg/a.py only)"
+echo "CHECK a.py staged change: $(git diff --cached pkg/a.py | grep -c '^+    return x + 100')  (want 1)"
+echo "CHECK a.py other change unstaged: $(git diff pkg/a.py | grep -c '^+    return x + 900')  (want 1)"
+echo "CHECK b.py unstaged both: $(git diff pkg/b.py | grep -c '^+    return x + [28]00')  (want 2)"
+echo "CHECK c.py reverted: $(grep -c 'return x + 500' pkg/c.py) $(git diff --stat pkg/c.py | wc -l | tr -d ' ')  (want 0 0)"

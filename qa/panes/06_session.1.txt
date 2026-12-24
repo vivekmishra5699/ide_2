@@ -1,0 +1,20 @@
+# The whole layout survives a restart: the tree and its ratios, which tab
+# in which pane, each pane's active tab, a pin, a preview, second views,
+# unsaved text (hot exit), the focused pane.
+wait 800
+cmd open:alpha.conf
+cmd open:beta.conf
+cmd tabs:rclick:beta.conf
+cmd tabs:menu:Pin Tab
+cmd SplitEditorDown
+cmd tabs:preview:gamma.conf
+cmd SplitEditor
+cmd open:delta.conf
+cmd type:UNSAVED-DELTA
+cmd panes:focus:0
+cmd open:notes.conf
+cmd panes:dragdiv:0:350
+cmd panes:focus:2
+wait 1500
+dump
+quit

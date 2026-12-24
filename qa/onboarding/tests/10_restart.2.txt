@@ -1,0 +1,4 @@
+wait 1500
+dump
+buf
+quit

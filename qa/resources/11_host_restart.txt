@@ -1,0 +1,17 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 8000
+cmd open:src/app.ts
+wait 500
+cmd res:sleep:python
+wait 1000
+dump
+cmd RestartExtensionHost
+wait 6000
+dump
+cmd open:main.py
+wait 4000
+dump
+quit

@@ -1,0 +1,65 @@
+# Control keys reach the shell while the terminal has the keyboard, even
+# those the editor binds (⌃K delete to line end, ⌃T transpose, ⌃J join
+# lines, ⌃L center, ⌃G go to line, ⌃R): zsh's emacs keymap acts on them.
+# ⌃` and ⌃Tab still belong to the app.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+# ⌃K kills to the end of the line: "echo kept; echo gone" → "echo kept".
+text echo kept; echo gone
+key left
+key left
+key left
+key left
+key left
+key left
+key left
+key left
+key left
+key left
+key left
+key ctrl+k
+key enter
+wait 500
+# ⌃T transposes the two characters before the caret: "echo ab" → "echo ba".
+text echo ab
+key ctrl+t
+key enter
+wait 500
+# ⌃J is a newline: runs the line.
+text echo via-ctrl-j
+key ctrl+j
+wait 500
+# ⌃G aborts the line in zsh (nothing runs).
+text echo never-run
+key ctrl+g
+wait 300
+# ⌃R opens the shell's history search.
+key ctrl+r
+wait 300
+term
+key ctrl+g
+wait 300
+text echo marker-before-clear
+key enter
+wait 500
+# ⌃L clears the screen: the marker's output is gone.
+key ctrl+l
+wait 600
+term
+# ⌥⌫ deletes the word before the caret in the shell (not in the editor):
+# "echo one two" → "echo one three".
+text echo one two
+key alt+backspace
+text three
+key enter
+wait 500
+# ⌘Z / ⌘⇧K / ⌘/ do nothing to the file behind the terminal.
+key cmd+z
+key cmd+shift+k
+key cmd+/
+wait 300
+term
+# README.md must not be modified by any of these keys.
+dump
+quit

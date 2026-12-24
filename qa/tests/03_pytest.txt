@@ -1,0 +1,18 @@
+# pytest from the project's .venv (QA_SETUP makes it offline from uv's
+# cache): the mark of test_broken runs `.venv/bin/python -m pytest
+# pyapp/test_unit.py::TestCalc::test_broken --junitxml=…`; then the class's
+# mark runs the class (3 results + 1 skipped).
+wait 1500
+cmd open:pyapp/test_unit.py
+wait 1500
+clickzone Tests(Gutter(13,
+wait 7000
+term
+term
+dump
+clickzone Tests(Gutter(5,
+wait 7000
+term
+dump
+shot $OUT/shots/03_pytest.png
+quit

@@ -1,0 +1,19 @@
+# Python: Run with Profiler through the button above the code; heat strip,
+# notes, hover detail; clicking a note selects its Hot Spots row.
+wait 1200
+cmd open:split.py
+wait 600
+clickzone RunProfiled
+wait 7500
+dump
+shot @OUT@/py_heat.png
+cmd livevalues:hover:10
+wait 400
+shot @OUT@/py_hover.png
+cmd livevalues:detail:10
+cmd livevalues:detail:22
+cmd livevalues:click:10
+wait 300
+dump
+shot @OUT@/py_note_click.png
+quit

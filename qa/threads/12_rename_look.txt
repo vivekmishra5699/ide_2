@@ -1,0 +1,18 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:Explain the checkout flow
+wait 800
+shot $OUT/shots/01_single_no_strip.png
+cmd ClaudeRenameConversation
+text Checkout
+wait 300
+dump
+shot $OUT/shots/02_renaming.png
+key enter
+wait 200
+cmd threads:new
+wait 300
+dump
+shot $OUT/shots/03_two_rows.png
+quit

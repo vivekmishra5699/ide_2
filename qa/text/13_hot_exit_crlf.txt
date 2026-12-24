@@ -1,0 +1,13 @@
+wait 1500
+cmd open:crlf/hot.txt
+cmd goto:1:0
+text dirty 
+dump
+cmd open:lf.txt
+cmd ChangeEndOfLine
+wait 200
+key down
+key enter
+wait 200
+dump
+quit

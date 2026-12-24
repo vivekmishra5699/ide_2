@@ -1,0 +1,20 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-js) The pointer resting on a
+# word after tabs and CJK characters (two columns each) gets that word's
+# hover: line 3 of tabbed.js is `\t\tconst 日本 = "語"; const width = 4;
+# console.log(width);`. x positions were read off 19_layout.png (1400x900):
+# `width` in `console.log(width)` at x≈850 (`log` ends at 823), `日本` at
+# x≈487 (drawn 472–502).
+wait 1500
+cmd open:tabbed.js
+wait 6000
+shot $OUT/shots/19_layout.png
+move 850 142
+wait 1800
+dump
+move 700 600
+wait 300
+move 487 142
+wait 1800
+dump
+shot $OUT/shots/19_hover_cjk.png
+quit

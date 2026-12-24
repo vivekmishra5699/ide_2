@@ -1,0 +1,79 @@
+# Post-merge QA: Find in Folder (explorer menu) on a Next.js-style `[slug]`
+# folder, on a compact row of folders with spaces, on a file row; results
+# shown while a result's (closed) file is moved in the explorer; Replace All
+# over an open unsaved file, closed files and a CRLF file, then Undo.
+wait 1500
+cmd FocusExplorer
+wait 300
+dump
+cmd explorer:click:app
+wait 200
+cmd explorer:rclick:app/[slug]
+cmd qa:ctx:Find in Folder…
+cmd search:query:cursor
+wait 800
+dump
+#! log include="./app/[[]slug[]]"
+#! log STATE search file 0: app/[slug]/page.js count=1
+#! nolog STATE search file 0: app/s.js
+cmd FocusExplorer
+cmd explorer:rclick:my docs/deep folder
+cmd qa:ctx:Find in Folder…
+cmd search:query:cursor
+wait 800
+dump
+#! log include="./my docs/deep folder"
+#! log STATE search file 0: my docs/deep folder/note.md count=1
+# On a file row: its folder (src is open: lib.rs, the startup file, is
+# revealed).
+cmd FocusExplorer
+cmd explorer:rclick:src/app.js
+cmd qa:ctx:Find in Folder…
+cmd search:query:cursor
+wait 800
+dump
+#! log include="./src"
+# Every fetchData; app.js open with an unsaved edit elsewhere.
+cmd open:src/app.js
+cmd goto:3:0
+cmd type:// unsaved line
+cmd search:include:
+cmd search:query:fetchData
+wait 800
+dump
+#! log STATE search match 1:0: legacy/old.js:1:1
+# legacy/old.js (closed) cut and pasted into docs from the context menu
+# (a right-click doesn't open it) while the results are shown: they follow.
+cmd FocusExplorer
+cmd explorer:click:legacy
+wait 200
+cmd explorer:rclick:legacy/old.js
+cmd qa:ctx:Cut
+cmd explorer:rclick:docs
+cmd qa:ctx:Paste
+wait 1500
+key cmd+shift+f
+wait 800
+dump
+#! log STATE search match 1:0: docs/old.js:1:1
+shot $OUT/shots/10_after_move.png
+# Replace All: the open buffer (one undo step), the closed files on disk,
+# CRLF kept.
+cmd search:replace:loadData
+cmd search:replaceall
+wait 300
+dump
+cmd search:confirm
+wait 1000
+dump
+#! log Replaced 7 matches in 4 files
+#! contains docs/old.js|loadData(a)
+#! contains src/api.js|loadData
+#! lacks src/app.js|loadData
+cmd open:src/app.js
+buf 1 6
+#! log BUF     5 |   const rows = loadData(users);
+cmd Undo
+buf 1 6
+#! log BUF     5 |   const rows = fetchData(users);
+quit

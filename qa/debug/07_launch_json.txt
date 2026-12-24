@@ -1,0 +1,43 @@
+# .vscode/launch.json (LAUNCH=1): comments and trailing commas; the picker
+# lists its configurations before the detected targets (the "chrome" one
+# is left out); "Py: loop with args" gets its args (with
+# ${workspaceFolderBasename}), env and envFile into the program (read with
+# watches at a breakpoint and in the program's own output); F5 later runs
+# the configuration used last; a failing preLaunchTask stops the launch
+# with its output in the Debug Console; a passing one runs first.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd DebugSelect
+wait 400
+dump
+shot @OUT@/07_picker.png
+key escape
+cmd goto:24:0
+key f9
+cmd dbg:watch:sys.argv[1:]
+cmd dbg:watch:os.environ.get("GREETING")
+cmd dbg:watch:os.environ.get("FROM_ENVFILE")
+cmd dbg:config:Py: loop with args
+wait 7000
+dump
+shot @OUT@/07_args_env.png
+key f5
+wait 3000
+dump
+key f5
+wait 6000
+dump
+key shift+f5
+wait 1500
+cmd dbg:config:Py: task fails first
+wait 3000
+dump
+shot @OUT@/07_task_failed.png
+cmd dbg:config:Py: task then run
+wait 7000
+dump
+key shift+f5
+wait 1500
+quit

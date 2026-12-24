@@ -1,0 +1,63 @@
+wait 1200
+cmd open:README.md
+wait 1500
+dump
+key ctrl+g
+text 5
+key enter
+key cmd+alt+[
+wait 200
+dump
+shot $OUT/shots/04_md_fold.png
+cmd FoldAll
+wait 200
+dump
+cmd UnfoldAll
+cmd FoldLevel(2)
+wait 200
+dump
+shot $OUT/shots/04_md_level2.png
+cmd UnfoldAll
+cmd open:web/style.css
+wait 1200
+dump
+cmd FocusOutline
+wait 300
+dump
+shot $OUT/shots/04_css_outline.png
+key escape
+cmd FoldAll
+wait 200
+dump
+cmd UnfoldAll
+cmd open:rs/main.rs
+wait 1200
+cmd FoldFunctions
+wait 200
+dump
+shot $OUT/shots/04_rs_fold_fns.png
+cmd UnfoldAll
+key ctrl+g
+text 1
+key enter
+key ctrl+shift+down
+key ctrl+shift+down
+key ctrl+shift+down
+wait 100
+dump
+key ctrl+shift+up
+wait 100
+dump
+key ctrl+g
+text 18
+key enter
+cmd SelectEnclosingSymbol
+wait 100
+dump
+cmd SelectEnclosingSymbol
+wait 100
+dump
+cmd FoldLevel(1)
+wait 200
+dump
+quit

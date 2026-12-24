@@ -1,0 +1,26 @@
+# The gutter's slots, each click landing on one thing (window 1400×900,
+# side bar 284 px: the gutter starts at x 284; line 5's row is y 172–192,
+# line 6's 192–212). Run slot x 289–303, breakpoints x 306–316, numbers,
+# fold chevrons around x 345, git bar at the edge.
+# A click at x 311 on line 6 sets a breakpoint (no run); one at x 296 runs
+# `adds` (no breakpoint added); ⌃⌘L runs it again (Rerun Last Test); one
+# at x 345 on line 5 folds `describe`.
+wait 1500
+cmd open:math.test.js
+wait 1500
+click 311 202
+wait 400
+dump
+click 296 202
+wait 4000
+dump
+key ctrl+cmd+l
+wait 3500
+dump
+move 300 182
+wait 200
+click 345 182
+wait 400
+dump
+shot $OUT/shots/12_slots.png
+quit

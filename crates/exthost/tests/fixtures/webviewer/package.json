@@ -1,0 +1,1 @@
+{ "name": "webviewer", "publisher": "ide2test", "version": "0.0.1", "main": "./main.js", "activationEvents": ["onStartupFinished"] }

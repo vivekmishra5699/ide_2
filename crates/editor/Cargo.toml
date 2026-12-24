@@ -1,0 +1,15 @@
+[package]
+name = "ide-editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ide-buffer = { path = "../buffer" }
+ropey.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+smol_str.workspace = true
+regex.workspace = true
+unicode-segmentation = "1.13"
+unicode-width = "0.2"

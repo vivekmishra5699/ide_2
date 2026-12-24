@@ -1,0 +1,85 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:The parser fails on **nested** parser input
+wait 400
+cmd chatsend:`parser.rs` line 12 has the bug in the PARSER
+wait 400
+cmd chatsend:filler message number 1 about the checkout flow
+wait 250
+cmd chatsend:filler message number 2 about the checkout flow
+wait 250
+cmd chatsend:filler message number 3 about the checkout flow
+wait 250
+cmd chatsend:filler message number 4 about the checkout flow
+wait 250
+cmd chatsend:filler message number 5 about the checkout flow
+wait 250
+cmd chatsend:filler message number 6 about the checkout flow
+wait 250
+cmd chatsend:filler message number 7 about the checkout flow
+wait 250
+cmd chatsend:filler message number 8 about the checkout flow
+wait 250
+cmd chatsend:filler message number 9 about the checkout flow
+wait 250
+cmd chatsend:filler message number 10 about the checkout flow
+wait 250
+cmd chatsend:filler message number 11 about the checkout flow
+wait 250
+cmd chatsend:filler message number 12 about the checkout flow
+wait 250
+cmd chatsend:filler message number 13 about the checkout flow
+wait 250
+cmd chatsend:filler message number 14 about the checkout flow
+wait 250
+cmd chatsend:filler message number 15 about the checkout flow
+wait 250
+cmd chatsend:filler message number 16 about the checkout flow
+wait 250
+cmd chatsend:filler message number 17 about the checkout flow
+wait 250
+cmd chatsend:filler message number 18 about the checkout flow
+wait 250
+cmd chatsend:filler message number 19 about the checkout flow
+wait 250
+cmd chatsend:filler message number 20 about the checkout flow
+wait 250
+cmd chatsend:filler message number 21 about the checkout flow
+wait 250
+cmd chatsend:Last mention of the parser here
+wait 600
+key cmd+f
+wait 100
+text parser
+wait 300
+dump
+shot $OUT/shots/01_find_newest.png
+key enter
+wait 300
+dump
+shot $OUT/shots/02_next_wraps_to_first.png
+key enter
+wait 200
+key shift+enter
+wait 200
+key shift+enter
+wait 300
+dump
+key cmd+a
+text Parser
+wait 300
+dump
+shot $OUT/shots/03_exact_case.png
+key escape
+wait 200
+dump
+# ⌘F outside the panel is the editor's find
+click 600 300
+wait 200
+key cmd+f
+wait 300
+dump
+shot $OUT/shots/04_editor_find.png
+key escape
+quit

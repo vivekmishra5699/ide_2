@@ -1,0 +1,23 @@
+# "Debug: Attach to Process…" with a Python program started under
+# `debugpy --listen 127.0.0.1:5679` (@PYPID@, started by run.sh): the picker
+# lists it, picking it connects to that port (no code injection, so no
+# lldb), F6 pauses it in spin.py, Stop ends the session.
+wait 1500
+cmd FocusDebug
+cmd DebugAttach
+wait 500
+text @PYPID@
+wait 300
+dump
+shot @OUT@/12_attach_picker.png
+cmd dbg:pickpid:@PYPID@
+wait 5000
+dump
+key f6
+wait 2500
+dump
+shot @OUT@/12_attached_paused.png
+key shift+f5
+wait 2000
+dump
+quit

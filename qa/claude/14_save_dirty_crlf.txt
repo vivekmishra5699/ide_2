@@ -1,0 +1,71 @@
+wait 2500
+cmd ToggleChat
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd ToggleChat
+cmd open:util.py
+key cmd+down
+key enter
+text # typed before Claude
+wait 300
+cmd ToggleChat
+cmd chatsend:[[edit util.py]]
+wait 1500
+dump
+buf 1 5
+cmd ToggleChat
+cmd open:util.py
+key cmd+s
+wait 1500
+dump
+buf 1 5
+shot $OUT/shots/14_01_merged_saved.png
+cmd ToggleChat
+cmd chatsend:[[multi app.py]]
+wait 1200
+cmd ToggleChat
+cmd open:app.py
+cmd line:4
+key end
+text  # mine
+key cmd+s
+wait 1500
+dump
+text  more
+cmd SaveAll
+wait 1500
+dump
+buf 1 12
+cmd review:hit:1:reject
+cmd line:2
+key cmd+z
+wait 300
+dump
+key cmd+shift+z
+wait 300
+dump
+shot $OUT/shots/14_02_app_saved_hunks.png
+cmd ToggleChat
+cmd chatsend:[[multi crlf.py]]
+wait 1500
+cmd ToggleChat
+cmd open:crlf.py
+wait 300
+dump
+cmd review:hit:1:reject
+cmd review:hit:1:keep
+key cmd+s
+wait 1200
+dump
+cmd open:crlf.py
+cmd line:1
+key delete
+wait 300
+cmd ToggleChat
+cmd chatsend:[[edit crlf.py]]
+wait 1500
+dump
+buf 1 2
+quit

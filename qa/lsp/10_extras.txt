@@ -1,0 +1,42 @@
+wait 1500
+cmd open:src/legacy.ts
+wait 7000
+dump
+shot $OUT/shots/10_tags.png
+cmd goto:7:0
+text const zz = form
+wait 2500
+dump
+wheel 600 300 1
+wait 300
+dump
+key escape
+key end
+key enter
+text const s = "p
+wait 300
+text r
+text i
+text c
+wait 1500
+dump
+key end
+key enter
+text // f
+wait 300
+text o
+text r
+text m
+wait 1500
+buf 7 9
+dump
+cmd goto:3:11
+key f2
+wait 1500
+dump
+cmd goto:2:20
+key f2
+wait 1500
+dump
+key escape
+quit

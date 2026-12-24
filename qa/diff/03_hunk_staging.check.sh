@@ -1,0 +1,5 @@
+echo "CHECK cached: $(git diff --cached --stat | tail -1)"
+echo "CHECK cached-has-discount: $(git diff --cached | grep -c 'discounted')"
+echo "CHECK cached-has-cheapest: $(git diff --cached | grep -c 'def cheapest')"
+echo "CHECK worktree-has-cheapest: $(git diff | grep -c 'def cheapest')"
+echo "CHECK import-sys-anywhere: $(grep -c 'import sys' app.py)"

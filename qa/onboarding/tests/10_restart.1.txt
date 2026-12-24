@@ -1,0 +1,8 @@
+wait 900
+clickzone Onb(NewFile)
+wait 300
+text some words to keep
+wait 300
+dump
+shot $OUT/shots/01_new.png
+quit

@@ -1,0 +1,5 @@
+echo "CHECK commits: $(git rev-list --count HEAD) (want 2)"
+echo "CHECK subject: $(git log -1 --format=%s)"
+echo "CHECK trailer from commit-msg hook: $(git log -1 --format=%B | grep -c 'Checked-by: commit-msg hook') (want 1)"
+echo "CHECK FIXME in HEAD: $(git show HEAD:app.py | grep -c FIXME) (want 0)"
+echo "CHECK status: [$(git status --porcelain | tr '\n' ' ')]"

@@ -1,0 +1,81 @@
+# Keys that open or move to another panel give it the keyboard (qa2-app,
+# from the keyboard truth table): typing after the key lands there.
+wait 1500
+cmd open:main.py
+wait 300
+# ⌃` from the Claude prompt: the terminal gets the typing.
+cmd ToggleChat
+wait 300
+clickzone ChatFocusInput
+key ctrl+`
+wait 2500
+text echo fromchat
+wait 400
+term
+cmd keymap:context
+key ctrl+`
+cmd ToggleChat
+# ⌃` from the explorer.
+cmd FocusExplorer
+key ctrl+`
+wait 300
+text echo fromtree
+wait 400
+term
+cmd keymap:context
+key ctrl+`
+# ⌃` from the Outline view.
+cmd FocusOutline
+wait 300
+key ctrl+`
+wait 300
+text echo fromoutline
+wait 400
+term
+key ctrl+`
+# ⌘F from the commit box and from the Outline view: the find bar.
+cmd FocusSourceControl
+text msg
+key cmd+f
+text ret
+wait 200
+dump
+key escape
+cmd FocusOutline
+wait 300
+key cmd+f
+text add
+wait 200
+dump
+key escape
+# ⌘/ in the Outline view comments nothing.
+cmd FocusOutline
+wait 200
+key cmd+/
+cmd qa:files
+# ⌘, from a focused terminal: the settings search gets the typing.
+cmd ToggleTerminal
+wait 300
+key cmd+,
+text tab size
+wait 200
+cmd keymap:context
+term
+dump
+# ⇧⌘P over the settings page opens the palette.
+key cmd+shift+p
+wait 200
+dump
+key escape
+key escape
+key escape
+# ⌘K in the Debug Console clears it (not a chord).
+cmd ToggleDebugConsole
+wait 300
+text 1+1
+key enter
+wait 300
+key cmd+k
+wait 200
+dump
+quit

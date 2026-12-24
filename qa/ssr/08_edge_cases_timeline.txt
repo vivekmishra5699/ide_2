@@ -1,0 +1,59 @@
+wait 1500
+cmd open:py/d.py
+wait 400
+key cmd+\
+wait 400
+key cmd+down
+key enter
+text print("unsaved", 1)
+wait 300
+key cmd+alt+shift+f
+wait 300
+text console.log($$$ARGS)
+wait 1200
+key tab
+key tab
+text logger.debug($$$ARGS)
+wait 900
+clickzone Ssr(Unread)
+wait 200
+dump
+shot $OUT/shots/21_edge_not_searched.png
+clickzone Ssr(ReplaceAll)
+wait 300
+dump
+shot $OUT/shots/22_edge_confirm.png
+clickzone Ssr(ConfirmReplace)
+wait 1500
+key shift+tab
+key shift+tab
+key cmd+a
+key backspace
+text print($$$A)
+wait 300
+key tab
+key tab
+key cmd+a
+key backspace
+text if DEBUG:
+key shift+enter
+key space
+key space
+key space
+key space
+text print($$$A)
+wait 1200
+dump
+clickzone Ssr(ReplaceAll)
+wait 300
+clickzone Ssr(ConfirmReplace)
+wait 1500
+buf 1 20
+cmd FocusOtherGroup
+wait 300
+buf 1 20
+key ctrl+shift+t
+wait 2500
+dump
+shot $OUT/shots/23_edge_timeline.png
+quit

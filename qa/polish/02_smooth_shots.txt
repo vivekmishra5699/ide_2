@@ -1,0 +1,17 @@
+# Smooth scrolling seen mid-glide (run with POLISH_ENV='IDE2_SMOOTH_MS=1500'):
+# a split view, the caret, the sticky header and the minimap box follow the
+# text in the focused pane; the other pane glides too (whole rows).
+cmd polish:smooth:on
+cmd open:src/long.py
+wait 1200
+click 600 300
+cmd SplitEditor
+wait 600
+key pagedown
+key pagedown
+wait 300
+shot $OUT/shots/mid_glide.png
+wait 1800
+shot $OUT/shots/after_glide.png
+dump
+quit

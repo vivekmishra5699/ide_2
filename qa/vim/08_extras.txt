@@ -1,0 +1,71 @@
+wait 1200
+cmd open:util.py
+wait 300
+cmd open:app.ts
+wait 600
+cmd vim:on
+key escape
+text /items
+key enter
+text cgnthings
+key escape
+text ..
+buf 3 11
+text 5GmA
+cmd open:util.py
+wait 300
+text 13Gma
+text 'A
+wait 300
+dump
+key ctrl+^
+wait 300
+dump
+text gg'a
+dump
+text 14G:s/a/A/g
+key enter
+buf 14 14
+text j&
+buf 15 15
+text G
+text g;
+dump
+text g;
+dump
+text :set ic
+key enter
+text /HELPER
+key enter
+dump
+text :noh
+key enter
+dump
+text n
+dump
+text 18Gf1
+key ctrl+a
+text 3
+key ctrl+x
+buf 18 18
+text gg]
+key space
+buf 1 5
+text u
+text 1GA
+key space
+key ctrl+v
+key tab
+text #
+key escape
+buf 1 1
+text u
+text gg
+text o# see notes.md and https://example.com/docs now
+key escape
+text 0fhgx
+dump
+text 0fngf
+wait 300
+dump
+quit

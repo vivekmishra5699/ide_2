@@ -1,0 +1,16 @@
+# (post-merge QA) Part 2 (KEEP=1 after 16a): loop.py comes back with its
+# two unsaved lines and the breakpoint still on the same code line (10,
+# `total += n`); F5 (the program on disk is run after saving) stops there.
+wait 2500
+cmd open:loop.py
+wait 300
+buf 9 10
+dump
+key cmd+s
+wait 500
+key f5
+wait 6000
+dump
+key shift+f5
+wait 1500
+quit

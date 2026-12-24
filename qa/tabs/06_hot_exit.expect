@@ -1,0 +1,8 @@
+1 STATE hotexit: on=true pending=false backups=\["alpha.conf=
+1 !STATE hotexit: kept
+2 STATE hotexit: restored \["alpha.conf"\] changed_on_disk=\[\]
+2 BUF     1 \| CRASH-SAFE# alpha
+2 STATE tabs: .*alpha.conf\(modified\)
+3 STATE hotexit: on=false pending=false backups=\[\]
+3 BUF     1 \| # alpha
+3 !STATE hotexit: restored

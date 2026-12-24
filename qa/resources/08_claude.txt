@@ -1,0 +1,16 @@
+wait 800
+cmd ToggleChat
+wait 7000
+cmd ShowResourceMeter
+wait 3000
+dump
+clickzone Resource(Act(claude, Sleep))
+wait 2500
+dump
+shot @OUT@/claude_asleep.png
+cmd ToggleChat
+wait 500
+cmd ToggleChat
+wait 6000
+dump
+quit

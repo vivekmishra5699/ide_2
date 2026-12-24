@@ -1,0 +1,1 @@
+plain ascii notes; .editorconfig says latin1, so an e-acute typed here is saved as one byte

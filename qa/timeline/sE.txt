@@ -1,0 +1,77 @@
+wait 2500
+cmd open:a.txt
+cmd ToggleTimeline
+wait 300
+cmd goto:1:0
+text EDIT1 
+key cmd+s
+wait 2500
+cmd ToggleTerminal
+wait 1500
+text mv old.txt new.txt
+key enter
+wait 1500
+text rm del.txt
+key enter
+wait 1500
+text echo created > created.txt
+key enter
+wait 1500
+text printf 'xyz' >> img.bin
+key enter
+wait 1500
+text echo more >> untracked.txt
+key enter
+wait 4000
+cmd open:a.txt
+cmd goto:2:0
+text DIRTY 
+wait 300
+cmd ToggleTimeline
+wait 400
+cmd timeline:fit
+wait 300
+dump
+cmd timeline:before:1
+wait 1200
+dump
+shot @S@/shots/r1_before.png
+clickzone Timeline(RestoreAll)
+wait 1000
+dump
+shot @S@/shots/r2_confirm.png
+key enter
+wait 2500
+dump
+shot @S@/shots/r3_after.png
+cmd timeline:cat:a.txt
+cmd timeline:cat:b.txt
+cmd timeline:cat:old.txt
+cmd timeline:cat:new.txt
+cmd timeline:cat:del.txt
+cmd timeline:cat:created.txt
+cmd timeline:cat:untracked.txt
+cmd open:a.txt
+key cmd+z
+wait 300
+buf 1 3
+cmd timeline:fit
+wait 300
+cmd timeline:select:-1
+clickzone Timeline(Before)
+wait 1200
+clickzone Timeline(RestoreAll)
+wait 1000
+dump
+clickzone Timeline(ConfirmYes)
+wait 2500
+dump
+cmd timeline:cat:a.txt
+cmd timeline:cat:b.txt
+cmd timeline:cat:old.txt
+cmd timeline:cat:new.txt
+cmd timeline:cat:del.txt
+cmd timeline:cat:created.txt
+cmd timeline:cat:untracked.txt
+shot @S@/shots/r4_forward.png
+quit

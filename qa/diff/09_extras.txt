@@ -1,0 +1,43 @@
+# Ignore whitespace (toolbar toggle, remembered): the reindented main()
+# stops being a change, the real one stays. Explorer: Select for Compare
+# on one file, Compare with Selected on another → a diff tab of the two.
+# Diff Clipboard with Selection: copied lines against selected lines.
+wait 1500
+cmd open:app.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+dump
+clickzone DiffTab(IgnoreWs)
+wait 300
+dump
+shot $OUT/shots/09a-ignore-ws.png
+clickzone DiffTab(IgnoreWs)
+wait 300
+rclick 120 111
+wait 200
+cmd diff:ctx:Select for Compare
+wait 200
+rclick 120 133
+wait 200
+cmd diff:ctx:Compare with Selected
+wait 1500
+dump
+shot $OUT/shots/09b-compare-files.png
+cmd open:app.py
+wait 300
+cmd goto:9:0
+key shift+down
+key shift+down
+key shift+down
+key cmd+c
+cmd goto:23:0
+key shift+down
+key shift+down
+key shift+down
+key shift+down
+cmd DiffClipboardWithSelection
+wait 800
+dump
+shot $OUT/shots/09c-clipboard.png
+quit

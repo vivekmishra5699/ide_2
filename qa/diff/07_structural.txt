@@ -1,0 +1,34 @@
+# Structural mode (the third mode of the diff tab): a reformatted and
+# reordered TypeScript file and Python file. Text mode marks every
+# reformatted line and shows the swapped functions as removed + added;
+# structural mode leaves the reformatting unmarked, shows the swapped
+# function as moved (with where it went), and marks only the renamed
+# identifier. A file without a grammar says it fell back to the text diff.
+wait 1500
+cmd open:lib/shapes.ts
+wait 300
+cmd GitOpenChanges
+wait 1500
+dump
+shot $OUT/shots/07a-ts-text.png
+clickzone DiffTab(Mode(Structural))
+wait 400
+cmd diff:top:0
+wait 200
+dump
+shot $OUT/shots/07b-ts-structural.png
+cmd open:app.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+cmd diff:top:22
+wait 200
+dump
+shot $OUT/shots/07c-py-structural.png
+clickzone DiffTab(Mode(Split))
+wait 400
+cmd diff:top:22
+wait 200
+dump
+shot $OUT/shots/07d-py-text.png
+quit

@@ -1,0 +1,13 @@
+# Math in the Markdown preview: math.md in the preview (the native web view
+# in the browser panel): three MathML formulas (inline, $$, ```math), the
+# prices and the code span keep their dollars, the broken formula shows its
+# source with the error as a tooltip; task list, table and footnote render.
+cmd open:math.md
+wait 800
+cmd MarkdownPreview
+wait 2500
+cmd polish:webeval:JSON.stringify({math: document.querySelectorAll('math').length, blocks: document.querySelectorAll('.math-block').length, err: (document.querySelector('.math-error')||{}).title, errText: (document.querySelector('.math-error')||{}).textContent, prices: document.body.innerText.includes('Prices stay text: $5 and $10.'), code: (document.querySelector('code')||{}).textContent, escaped: document.body.innerText.includes('$dollars$'), checks: document.querySelectorAll('input[type=checkbox]').length, tables: document.querySelectorAll('table').length, footnotes: document.querySelectorAll('.footnote-definition').length, mathWidth: Math.round(document.querySelector('.math-block math').getBoundingClientRect().width)})
+wait 800
+webshot $OUT/shots/math_preview.png
+wait 1500
+quit

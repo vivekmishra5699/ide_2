@@ -1,0 +1,13 @@
+wait 1500
+cmd open:app.py
+wait 300
+click 800 300
+cmd goto:14:0
+cmd git:permalink
+wait 200
+key shift+down
+key shift+down
+cmd git:permalink
+wait 200
+dump
+quit

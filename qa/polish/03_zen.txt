@@ -1,0 +1,45 @@
+# Zen mode: from a layout with the side bar, the terminal and the Claude
+# panel open, ⌃⌘Z hides all of it (and the activity bar, tab strip,
+# breadcrumbs, status bar) and centres a 100-column editor; a click on the
+# hidden tab strip does nothing; panels can still be opened; Esc Esc puts
+# back exactly the previous layout. Then the centred layout on its own.
+cmd open:src/long.py
+wait 1000
+cmd ToggleTerminal
+wait 800
+cmd ToggleChat
+wait 600
+click 600 400
+dump
+shot $OUT/shots/before.png
+key cmd+ctrl+z
+wait 500
+dump
+shot $OUT/shots/zen.png
+# The tab strip is hidden: a click where README.md's tab was does nothing.
+click 360 46
+wait 200
+dump
+# Typing works; Esc once stays in zen mode.
+text # zen
+key esc
+wait 800
+dump
+key esc
+wait 100
+key esc
+wait 500
+dump
+shot $OUT/shots/after.png
+cmd ToggleChat
+cmd ToggleTerminal
+wait 300
+dump
+cmd ToggleCenteredLayout
+wait 400
+dump
+shot $OUT/shots/centered.png
+cmd ToggleCenteredLayout
+wait 300
+dump
+quit

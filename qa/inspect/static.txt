@@ -1,0 +1,125 @@
+wait 800
+cmd open:index.html
+wait 400
+cmd LivePreview
+wait 3000
+key cmd+shift+c
+wait 300
+cmd inspect:overlay
+dump
+cmd inspect:hover:td.price.sale
+wait 400
+cmd inspect:overlay
+webshot @SHOTS@/static-1-hover.png
+wait 300
+cmd inspect:pick:td.price.sale
+wait 1000
+dump
+shot @SHOTS@/static-2-pick-td.png
+cmd inspect:pick:p.note
+wait 800
+dump
+cmd inspect:pick:li.second
+wait 800
+dump
+cmd inspect:pick:#dynamic li
+wait 800
+dump
+cmd inspect:click:#go
+wait 600
+cmd idetool:browser_eval:{"script":"'counter=' + document.getElementById('n').textContent"}
+wait 300
+dump
+cmd inspect:crumb:3
+wait 300
+dump
+cmd inspect:rule:0
+wait 300
+dump
+shot @SHOTS@/static-3-rule-jump.png
+cmd inspect:click:js:document.querySelector('#fancy').shadowRoot.querySelector('button')
+wait 800
+dump
+cmd inspect:pick:#frame
+wait 800
+dump
+cmd idetool:browser_read:{}
+wait 500
+cmd livevalues:js:document.body.style.paddingBottom = '1500px'; window.scrollTo(0, 140)
+wait 300
+cmd inspect:hover:td.price.sale
+cmd idetool:browser_eval:{"script":"'scrolled ' + scrollY + ' rect top ' + document.querySelector('td.price.sale').getBoundingClientRect().top"}
+cmd inspect:overlay
+webshot @SHOTS@/static-4a-scrolled-hover.png
+cmd inspect:alt:td.price.sale
+wait 1500
+dump
+shot @SHOTS@/static-4b-chip.png
+clickzone Inspect(ChipRemove(0))
+cmd ToggleChat
+cmd inspect:esc
+wait 300
+cmd inspect:overlay
+dump
+cmd inspect:click:#go
+wait 500
+cmd idetool:browser_eval:{"script":"'counter=' + document.getElementById('n').textContent"}
+wait 300
+cmd open:index.html
+cmd goto:29:10
+cmd RevealInPage
+wait 500
+webshot @SHOTS@/static-4-reveal.png
+wait 1500
+dump
+cmd InspectElement
+cmd goto:12:0
+text <!-- a line added above -->
+key enter
+cmd Save
+wait 3000
+cmd inspect:overlay
+cmd inspect:pick:li.second
+wait 800
+dump
+cmd browse:@FOREIGN@
+wait 2500
+cmd inspect:overlay
+cmd inspect:pick:#x
+wait 800
+dump
+shot @SHOTS@/static-5-unresolved.png
+cmd inspect:off
+clickzone BrowserClear
+wait 200
+cmd inspect:overlay
+dump
+shot @SHOTS@/static-6-off.png
+cmd open:index.html
+cmd LivePreview
+wait 3000
+cmd inspect:on
+wait 300
+cmd inspect:nativesel:click:#go
+wait 1200
+cmd idetool:browser_eval:{"script":"'native counter=' + document.getElementById('n').textContent"}
+wait 300
+dump
+cmd inspect:nativesel:altclick:td.price
+wait 2500
+dump
+cmd ToggleChat
+cmd inspect:off
+cmd inspect:nativesel:click:#go
+wait 800
+cmd idetool:browser_eval:{"script":"'native counter=' + document.getElementById('n').textContent"}
+wait 300
+cmd inspect:on
+cmd inspect:pick:span.badge
+wait 1200
+dump
+cmd inspect:rule:0
+wait 300
+dump
+shot @SHOTS@/static-7-scss-via-map.png
+quit

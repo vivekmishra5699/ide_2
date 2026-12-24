@@ -1,0 +1,65 @@
+# The explorer's context menu: every entry on a row and on the empty space
+# below the rows, and what each does — Open in Integrated Terminal (the
+# shell starts in that folder), Reveal in Finder and Copy Path (recorded,
+# not done, in a test run), New File in that folder, Rename, Move to Trash
+# on a multi-selection, Collapse All, Refresh.
+# Menu items are clicked by label (`cmd qa:ctx:LABEL`), not by position:
+# the diff track's "Select for Compare" moved every row below Duplicate.
+# Rows: 0 assets 67, 1 docs 89, 2 src 111, 3 app.js 133, 4 notes.txt 155,
+# 5 README.md 177.
+wait 1500
+rclick 120 111
+dump
+#! log STATE explorer-menu: path=Some("src") items=["New File…", "New Folder…", "Find in Folder…", "-", "Cut", "Copy", "Paste", "Duplicate", "Select for Compare", "-", "Copy Path", "Copy Relative Path", "-", "Rename…", "Move to Trash", "-", "Reveal in Finder", "Open in Integrated Terminal", "-", "Collapse All", "Refresh"]
+shot $OUT/shots/06-menu.png
+cmd qa:ctx:Open in Integrated Terminal
+wait 2500
+text pwd
+key enter
+wait 1000
+term
+#! log /proj/src
+# Back to the tree; Reveal in Finder and Copy Path on app.js.
+rclick 120 133
+cmd qa:ctx:Reveal in Finder
+rclick 120 133
+cmd qa:ctx:Copy Path
+dump
+#! log STATE external: reveal
+#! log /proj/app.js
+#! log STATE external: pasteboard text
+# New File inside docs from the menu.
+rclick 120 89
+cmd qa:ctx:New File…
+text new.md
+key enter
+wait 300
+dump
+#! exists docs/new.md
+# Rows: 0 assets, 1 docs, 2 docs/guide.md, 3 docs/new.md 133, 4 src,
+# 5 app.js 177, 6 notes.txt 199, 7 README.md 221. Rename notes.txt.
+rclick 120 199
+cmd qa:ctx:Rename…
+text notes-renamed
+key enter
+wait 300
+#! exists notes-renamed.txt
+#! missing notes.txt
+# Move to Trash from the menu, on two selected entries.
+click 120 177
+click 120 221 cmd
+rclick 120 221
+cmd qa:ctx:Move to Trash
+wait 300
+dump
+#! missing app.js
+#! missing README.md
+# The menu on the empty space below the rows (the workspace root).
+rclick 120 600
+dump
+#! log STATE explorer-menu: path=Some("") items=["New File…", "New Folder…", "Find in Folder…", "-", "Paste", "-", "Copy Path", "Copy Relative Path", "-", "Reveal in Finder", "Open in Integrated Terminal", "-", "Collapse All", "Refresh"]
+shot $OUT/shots/06-root-menu.png
+cmd qa:ctx:Collapse All
+dump
+#! log rows=["assets", "docs", "src", "notes-renamed.txt"]
+quit

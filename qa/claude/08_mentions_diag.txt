@@ -1,0 +1,32 @@
+wait 1500
+cmd ToggleChat
+cmd open:app.py
+wait 6000
+cmd chatx:diag:app.py:error
+cmd chatx:diag::
+cmd chatx:diag:util.py:
+cmd chatx:diag:nope.py:
+cmd chatsend:[[diag {"file":"app.py","severity":"error"}]]
+wait 1200
+dump
+shot $OUT/shots/01_tool_card.png
+clickzone ChatFocusInput
+text @
+wait 200
+dump
+text sr
+wait 200
+dump
+shot $OUT/shots/02_folder_menu.png
+key enter
+text @diag
+wait 200
+dump
+key enter
+text what is wrong here?
+wait 100
+dump
+key enter
+wait 1000
+dump
+quit

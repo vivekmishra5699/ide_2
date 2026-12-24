@@ -1,0 +1,9 @@
+1 STATE panedividers: v@842 h@452
+1 STATE pane 0: rect=284,28,600,876
+1 STATE panedividers: v@600 h@300
+1 STATE pane 1: rect=600,28,1400,300
+# Past the edge: the right column keeps its minimum width (180) and the
+# bottom pane its minimum height (120).
+1 STATE pane 1: rect=1220,28,1400,300
+1 STATE pane 2: rect=1220,756,1400,876
+1 STATE panedividers: v@842 h@452

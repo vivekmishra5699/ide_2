@@ -1,0 +1,28 @@
+wait 1500
+cmd ToggleChat
+cmd chatsend:[[fail rate]] first
+wait 700
+dump
+shot $OUT/shots/01_rate.png
+cmd chatsend:[[fail context]] second
+wait 700
+dump
+shot $OUT/shots/02_context.png
+cmd chatsend:[[fail conn]] third
+wait 700
+dump
+shot $OUT/shots/03_conn.png
+clickzone ChatX(Retry)
+wait 700
+dump
+cmd chatsend:[[die]] fourth
+wait 1500
+dump
+shot $OUT/shots/04_exited.png
+clickzone ChatX(Retry)
+wait 1500
+dump
+cmd chatsend:back to normal
+wait 1200
+dump
+quit

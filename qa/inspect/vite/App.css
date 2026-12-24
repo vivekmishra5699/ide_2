@@ -1,0 +1,44 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  background: #3b82f6;
+  color: white;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.todos {
+  list-style: none;
+  padding: 0;
+}
+
+.todo {
+  padding: 8px 12px;
+  border-bottom: 1px solid #333;
+}
+
+.todo.done {
+  color: #888;
+  text-decoration: line-through;
+}
+
+.mark {
+  display: inline-block;
+  width: 1.5em;
+}
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+}

@@ -1,0 +1,66 @@
+wait 2500
+cmd open:app.py
+wait 300
+cmd line:13
+key cmd+i
+text [[error]] break
+key enter
+wait 1200
+dump
+buf 12 17
+shot $OUT/shots/05_01_error.png
+key cmd+a
+text [[refuse]] do something odd
+key enter
+wait 1000
+dump
+buf 12 17
+key cmd+a
+text [[fence]] add docs
+key enter
+wait 1200
+dump
+buf 12 19
+key escape
+wait 300
+dump
+buf 12 17
+cmd line:13
+key cmd+i
+text [[alt]] try twice
+key enter
+wait 1200
+clickzone Assist(Retry)
+wait 1500
+dump
+buf 12 20
+shot $OUT/shots/05_02_alternatives.png
+clickzone Assist(Alternative)
+wait 300
+dump
+buf 12 20
+clickzone Assist(ShowSent)
+wait 400
+dump
+shot $OUT/shots/05_03_sent.png
+clickzone Assist(Reject)
+wait 300
+dump
+buf 12 17
+cmd line:3
+key cmd+i
+text write a main guard
+key enter
+wait 1200
+dump
+key enter
+wait 300
+buf 1 5
+dump
+cmd open:.env
+wait 400
+key cmd+i
+wait 200
+dump
+shot $OUT/shots/05_04_env.png
+quit

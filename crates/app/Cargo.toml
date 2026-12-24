@@ -1,0 +1,133 @@
+[package]
+name = "ide-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "ide2"
+path = "src/main.rs"
+
+[dependencies]
+winit.workspace = true
+wgpu.workspace = true
+pollster.workspace = true
+bytemuck.workspace = true
+cosmic-text = { workspace = true, optional = true }
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+portable-pty.workspace = true
+parking_lot.workspace = true
+mimalloc.workspace = true
+pulldown-cmark = { workspace = true, features = ["html"] }
+# LaTeX → MathML for the Markdown preview (`$…$`, `$$…$$`, ```math);
+# pure Rust, WebKit draws MathML itself.
+latex2mathml = "0.2"
+dirs.workspace = true
+rfd.workspace = true
+arboard = "3"
+base64 = "0.22"
+# Poetry names a project's virtualenv after a SHA-256 of its path
+# (`term_shell.rs`). Already in the tree through other crates.
+sha2 = "0.10"
+regex.workspace = true
+# Opening files in legacy encodings (Latin-1, Shift-JIS, UTF-16…) and
+# writing them back the same way.
+encoding_rs = "0.8"
+chardetng = "1"
+# Workspace scan honours .gitignore / .ignore / global excludes (ripgrep's
+# walker).
+ignore = "0.4"
+# Glob matching for .editorconfig sections and the inline-completion
+# exclusions (already in the tree through `ignore`).
+globset = "0.4"
+
+reqwest.workspace = true
+
+# Syntax highlighting (tree-sitter). Grammars expose a `LanguageFn` via the
+# ABI-stable `tree-sitter-language` crate, so minor tree-sitter bumps are safe.
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-javascript = "0.23"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-json = "0.24"
+tree-sitter-go = "0.23"
+tree-sitter-c = "0.24"
+tree-sitter-css = "0.23"
+tree-sitter-html = "0.23"
+tree-sitter-bash = "0.25"
+tree-sitter-md = "0.5"
+tree-sitter-yaml = "0.7"
+tree-sitter-toml-ng = "0.7"
+tree-sitter-cpp = "0.23"
+tree-sitter-dart = "0.3"
+# Web: SCSS / LESS stylesheets, Vue and Svelte components (Astro uses the
+# HTML grammar with its frontmatter injected as TypeScript).
+tree-sitter-scss = "1"
+tree-sitter-less = "1"
+tree-sitter-vue-next = "0.1"
+tree-sitter-svelte-ng = "1"
+
+git2.workspace = true
+# File watching (FSEvents on macOS): external changes reach open buffers,
+# the explorer and git status.
+notify.workspace = true
+png = "0.18"
+# SVG rasterizer: the image viewer's SVG preview and extension icon themes
+# (file icons shipped as SVG).
+resvg = { version = "0.50", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+# TextMate grammars from extensions are written for Oniguruma regular
+# expressions (look-behind, \G, back-references); nothing else runs them
+# faithfully. Built from bundled C source and linked statically.
+onig = { version = "6", default-features = false }
+# Older grammars are property lists (.tmLanguage) rather than JSON.
+plist = "1"
+# Extension packages (.vsix) are zip archives.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# Embedded browser panel: the OS web view (WKWebView on macOS) as a child of
+# the IDE window.
+wry = { version = "0.55", default-features = false, features = ["devtools", "protocol"] }
+ide-browser = { path = "../browser" }
+crossbeam-channel.workspace = true
+
+ide-ai = { path = "../ai" }
+# Codicon names (`$(check)` in an extension's status bar text) come from the
+# icon font's own glyph names. Already in the tree through resvg.
+ttf-parser = "0.25"
+# The extension host: this binary runs it as `ide2 --extension-host`.
+ide-exthost = { path = "../exthost" }
+ide-buffer = { path = "../buffer" }
+ide-editor = { path = "../editor" }
+ide-lsp-client = { path = "../lsp_client" }
+ide-dap-client = { path = "../dap_client" }
+# Terminal emulation (grid, scrollback, escape sequences) for the integrated
+# terminal; the PTY itself is portable-pty.
+alacritty_terminal = { version = "0.26", default-features = false }
+
+[features]
+sysalloc = []
+# Use the portable cosmic-text text backend even on macOS, where the default
+# is CoreText (`text_ct.rs`). It is always used on other platforms.
+cosmic = ["dep:cosmic-text"]
+
+# Objective-C runtime access for the one WebKit call wry doesn't wrap
+# (page snapshots). Same versions wry itself builds against.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+# The Keychain, for the Copilot sign-in token (already in the tree through
+# reqwest's native-tls).
+security-framework = "3"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+cosmic-text.workspace = true
+
+[dev-dependencies]
+naga = { version = "26", features = ["wgsl-in"] }
+pollster.workspace = true

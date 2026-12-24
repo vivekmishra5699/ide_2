@@ -1,0 +1,39 @@
+# (qa2-nav) A large project with everything on: 300 tests (gen_big.py) run
+# once (Test Explorer rows and the explorer's markers), src/big.ts (20,000
+# lines, gen_big20k.py) in two panes, the Outline view shown, typing 60
+# keys in one pane. Run with QA_ENV="IDE2_PERF=1" and
+# TESTS_PROJECT=OUT/big. `perf[…]` lines: frame times of the same typing
+# with the plain side bar (baseline) and with the Outline view; the
+# outline's worker re-walks the file after a pause (`worker_ms`), never per
+# key (`parsed=` grows by a few, not by 60).
+wait 1500
+cmd FocusTestExplorer
+wait 2500
+clickzone Tests(RunAll)
+wait 12000
+cmd open:src/big.ts
+wait 2500
+cmd SplitEditor
+wait 800
+cmd FocusExplorer
+wait 300
+key escape
+cmd goto:3000:1
+wait 500
+cmd perf:reset
+cmd bench:type60
+wait 6000
+cmd perf:report:type-explorer
+dump
+cmd FocusOutline
+wait 800
+key escape
+cmd goto:3100:1
+wait 1200
+cmd perf:reset
+cmd bench:type60
+wait 6000
+cmd perf:report:type-outline
+dump
+shot $OUT/shots/19_big.png
+quit

@@ -1,0 +1,18 @@
+1 STATE import: sources=\["VS Code", "Cursor"\]
+1 STATE import-ext: ms-python.vscode-pylance \[ \] Built in openvsx=missing
+1 STATE import-ext: streetsidesoftware.code-spell-checker \[x\] Works openvsx=there
+# Closed while it runs: it goes on, and says so when it is done.
+1 STATE import: .*phase=Running
+1 STATE toast Success: .*[Ii]mport
+1 STATE import-report: ok 12 settings imported
+1 STATE import-report: ok 3 keyboard shortcuts added. 1 for commands ide_2 doesn't have: some.unknownCommand
+1 STATE import-report: ok Theme: Dracula Theme
+1 STATE import-report: ok File icons: Material Icon Theme
+# A snippet of the profile, typed and expanded.
+1 BUF +1 \| if __name__ == "__main__":
+1 BUF +2 \|     main\(\)
+# What it installed really runs: none failed to start, and the spell checker
+# marks the wrong word in README.md.
+1 !could not start
+1 STATE host-ext streetsidesoftware.code-spell-checker active
+1 STATE diag: \[exthost\] .*"sentense": Misspelled word

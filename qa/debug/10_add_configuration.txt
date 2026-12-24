@@ -1,0 +1,19 @@
+# "Debug: Add Configuration…" writes a starter .vscode/launch.json for the
+# project and opens it (FIXTURE bare: Python; rust-ok: an lldb entry with
+# preLaunchTask "cargo build"). Its first entry is then started by name: for
+# rust-ok the task builds and the launch is recorded (WOULD-LAUNCH, lldb is
+# never started in tests); for bare it runs app.py under debugpy.
+wait 1500
+cmd FocusDebug
+cmd DebugAddConfiguration
+wait 800
+dump
+buf
+shot @OUT@/10_launch_json.png
+cmd open:app.py
+cmd DebugSelect
+wait 500
+key enter
+wait 30000
+dump
+quit

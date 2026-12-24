@@ -1,0 +1,36 @@
+wait 1500
+cmd open:src/index.ts
+wait 5000
+key cmd+alt+m
+wait 1500
+shot @OUT@/shots/ts-map.png
+cmd canvas:focus:src/index.ts
+wait 800
+cmd canvas:cmdclick:src/index.ts:11:29
+wait 4000
+cmd canvas:cards
+shot @OUT@/shots/ts-card1.png
+cmd canvas:cmdclick:#1:22:15
+wait 4000
+cmd canvas:cards
+shot @OUT@/shots/ts-card2-chained.png
+cmd canvas:dragcard:2:0:160
+wait 400
+cmd canvas:cards
+cmd canvas:closecard:2
+wait 400
+cmd canvas:cards
+dump
+cmd canvas:fit
+wait 600
+cmd open:src/util/format.ts
+wait 800
+dump
+shot @OUT@/shots/ts-flown-to-opened-file.png
+cmd canvas:focus:src/geometry/vector.ts
+wait 800
+cmd canvas:dclick:src/geometry/vector.ts:9:10
+wait 900
+dump
+shot @OUT@/shots/ts-opened-in-editor.png
+quit

@@ -1,0 +1,4 @@
+// Hand-written: this comment and the entry below must survive every edit.
+[
+  { "key": "cmd+alt+j", "command": "workbench.action.togglePanel" }, // mine
+]

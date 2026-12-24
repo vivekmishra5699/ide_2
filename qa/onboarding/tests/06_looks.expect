@@ -1,0 +1,2 @@
+1 STATE welcome: up=true
+2 STATE welcome: up=true .*scroll=[1-9]

@@ -1,0 +1,35 @@
+# Four panes in a 2x2 grid, each with its own file; typing in each one
+# lands in that pane's file only; the focused pane's carets blink, the
+# others' are steady.
+wait 800
+cmd open:alpha.conf
+cmd SplitEditor
+cmd open:beta.conf
+cmd SplitEditorDown
+cmd open:gamma.conf
+cmd panes:focus:0
+cmd SplitEditorDown
+cmd open:delta.conf
+wait 400
+dump
+shot $OUT/shots/01_grid.png
+# Type into each pane through a click in its text.
+cmd panes:click:0
+text A0
+cmd panes:click:1
+text B1
+cmd panes:click:2
+text G2
+cmd panes:click:3
+text D3
+wait 300
+dump
+buf 1 3
+cmd panes:click:0
+buf 1 3
+cmd panes:click:1
+buf 1 3
+cmd panes:click:2
+buf 1 3
+shot $OUT/shots/01_typed.png
+quit

@@ -1,0 +1,10 @@
+1 MENU Help > Welcome \| Getting Started \| .*Setup Check.* \| What's New \| Report an Issue \| Copy Version and System Details \| About ide_2
+1 MENU File > .*Clone Repository
+1 STATE toast Success: Copied the version and system details
+1 WEBTEXT .*Getting started
+1 WEBTEXT .*What's new
+1 BUF +1 \| # Problem report
+1 BUF .*Version: 0.1.0
+# Nothing about the user goes into a report.
+1 !BUF .*(example.invalid|Test Person)
+1 BUF .*Your snippets for

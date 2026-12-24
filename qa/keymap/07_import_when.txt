@@ -1,0 +1,29 @@
+# Import from VS Code with `when` clauses we do not know (qa2-app): each
+# key must stay off in the editor of main.py unless its clause holds there
+# (only ⌃⌥6: editorTextFocus && !suggestWidgetVisible). A clause we cannot
+# read is reported, never applied without its condition.
+wait 1500
+cmd open:main.py
+wait 300
+cmd keymap:import
+wait 300
+dump
+cmd keymap:file
+cmd keymap:resolve:ctrl+alt+1
+cmd keymap:resolve:ctrl+alt+2
+cmd keymap:resolve:ctrl+alt+3
+cmd keymap:resolve:ctrl+alt+4
+cmd keymap:resolve:ctrl+alt+5
+cmd keymap:resolve:ctrl+alt+6
+cmd keymap:resolve:ctrl+alt+7
+cmd keymap:resolve:ctrl+alt+8
+key ctrl+alt+1
+key ctrl+alt+2
+key ctrl+alt+3
+key ctrl+alt+4
+key ctrl+alt+5
+key ctrl+alt+7
+key ctrl+alt+8
+wait 300
+dump
+quit

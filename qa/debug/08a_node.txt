@@ -1,0 +1,32 @@
+# Node through js-debug: a conditional breakpoint (`n === 7`), a logpoint
+# (`i={i} n={n}` on line 4, no stop), watches that update, the hover value,
+# and, with the "Uncaught Exceptions" filter ticked (js-debug offers it
+# unticked), a stop on crash.js's TypeError.
+wait 1500
+cmd open:count.js
+cmd FocusDebug
+wait 300
+cmd dbg:cond:5:n === 7
+cmd dbg:log:4:i={i} n={items[i]}
+cmd dbg:watch:total
+cmd dbg:watch:items
+key f5
+wait 8000
+dump
+cmd dbg:expand:watch:1
+cmd dbg:hover:5:6
+wait 1500
+dump
+shot @OUT@/08_node_stopped.png
+key f5
+wait 4000
+dump
+cmd open:crash.js
+cmd dbg:exc:uncaught
+key f5
+wait 8000
+dump
+shot @OUT@/08_node_exception.png
+key shift+f5
+wait 1500
+quit

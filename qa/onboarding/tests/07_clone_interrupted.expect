@@ -1,0 +1,7 @@
+1 STATE clone: .*hang.*running=true
+1 STATE clone: .*hang.*running=false .*done=None
+# Closed while it runs: it goes on, a message with "Open" follows.
+1 STATE clone: .*slow.*running=true
+1 STATE sheet: None
+1 STATE toast Success: Cloned storefront
+1 STATE welcome: up=false no_folder=false .*title="ide_2 — .*/storefront"

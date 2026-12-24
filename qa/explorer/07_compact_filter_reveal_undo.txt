@@ -1,0 +1,82 @@
+# Item 6: compact folders (deep/a/b on one row; the setting turns it off),
+# type-to-filter (letters narrow the tree across the project, Backspace /
+# Esc undo it, Enter opens the file and shows it in the whole tree), the
+# auto-reveal setting, and ⌘Z undoing an F2 rename.
+# Rows (compact): 0 assets 67, 1 deep/a/b 89, 2 docs 111, 3 src 133,
+# 4 app.js 155, 5 notes.txt 177, 6 README.md 199.
+wait 1500
+dump
+#! log rows=["assets", "deep/a/b", "docs", "src", "app.js", "notes.txt", "README.md"]
+click 120 89
+dump
+#! log "deep/a/b", "deep/a/b/Main.java", "docs"
+shot $OUT/shots/07-compact.png
+# Type-to-filter (the tree has the keyboard after the click).
+text util
+dump
+#! log selected=Some("src/util.py") edit=None rows=["src", "src/util.py"]
+shot $OUT/shots/07-filter.png
+key backspace
+key backspace
+key backspace
+key backspace
+dump
+#! log rows=["assets", "deep/a/b", "deep/a/b/Main.java", "docs", "src", "app.js", "notes.txt", "README.md"]
+text zzz
+dump
+#! log STATE explorer: focused=true selected=Some("docs/guide.md") edit=None rows=[]
+key escape
+text help
+dump
+#! log rows=["src", "src/lib", "src/lib/helpers.py"]
+key enter
+wait 300
+dump
+#! log tabs=["README.md@0", "src/lib/helpers.py@0"]
+#! log "src/lib", "src/lib/helpers.py", "src/main.py"
+# Auto-reveal (on by default): opening assets/logo.txt expands assets.
+cmd open:$OUT/proj/assets/logo.txt
+wait 400
+dump
+#! log rows=["assets", "assets/logo.txt", "deep/a/b"
+# Auto-reveal off (settings page): opening docs/guide.md leaves docs shut.
+cmd OpenSettings
+wait 300
+text reveal the active
+wait 200
+clickzone SettingAct(
+key escape
+key escape
+cmd open:$OUT/proj/docs/guide.md
+wait 400
+dump
+#! log tabs=["README.md@0", "src/lib/helpers.py@0", "assets/logo.txt@0", "docs/guide.md@0"]
+#! log edit=None rows=["assets", "assets/logo.txt", "deep/a/b", "deep/a/b/Main.java", "docs", "src", "src/lib", "src/lib/helpers.py", "src/main.py", "src/util.py", "app.js", "notes.txt", "README.md"]
+# Compact folders off (settings page): deep, deep/a, deep/a/b on rows.
+cmd OpenSettings
+wait 300
+text compact folders
+wait 200
+clickzone SettingAct(
+key escape
+key escape
+wait 300
+dump
+#! log rows=["assets", "assets/logo.txt", "deep", "docs"
+# F2 rename, then ⌘Z in the tree undoes it. Rows now: 0 assets, 1 logo.txt,
+# 2 deep, 3 docs, 4 src, 5 lib, 6 helpers.py, 7 main.py, 8 util.py,
+# 9 app.js, 10 notes.txt 287.
+click 120 287
+key f2
+text renamed
+key enter
+wait 300
+dump
+#! log moved[\"notes.txt>renamed.txt\"]
+key cmd+z
+wait 300
+dump
+#! exists notes.txt
+#! missing renamed.txt
+#! exists deep/a/b/Main.java
+quit

@@ -1,0 +1,9 @@
+# Phase 2 (relaunch): README.md — the startup file again, and the session's
+# active tab — has its fold back; py/app.py comes back unsaved (hot exit)
+# with its fold.
+wait 2000
+dump
+cmd open:py/app.py
+wait 800
+dump
+quit

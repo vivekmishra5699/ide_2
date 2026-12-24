@@ -1,0 +1,17 @@
+# Rust F5 builds first (run with FIXTURE rust-ok, then rust-bad). lldb is
+# never started here: `dbg:dryrun` (and IDE2_DEBUG_DRYRUN=1 from run.sh)
+# records the launch it would make as `WOULD-LAUNCH lldb program=…`.
+#  - rust-ok: `cargo build --bin hello-dbg` runs (Debug Console), then the
+#    launch would debug target/debug/hello-dbg — the binary just built;
+#  - rust-bad: the build fails, its errors are in the Debug Console and
+#    nothing is launched.
+wait 1500
+cmd dbg:dryrun
+cmd open:src/main.rs
+cmd FocusDebug
+wait 300
+key f5
+wait 40000
+dump
+shot @OUT@/09_rust.png
+quit

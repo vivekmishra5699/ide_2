@@ -1,0 +1,24 @@
+wait 900
+cmd ShowExtensions
+wait 500
+text gitlens
+wait 4000
+dump
+shot $OUT/shots/01_search.png
+key cmd+a
+text github pull requests
+wait 4000
+dump
+shot $OUT/shots/02_search.png
+clickzone ExtRowAct(1, Install)
+wait 2500
+dump
+shot $OUT/shots/03_warned.png
+key escape
+cmd ShowExtensions
+key cmd+a
+text pylance
+wait 3000
+dump
+shot $OUT/shots/04_pylance.png
+quit

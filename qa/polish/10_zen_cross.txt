@@ -1,0 +1,53 @@
+# (post-merge QA) Zen mode over a busy layout: two panes side by side (the
+# right one a work-tree diff), the Outline view in the side bar, the
+# terminal, the Claude panel with two conversations, the inline assistant
+# field open. Zen hides the chrome and gives the panes the full width
+# (side by side, each would get ~38 columns of a 100-column column); Esc
+# Esc puts back the identical pane tree, side-bar view, terminal, chat
+# and conversations. Then the centred layout with the panes stacked.
+cmd open:src/long.py
+wait 800
+cmd type:# changed
+cmd SplitEditor
+cmd GitOpenChanges
+wait 1500
+cmd panes:focus:0
+cmd FocusOutline
+wait 500
+cmd ToggleTerminal
+wait 800
+cmd ToggleChat
+wait 400
+cmd ClaudeNewConversation
+wait 400
+cmd ToggleChat
+cmd ToggleChat
+wait 300
+# A click in the left pane's text gives the editor the keyboard (⌘I in
+# the Claude prompt is the prompt's own: the assistant would not open).
+cmd panes:click:0
+key cmd+i
+wait 400
+dump
+shot $OUT/shots/zen_cross_before.png
+key escape
+key ctrl+cmd+z
+wait 600
+dump
+shot $OUT/shots/zen_cross_on.png
+key escape
+key escape
+wait 600
+dump
+shot $OUT/shots/zen_cross_after.png
+# Stacked panes: the centred column still applies.
+cmd panes:focus:1
+cmd CloseEditorGroup
+cmd SplitEditorDown
+wait 400
+cmd ToggleCenteredLayout
+wait 400
+dump
+shot $OUT/shots/zen_cross_stacked.png
+cmd ToggleCenteredLayout
+quit

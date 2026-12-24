@@ -1,0 +1,18 @@
+wait 1500
+cmd ToggleChat
+wait 5000
+cmd chatmodel:haiku
+cmd chatsend:Reply with only the word ALPHA.
+cmd threads:new
+cmd chatmodel:haiku
+cmd chatsend:Reply with only the word BRAVO.
+wait 1200
+dump
+shot $OUT/shots/01_two_real_working.png
+wait 20000
+dump
+shot $OUT/shots/02_two_real_done.png
+cmd threads:switch:0
+wait 400
+shot $OUT/shots/03_first_shown.png
+quit

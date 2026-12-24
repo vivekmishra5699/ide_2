@@ -1,0 +1,23 @@
+wait 1500
+shot $OUT/shots/01_page.png
+clickzone Onb(Setup)
+wait 2500
+dump
+shot $OUT/shots/02_sheet.png
+key end
+wait 100
+shot $OUT/shots/03_end.png
+key home
+clickzone Onb(Fix(Node))
+wait 300
+clickzone Onb(Fix(Claude))
+wait 300
+clickzone Onb(Fix(ShellCommand))
+wait 1200
+dump
+clickzone Onb(Fix(GitIdentity))
+wait 1500
+term
+dump
+shot $OUT/shots/04_terminal.png
+quit

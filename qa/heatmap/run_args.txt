@@ -1,0 +1,42 @@
+# Run with Arguments… (palette), plain ⌘R reusing them, ⌥-click on Profile
+# (prompt pre-filled), Run again keeping them, ⌥-click on Run for Node.
+# Expect in the terminal: PYARGV ['--name', 'two words', 'x'] (twice),
+# STATE profile-run command="python argv.py --name \"two words\" x", and
+# JSARGV ["its","a b","--flag=1"]. Window 1400x900 (button positions).
+wait 1500
+cmd open:argv.py
+wait 400
+key cmd+shift+p
+wait 200
+text Run with Arguments
+wait 300
+shot @OUT@/args_palette.png
+key enter
+wait 300
+shot @OUT@/args_prompt_empty.png
+text --name "two words" x
+key enter
+wait 3000
+term
+key cmd+r
+wait 3000
+term
+click 1343 76 alt
+wait 400
+shot @OUT@/args_prompt_prefilled.png
+key enter
+wait 6000
+dump
+shot @OUT@/args_hotspots.png
+clickzone Profile(Rerun)
+wait 6000
+dump
+cmd open:argv.js
+wait 400
+click 1276 76 alt
+wait 300
+text 'it''s' "a b" --flag=1
+key enter
+wait 3000
+term
+quit

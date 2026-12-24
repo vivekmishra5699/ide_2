@@ -1,0 +1,26 @@
+cmd focus:off
+wait 5000
+dump
+cmd FocusSearch
+text v12 = 12
+wait 2000
+key tab
+text v12 = nope12
+key enter
+wait 2500
+dump
+cmd ToggleProblems
+wait 500
+shot @SHOTS@/sessB_problems_before.png
+cmd open:scripts/sync.py
+wait 9000
+dump
+buf
+cmd goto:5:0
+commit z1 = "😀é" + nope1
+key enter
+wait 4000
+dump
+buf
+shot @SHOTS@/sessB_problems_after.png
+quit

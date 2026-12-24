@@ -1,0 +1,23 @@
+# The chat's "new conversation" while Claude's debug_start waits on a
+# program that never stops: the wait is answered ("The conversation was
+# reset."), the program keeps running, and the "Claude · …" chips go
+# (driving=None) — the session is the user's now. No Claude CLI involved.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+cmd ToggleChat
+wait 1500
+cmd idetool:debug_start:{"file":"loop.py","timeout":120}
+wait 3000
+dump
+shot @OUT@/reset_before.png
+cmd threads:clear
+wait 2000
+dump
+shot @OUT@/reset_after.png
+cmd idetool:debug_status:{}
+wait 500
+key shift+f5
+wait 2000
+dump
+quit

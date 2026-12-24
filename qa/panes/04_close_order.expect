@@ -1,0 +1,8 @@
+1 STATE panes: n=4 focused=3 zoom=- tree=row\(0.50: col\(0.50: 0, 3\), col\(0.50: 1, 2\)\)
+1 STATE panes: n=3 focused=1 zoom=- tree=row\(0.50: col\(0.50: 0, 2\), 1\)
+1 STATE pane 1: rect=842,28,1400,876
+1 STATE panes: n=2 focused=[01] zoom=- tree=row\(0.50: 1, 0\)
+1 STATE pane 1: rect=284,28,842,876
+1 STATE panes: n=1 focused=0 zoom=- tree=0
+1 STATE panes: n=4 .* tree=col\(0.50: 0, row\(0.50: 1, row\(0.50: 3, 2\)\)\)
+1 STATE panes: n=1 focused=0 zoom=- tree=0$

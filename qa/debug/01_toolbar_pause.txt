@@ -1,0 +1,35 @@
+# The toolbar and Pause (F6) on a program that never stops by itself:
+# F5 runs spin.py, the toolbar shows Pause; F6 pauses (state Stopped, frames
+# and `count` in Variables); the toolbar's Step Over steps, Continue runs,
+# its Pause pauses again, Stop ends the session. The "thread 1" chip lists
+# the threads (debugpy: MainThread).
+wait 1500
+cmd open:spin.py
+cmd FocusDebug
+wait 300
+key f5
+wait 5000
+dump
+shot @OUT@/01_running.png
+key f6
+wait 2500
+dump
+shot @OUT@/01_paused.png
+clickzone Dbg(Thread)
+wait 800
+dump
+shot @OUT@/01_threads.png
+key escape
+clickzone Dbg(Tool(1))
+wait 1500
+dump
+clickzone Dbg(Tool(0))
+wait 1200
+dump
+clickzone Dbg(Tool(0))
+wait 2000
+dump
+clickzone Dbg(Tool(5))
+wait 1500
+dump
+quit

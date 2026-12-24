@@ -1,0 +1,25 @@
+# Node (split.js), TypeScript through tsx (split.ts, source-mapped) and Bun
+# (bunproj/split.ts): each run with the profiler, known 10/30/60 split.
+wait 1200
+cmd open:split.js
+wait 500
+cmd RunWithProfiler
+wait 7000
+dump
+shot @OUT@/node_js.png
+cmd open:split.ts
+wait 500
+cmd RunWithProfiler
+wait 12000
+dump
+shot @OUT@/node_ts.png
+cmd open:bunproj/split.ts
+wait 500
+cmd RunWithProfiler
+wait 7000
+dump
+shot @OUT@/bun_ts.png
+cmd profile:mode:funcs
+wait 300
+shot @OUT@/bun_funcs.png
+quit

@@ -1,0 +1,21 @@
+# Prettier (esbenp.prettier-vscode 12, an ES-module extension) formats
+# through the extension host: Format Document, then format on save.
+# Run with IDE2_TEST_SETTINGS='{"format_on_save": true}'.
+wait 2500
+cmd open:src/ugly.js
+wait 6000
+dump
+cmd FormatDocument
+wait 4000
+buf
+# Make it ugly again and save: format on save goes through Prettier too.
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+wait 300
+cmd Save
+wait 5000
+buf
+dump
+cmd surface:channel:Prettier
+quit

@@ -1,0 +1,17 @@
+wait 1200
+cmd open:long_cjk.txt
+wait 300
+key end
+wait 200
+dump
+shot $OUT/shots/10_hscroll_end.png
+key left
+key left
+key left
+key left
+dump
+key home
+wait 200
+dump
+shot $OUT/shots/10_hscroll_home.png
+quit

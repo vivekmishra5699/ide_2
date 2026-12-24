@@ -1,0 +1,29 @@
+wait 1500
+cmd ToggleChat
+cmd chatsend:[[slow 6]] working
+wait 1000
+dump
+wait 2600
+dump
+cmd chatsend:[[slow 12]] to be stopped
+wait 1000
+dump
+clickzone ChatStop
+wait 800
+dump
+cmd chatsend:[[bash ls]]
+wait 800
+dump
+key cmd+alt+y
+wait 800
+dump
+cmd chatsend:[[slow 12]] to be reset
+wait 1000
+dump
+cmd threads:clear
+wait 800
+dump
+cmd chatsend:[[die]]
+wait 1500
+dump
+quit

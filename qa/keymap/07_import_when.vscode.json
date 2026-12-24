@@ -1,0 +1,12 @@
+// VS Code bindings whose `when` uses context keys and operators this app
+// does not know (qa2-app): none may become an unconditional binding.
+[
+  { "key": "ctrl+alt+1", "command": "workbench.action.files.save", "when": "editorHoverVisible" },
+  { "key": "ctrl+alt+2", "command": "workbench.action.files.save", "when": "resourceExtname =~ /\\.tsx?$/" },
+  { "key": "ctrl+alt+3", "command": "workbench.action.files.save", "when": "view == workbench.explorer.fileView && listFocus" },
+  { "key": "ctrl+alt+4", "command": "workbench.action.files.save", "when": "config.editor.stablePeek" },
+  { "key": "ctrl+alt+5", "command": "workbench.action.files.save", "when": "resourceLangId in myLanguages" },
+  { "key": "ctrl+alt+6", "command": "workbench.action.files.save", "when": "editorTextFocus && !suggestWidgetVisible" },
+  { "key": "ctrl+alt+7", "command": "workbench.action.files.save", "when": "isLinux || isWindows" },
+  { "key": "ctrl+alt+8", "command": "workbench.action.files.save", "when": "editorLangId != 'python' && activeEditorGroupIndex > 1" }
+]

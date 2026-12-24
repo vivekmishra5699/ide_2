@@ -1,0 +1,36 @@
+wait 1200
+cmd open:rs/main.rs
+wait 1500
+key ctrl+g
+text 41
+key enter
+wait 200
+key cmd+shift+o
+wait 400
+dump
+shot $OUT/shots/02_picker.png
+text @fn
+wait 200
+dump
+key down
+wait 200
+dump
+shot $OUT/shots/02_preview.png
+key escape
+wait 200
+dump
+key cmd+shift+o
+text :
+wait 200
+dump
+shot $OUT/shots/02_grouped.png
+key escape
+key cmd+shift+o
+text dist
+key enter
+wait 200
+dump
+key ctrl+-
+wait 200
+dump
+quit

@@ -1,0 +1,16 @@
+# Code Spell Checker (its server forked over IPC, ES-module-era client)
+# marks misspelled words; Auto Rename Tag (language client over IPC,
+# used to hang) renames the closing tag as the opening one is edited.
+# Run with both extensions installed.
+wait 2500
+cmd open:notes.md
+wait 9000
+dump
+cmd open:index.html
+wait 4000
+cmd goto:6:6
+text ara
+wait 3000
+buf
+dump
+quit

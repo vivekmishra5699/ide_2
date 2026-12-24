@@ -1,0 +1,5 @@
+cmd focus:off
+wait 500
+cmd open:minified.js
+wait 12000
+quit

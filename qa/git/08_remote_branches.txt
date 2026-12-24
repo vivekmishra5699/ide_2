@@ -1,0 +1,35 @@
+wait 3000
+dump
+cmd GitPullRebase
+wait 2500
+dump
+cmd git:amend
+wait 600
+clickzone GitFocusCommit
+key cmd+a
+text Local change, reworded
+clickzone GitCommit
+wait 2000
+cmd GitForcePush
+wait 2500
+dump
+cmd GitDeleteBranch
+wait 200
+cmd palette:old
+key enter
+wait 500
+cmd GitDeleteBranch
+wait 200
+cmd palette:unmerged
+key enter
+wait 500
+cmd GitRenameBranch
+wait 200
+key cmd+a
+key backspace
+text trunk
+shot $OUT/shots/08a-rename.png
+key enter
+wait 1200
+dump
+quit

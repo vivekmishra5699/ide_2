@@ -1,0 +1,37 @@
+# (post-merge QA; IDE2_WINDOW_SIZE=900x900) Word wrap on, paused in
+# loop.py:20: a click on the second row of the wrapped line 24 puts the
+# caret on line 24, and Run to Cursor stops there; with vim mode on, the
+# breakpoint condition field takes the typed text (`t > 1`, where vim would
+# read `t` as a motion) and Enter.
+wait 1500
+cmd open:loop.py
+key alt+z
+cmd dbg:add:20
+key f5
+wait 6000
+dump
+shot @OUT@/17_wrapped.png
+# Rows: line 1 at y=102 … line 24 wraps over 562, 582 and 602, line 25
+# is at 622.
+click 600 582
+wait 300
+dump
+cmd DebugRunToCursor
+wait 2500
+dump
+cmd vim:on
+key escape
+# A right-click in the gutter at line 25's row (the `dbg:gutter` hook
+# ignores wrapping, so a real click).
+rclick 296 622
+wait 300
+cmd dbg:menu:Add Conditional Breakpoint…
+wait 300
+text t > 1
+key enter
+wait 500
+dump
+shot @OUT@/17_vim_condition.png
+key shift+f5
+wait 1500
+quit

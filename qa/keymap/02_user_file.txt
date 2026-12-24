@@ -1,0 +1,53 @@
+wait 1500
+cmd open:main.py
+wait 300
+dump
+# ⇧⌘K comments in Python (rebind with a when).
+key shift+cmd+k
+buf 1 1
+key cmd+z
+# In Markdown it does nothing: the default Delete Line was removed.
+cmd open:notes.md
+wait 200
+key shift+cmd+k
+buf 1 2
+cmd open:main.py
+wait 200
+# The added chord deletes the line.
+key cmd+k
+key cmd+d
+buf 1 1
+key cmd+z
+# ⌃⌥S saves, ⌘S does not any more.
+text x
+key cmd+s
+wait 300
+dump
+key ctrl+alt+s
+wait 300
+dump
+cmd keymap:shortcut:Save
+cmd keymap:shortcut:DeleteLine
+cmd keymap:shortcut:ToggleBrowser
+cmd keymap:resolve:shift+cmd+k
+cmd nativemenu:dump
+shot $OUT/shots/02_menu_keys.png
+# The hook rewrites the file at 9 s: live reload.
+wait 8000
+dump
+cmd keymap:resolve:shift+cmd+k
+cmd keymap:shortcut:Save
+cmd nativemenu:dump
+cmd open:notes.md
+wait 200
+key shift+cmd+k
+buf 1 2
+# The hook writes a broken file at 17 s: an error with line and column,
+# the bindings in use stay.
+wait 7000
+dump
+cmd keymap:shortcut:Save
+cmd keymap:resolve:cmd+alt+s
+shot $OUT/shots/02_broken.png
+cmd keymap:file
+quit

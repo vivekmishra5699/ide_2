@@ -1,0 +1,26 @@
+# Phase 1: two groups, delta in both, a pin, an unsaved file and an untitled buffer.
+1 STATE tabstrip: g0\[pin:gamma.conf untitled alpha.conf beta.conf\* delta.conf\] g1\[delta.conf notes.conf >untitled\*\]
+1 STATE hotexit: kept 2 unsaved buffer
+1 !Unsaved changes
+# Phase 2: the same layout, the unsaved texts back, told that beta changed on disk.
+2 STATE hotexit: restored \["beta.conf", "untitled"\] changed_on_disk=\["beta.conf"\]
+2 STATE tabstrip: g0\[pin:gamma.conf alpha.conf beta.conf\* delta.conf\] g1\[delta.conf >notes.conf untitled\*\]
+2 STATE toast Info: Restored unsaved changes to 2 files from the last session
+2 STATE toast Info: beta.conf changed on disk since; your unsaved version is kept
+2 STATE tabs: .*untitled\(modified\)
+2 BUF     1 \| UNSAVED-BETA# beta
+# Undo goes back to the file as it is on disk now.
+2 BUF     1 \| # beta
+2 BUF    57 \| changed outside the editor
+# alpha: two folds and the cursor on line 25.
+2 STATE folds: alpha.conf \[\(1, 10\), \(17, 22\)\]
+2 STATE editor: path=\S*alpha.conf lines=31 cursor=25:5
+# The window frame (a background run records it instead of moving the window).
+2 STATE window: frame=Some\(WindowFrame \{ x: 100.0, y: 120.0, w: 1100.0, h: 700.0
+2 restored=Some\(WindowFrame \{ x: 100.0, y: 120.0, w: 1100.0, h: 700.0
+# Phase 3: reopened after a restart (not in the session): folds and cursor.
+3 STATE folds: alpha.conf \[\(1, 10\), \(17, 22\)\]
+3 STATE editor: path=\S*alpha.conf lines=31 cursor=25:5
+# The frame from a missing screen lands on this one.
+3 restored=Some\(WindowFrame \{ x: [0-9.]+, y: [0-9.]+, w: 1100.0, h: 700.0
+3 !restored=Some\(WindowFrame \{ x: 6000

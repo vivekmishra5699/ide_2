@@ -1,0 +1,5 @@
+# pyright's problem, the run marks, the git change are there.
+1 STATE editor: path=\S*test_calc.py .*diagnostics=[1-9]
+1 ZONE +289 +152 +14 +20  Tests\(Gutter\(3,
+# x 311 set a breakpoint on line 4, nothing else.
+1 STATE dbg bps=\["tests/test_calc.py:4

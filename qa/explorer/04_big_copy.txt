@@ -1,0 +1,31 @@
+# A big folder (10,000 files in 100 folders, made by 04_big_copy.setup.sh) is
+# copied off the UI thread: a progress toast counts up while the UI keeps
+# drawing; then "Copied …" and the copy is selected. ⌘Z sends it to the
+# (test) trash.
+# Rows: 0 assets 67, 1 big 89, 2 docs 111, 3 src 133, ...
+wait 1500
+click 120 89
+key cmd+c
+click 120 89
+key cmd+v
+wait 400
+shot $OUT/shots/04-progress.png
+dump
+#! log STATE explorer-ops: clip=copy["big"] drag=none job=true
+wait 200
+dump
+wait 1500
+dump
+wait 1500
+dump
+wait 4000
+dump
+#! log Copying…
+#! log Copied big copy (10101 files and folders)
+#! missing big copy/d99/f99.txt
+#! log selected=Some("big copy")
+key cmd+z
+wait 1000
+dump
+#! missing big copy
+quit

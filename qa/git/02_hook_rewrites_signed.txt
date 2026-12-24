@@ -1,0 +1,27 @@
+wait 1500
+cmd open:src/util.js
+wait 300
+click 800 450
+cmd goto:10:0
+key end
+key left
+key left
+key left
+key left
+key left
+key left
+text #
+cmd Save
+wait 400
+cmd FocusSourceControl
+wait 600
+clickzone GitFocusCommit
+text Number the item labels
+dump
+shot $OUT/shots/02a-commit-tracked.png
+clickzone GitCommit
+wait 3000
+dump
+buf 1 3
+shot $OUT/shots/02b-after.png
+quit

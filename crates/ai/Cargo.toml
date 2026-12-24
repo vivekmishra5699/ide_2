@@ -1,0 +1,18 @@
+[package]
+name = "ide-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tracing.workspace = true
+ide-lsp-client = { path = "../lsp_client" }
+url = "2"
+dirs = "6"

@@ -1,0 +1,131 @@
+# debug_start / debug_evaluate / conditional breakpoints ask first: the
+# script presses Allow (`clicknth 0 ChatPermission(`) every 3 s.
+# Live: the real Claude CLI finds billing.py's bug with the debugger.
+# Uses the signed-in Claude subscription; takes 1-3 minutes.
+wait 1500
+cmd open:billing.py
+wait 500
+cmd chatsend:billing.py prints the wrong subtotal for bob (expected 54.00) and carol (expected 39.00); alice's is right. Use the debugger to find out why. Don't edit any files, just tell me the cause.
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 2000
+shot @OUT@/live_py_20s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 1000
+shot @OUT@/live_py_45s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+shot @OUT@/live_py_75s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+shot @OUT@/live_py_105s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+shot @OUT@/live_py_135s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+shot @OUT@/live_py_165s.png
+dump
+quit

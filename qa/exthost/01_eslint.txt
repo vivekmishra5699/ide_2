@@ -1,0 +1,20 @@
+# ESLint (dbaeumer.vscode-eslint) through the extension host: its client
+# forks the server over Node's IPC channel. Diagnostics must come from the
+# extension (server key exthost, source eslint), the built-in ESLint add-on
+# must not run beside it, and a quick fix must apply.
+wait 2500
+cmd open:src/lint.js
+wait 9000
+dump
+cmd surface:channel:ESLint
+# Quick fix on line 3 (`==`): the code-action list, first entry.
+cmd goto:3:12
+wait 300
+cmd CodeActions
+wait 2500
+dump
+key enter
+wait 1500
+buf
+dump
+quit

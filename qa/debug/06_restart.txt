@@ -1,0 +1,22 @@
+# Restart keeps the breakpoints: F9 on loop.py:8, F5 stops there (i=0);
+# continue (i=1); Restart from the toolbar (a new adapter and program)
+# stops at line 8 again with i=0.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd goto:8:0
+key f9
+key f5
+wait 6000
+dump
+key f5
+wait 2000
+dump
+clickzone Dbg(Tool(4))
+wait 7000
+dump
+shot @OUT@/06_restarted.png
+key shift+f5
+wait 1500
+quit

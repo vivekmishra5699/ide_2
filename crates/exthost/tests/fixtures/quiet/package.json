@@ -1,0 +1,10 @@
+{
+  "name": "quiet",
+  "publisher": "ide2test",
+  "displayName": "Quiet",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./main.js",
+  "activationEvents": ["onLanguage:plaintext"],
+  "contributes": { "commands": [{ "command": "quiet.hello", "title": "Quiet: Hello" }] }
+}

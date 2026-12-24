@@ -1,0 +1,22 @@
+# (post-merge QA; IDE2_WINDOW_SIZE=900x700) The floating debug toolbar with
+# the sticky scroll header (paused in main(), scrolled so `def main():` is
+# above the top) and with the ⌃Tab switcher open: screenshots
+# 18_sticky.png, 18_switcher.png; `zones` for overlap.
+wait 1500
+cmd open:caller.py
+cmd open:loop.py
+cmd dbg:add:23
+key f5
+wait 6000
+scroll 600 300 -6
+wait 400
+shot @OUT@/18_sticky.png
+zones
+dump
+key ctrl+tab
+wait 300
+shot @OUT@/18_switcher.png
+key escape
+key shift+f5
+wait 1500
+quit

@@ -1,0 +1,31 @@
+# Typing in a 14,000-line file with 20 of Claude's hunks under review, then
+# the same with none (run with qa/assist/perf.sh: it makes big.py and sets
+# IDE2_PERF=1; compare the two "PERF typing" reports).
+wait 2500
+cmd ToggleChat
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd open:big.py
+wait 1500
+cmd chatsend:[[spread big.py 20]]
+wait 4000
+cmd ToggleChat
+cmd open:big.py
+wait 500
+cmd line:7000
+key end
+dump
+cmd bench:type80
+wait 6000
+cmd perf:report:typing-under-review
+cmd review:keepall
+wait 1500
+dump
+cmd line:7000
+key end
+cmd bench:type80
+wait 6000
+cmd perf:report:typing-no-review
+quit

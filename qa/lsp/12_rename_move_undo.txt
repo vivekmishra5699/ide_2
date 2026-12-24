@@ -1,0 +1,56 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-move) Renames that touch a
+# CRLF file and a file with a non-ASCII name, neither open; an explorer
+# rename undone with ⌘Z (imports go back); a folder renamed (imports of
+# the files inside it follow).
+wait 1500
+cmd open:src/main.ts
+wait 7000
+# Symbol rename: formatPrice → formatCost (crlf.ts and 名前.ts on disk).
+cmd open:src/util.ts
+cmd goto:2:18
+key f2
+text formatCost
+key enter
+wait 3000
+key cmd+alt+s
+wait 1500
+dump
+# Explorer rename util.ts → money.ts: imports follow.
+cmd open:src/util.ts
+cmd RenameFile
+wait 300
+key cmd+a
+text money.ts
+key enter
+wait 4000
+cmd open:src/main.ts
+buf 1 2
+key cmd+alt+s
+wait 1000
+dump
+# ⌘Z in the explorer: money.ts → util.ts, the imports go back.
+cmd FocusExplorer
+key cmd+z
+wait 4000
+dump
+cmd open:src/main.ts
+buf 1 2
+key cmd+alt+s
+wait 1000
+# The folder src/lib → src/core (F2 on its row): ./lib/math → ./core/math.
+cmd FocusExplorer
+key up
+key up
+key up
+dump
+key f2
+key cmd+a
+text core
+key enter
+wait 4000
+cmd open:src/main.ts
+buf 1 2
+key cmd+alt+s
+wait 1500
+dump
+quit

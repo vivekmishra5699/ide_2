@@ -1,0 +1,17 @@
+# (qa2-nav; DEBUG_TOOLS, QA_SETUP="python3 …/qa/tests/qa_setup_22.py")
+# The project has a .vscode/launch.json whose FIRST configuration runs
+# something else (`python3 calc.py`): F5 would start that one, but Debug
+# Test (⌃⇧⌘T in test_add) debugs the test — unittest under debugpy,
+# stopped at the breakpoint on line 9 (`stopped_at=…test_unit.py:9`,
+# `total=5`).
+wait 1500
+cmd open:pyapp/test_unit.py
+wait 1000
+cmd dbg:add:9
+cmd goto:8:9
+key ctrl+cmd+shift+t
+wait 9000
+dump
+key shift+f5
+wait 800
+quit

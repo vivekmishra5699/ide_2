@@ -1,0 +1,69 @@
+# (qa2-nav) Grammar folds against the rest. py/app.py.
+# 1. Vim fold keys use the grammar's regions: `zc` on `fetch`'s body folds
+#    `(28, 29)`; `zM` folds every region (the classes, `main`…); `zR` opens.
+# 2. Find inside a fold: `fetch` folded, ⌘F `times` + Enter puts the caret
+#    on line 30 and the fold opens (`folds: app.py []`).
+# 3. Editing at a fold's boundary: `speak` (26) folded, End on its header,
+#    Enter + text: the caret's line would be hidden, so the fold opens and
+#    the text lands on a new line 27.
+# 4. A parse error midway (`@property(` on line 17): the classes below
+#    still fold — the grammar's regions, else indentation (`fold_at`):
+#    ⌥⌘[ on `fetch` gives `(28, 29)`.
+# 5. Smooth scrolling (on) over Fold All: three PageDowns, the glide ends
+#    (`STATE smooth: … animating=false`).
+wait 1200
+cmd open:py/app.py
+wait 1500
+cmd ToggleVimMode
+wait 200
+key escape
+cmd goto:30:8
+text zc
+wait 200
+dump
+text zM
+wait 200
+dump
+text zR
+wait 200
+cmd ToggleVimMode
+wait 200
+cmd goto:30:8
+key cmd+alt+[
+wait 200
+cmd goto:1:0
+key cmd+f
+text times
+key enter
+wait 300
+key escape
+wait 200
+dump
+cmd goto:27:8
+key cmd+alt+[
+wait 200
+cmd goto:26:27
+key enter
+text x = 1
+wait 300
+dump
+buf
+key cmd+z
+key cmd+z
+key cmd+z
+cmd goto:17:13
+text (
+wait 1500
+cmd goto:30:8
+key cmd+alt+[
+wait 300
+dump
+key cmd+z
+cmd polish:smooth:on
+cmd FoldAll
+key pagedown
+key pagedown
+key pagedown
+wait 1500
+dump
+quit

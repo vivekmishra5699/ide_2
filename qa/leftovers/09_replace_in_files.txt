@@ -1,0 +1,15 @@
+# Item 6: ⇧⌘H is Replace in Files (VS Code's key): the Search view opens
+# with its Replace field focused; in-file Replace stays ⌥⌘F.
+wait 1500
+cmd open:src/main.ts
+wait 1000
+key cmd+shift+h
+wait 600
+dump
+shot $OUT/shots/09_replace_in_files.png
+click 700 300
+wait 300
+key cmd+alt+f
+wait 400
+dump
+quit

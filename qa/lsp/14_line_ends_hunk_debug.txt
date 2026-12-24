@@ -1,0 +1,52 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-py, DEBUG_TOOLS=…,
+# LSP_SETTINGS='{"inline_blame": true}') The end of a line and the gutter
+# with several tracks at once: an expanded git hunk above, a breakpoint,
+# the debugger's inline values, an inline problem, inline blame, inlay
+# hints; hover and gutter clicks below the expanded hunk.
+wait 1500
+cmd open:app.py
+wait 7000
+# A changed line 4 (a git hunk), expanded: its old text shows above it.
+cmd goto:4:21
+text   # changed
+key escape
+cmd goto:4:1
+cmd git:expand
+wait 800
+cmd dbg:add:10
+key f5
+wait 7000
+cmd goto:11:3
+wait 600
+dump
+shot $OUT/shots/14_line_ends.png
+# Rows (1400x900): line 1 at y=102, 3 at 142, the hunk's bar at 162, its
+# old line at 182, line 4 at 202 … line 10 at 322, line 11 at 342.
+# The pointer resting on `undefined_name` (line 11, under the hunk): the
+# debugger can't evaluate it → the problem hover for line 11.
+move 470 342
+wait 1800
+dump
+shot $OUT/shots/14_hover_under_hunk.png
+move 700 600
+wait 300
+# A click in the breakpoint lane on line 6's row adds a breakpoint on 6.
+click 296 242
+wait 400
+dump
+# Right-click on line 7's row: the breakpoint menu for line 7.
+rclick 296 262
+wait 300
+dump
+# Its conditional breakpoint field opens under line 7's row (screenshot)
+# and takes the condition.
+cmd dbg:menu:Add Conditional Breakpoint…
+wait 300
+shot $OUT/shots/14_condition_under_hunk.png
+text pet is None
+key enter
+wait 400
+dump
+key shift+f5
+wait 1000
+quit

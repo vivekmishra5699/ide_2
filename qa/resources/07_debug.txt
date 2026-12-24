@@ -1,0 +1,15 @@
+wait 800
+cmd open:main.py
+wait 1500
+cmd goto:18:0
+cmd ToggleBreakpoint
+cmd DebugStart
+wait 30000
+cmd ShowResourceMeter
+wait 3000
+dump
+shot @OUT@/debug.png
+clickzone Resource(Act(debug, Stop))
+wait 3000
+dump
+quit

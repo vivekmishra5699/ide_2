@@ -1,0 +1,57 @@
+wait 800
+cmd livevalues:set:on
+cmd open:app.js
+wait 500
+cmd LivePreview
+wait 3500
+dump
+shot @SHOTS@/static-1-notes.png
+cmd livevalues:hover:2
+wait 400
+shot @SHOTS@/static-2-hover.png
+cmd livevalues:detail:2
+cmd livevalues:click:9
+wait 400
+dump
+shot @SHOTS@/static-3-click-network.png
+cmd goto:1:0
+text // a new comment
+key enter
+wait 400
+dump
+shot @SHOTS@/static-4-edit-above.png
+cmd goto:3:18
+text //changed
+wait 400
+dump
+cmd ToggleLiveValues
+wait 400
+dump
+shot @SHOTS@/static-5-off.png
+cmd ToggleLiveValues
+wait 300
+clickzone BrowserReload
+wait 3000
+dump
+shot @SHOTS@/static-6-reloaded.png
+clickzone BrowserTab(Console)
+wait 200
+clickzone BrowserReplFocus
+text console.log("from the console input", 1)
+key enter
+wait 800
+dump
+move 1288 670
+wait 400
+shot @SHOTS@/static-7-chip-hover.png
+cmd idetool:browser_eval:{"script":"console.log('from an editor tool'), 1"}
+wait 800
+dump
+cmd ClearLiveValues
+wait 300
+dump
+cmd livevalues:js:document.getElementById("b").click()
+wait 600
+dump
+cmd nativemenu:dump
+quit

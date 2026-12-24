@@ -1,0 +1,8 @@
+# Hot exit: copies are made a second after typing stops, so even a crash
+# keeps unsaved work; with the setting off nothing comes back.
+wait 800
+cmd open:alpha.conf
+cmd type:CRASH-SAFE 
+wait 2500
+dump
+cmd tabs:crash

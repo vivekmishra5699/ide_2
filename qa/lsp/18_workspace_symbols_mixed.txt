@@ -1,0 +1,21 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-mixed) ⌘T in a workspace with
+# TypeScript and Python, both servers up: `Square` lists TypeScript's
+# Square / squareOf and Pyright's SquareGrid / square_cells together;
+# Enter on the Python row opens py/grid.py at its line (preview tab).
+wait 1500
+cmd open:web/shapes.ts
+cmd open:py/grid.py
+wait 8000
+key cmd+t
+text Square
+wait 2500
+dump
+shot $OUT/shots/18_symbols.png
+key escape
+key cmd+t
+text SquareGr
+wait 2500
+key enter
+wait 800
+dump
+quit

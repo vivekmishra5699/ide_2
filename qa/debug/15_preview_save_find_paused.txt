@@ -1,0 +1,55 @@
+# (post-merge QA) While paused: a preview tab in front (explorer single
+# click, the tree keeps the keyboard) and F10 still steps: loop.py comes
+# back at the new line and the editor takes the keyboard (typing lands in
+# loop.py, not in the tree's filter); ⌘S saves the edited program while
+# paused; the editor's find bar and the floating debug toolbar together
+# (screenshot); ⌘F from the Debug Console opens the editor's find bar (the
+# console has none). Then F11 into a function of a file that is not open
+# (helper.py) opens it in the preview tab at the line.
+wait 1500
+cmd open:loop.py
+cmd dbg:add:8
+key f5
+wait 6000
+dump
+# Explorer rows: 0 .env.debug 67, 1 caller.py 89, 2 count.js 111 …
+cmd FocusExplorer
+wait 200
+click 120 111
+wait 600
+dump
+key f10
+wait 1500
+dump
+# Edit and save while paused.
+cmd goto:20:0
+text # edited while paused
+key enter
+key cmd+s
+wait 800
+dump
+key cmd+f
+text total
+wait 400
+shot @OUT@/15_find_and_toolbar.png
+key escape
+cmd ToggleDebugConsole
+wait 300
+key cmd+f
+wait 300
+dump
+key escape
+key shift+f5
+wait 1500
+# Step into a module that is not open.
+cmd dbg:remove:8
+cmd open:caller.py
+cmd dbg:add:3
+key f5
+wait 6000
+key f11
+wait 2000
+dump
+key shift+f5
+wait 1500
+quit

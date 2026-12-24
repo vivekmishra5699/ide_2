@@ -1,0 +1,21 @@
+#env IDE2_HIBERNATE_SECS=6
+wait 1000
+cmd open:scripts/work.py
+wait 3000
+cmd open:src/App.tsx
+wait 12000
+cmd res:sample
+wait 1000
+dump
+cmd open:scripts/work.py
+wait 3000
+cmd open:src/App.tsx
+wait 9000
+cmd res:sample
+wait 1000
+dump
+wait 8000
+cmd res:sample
+wait 1000
+dump
+quit

@@ -1,0 +1,27 @@
+# (qa2-nav) The Outline view and the run marks agree: each test / suite
+# row shows its gutter mark's state (`STATE outline_marks`: idle, then
+# passed / failed after a run of the file; `15_outline_marks.png`).
+# `${symbol}` outside a test is the outline's innermost symbol, not the
+# word at the caret: line 7 of src/calc.js (`throw new Error…`) inside
+# `divide` gives `sym=divide` (before: `sym=throw`).
+wait 1500
+cmd open:math.test.js
+wait 1200
+cmd FocusOutline
+wait 600
+dump
+cmd RunTestsInFile
+wait 5000
+dump
+shot $OUT/shots/15_outline_marks.png
+key escape
+cmd open:src/calc.js
+wait 1200
+cmd goto:7:6
+cmd RunTask
+wait 300
+text where am I
+key enter
+wait 2500
+term
+quit

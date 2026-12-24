@@ -1,0 +1,32 @@
+# Two diff tabs in two panes (the pane tree): app.py's work-tree diff in
+# the top pane, lib/shapes.ts's below; each drawn in its own pane with its
+# own toolbar, the wheel over the unfocused one scrolls it, a click in it
+# focuses it and puts the caret on the clicked line; ⌘I in a work-tree diff
+# opens the inline assistant in the file's own tab.
+wait 1500
+cmd open:app.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+cmd SplitEditorDown
+wait 500
+cmd open:lib/shapes.ts
+wait 300
+cmd GitOpenChanges
+wait 1500
+dump
+shot $OUT/shots/10a-two-panes.png
+# The wheel over the top pane (not focused) scrolls its diff.
+scroll 900 250 -200
+wait 300
+cmd FocusGroupUp
+wait 300
+dump
+cmd FocusGroupDown
+wait 300
+# A click on a row of the top pane: it takes the focus, caret there.
+click 1100 200
+wait 300
+dump
+shot $OUT/shots/10b-clicked-top.png
+quit

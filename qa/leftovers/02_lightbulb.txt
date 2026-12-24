@@ -1,0 +1,85 @@
+# Item 2: the code-action lightbulb, in the run marks' slot of the gutter
+# (as Zed shares it). main.ts line 13 calls an undefined function: a yellow
+# bulb (a fix) once the caret rests there; a line with only refactorings
+# gets a dimmer one; a blank line none. Clicking the bulb opens the
+# code-actions list. Typing a burst asks once, after it. Then math.test.ts:
+# line 7 (no run mark) has the bulb, a breakpoint, a problem dot, a git
+# change bar, a fold chevron (pointer over the gutter) and its number; a
+# click on the bulb opens the actions and sets no breakpoint. Line 3 has a
+# run mark: the mark stays, no bulb (zones), and its click runs the test.
+# The same in a 400 px pane.
+wait 1500
+cmd open:src/math.test.ts
+wait 1500
+cmd goto:7:20
+key space
+key escape
+click 311 222
+wait 300
+cmd open:src/main.ts
+wait 7000
+cmd goto:13:3
+wait 2000
+dump
+shot $OUT/shots/02_fix.png
+cmd goto:4:8
+wait 2000
+dump
+cmd goto:9:17
+key shift+end
+key shift+left
+wait 2000
+dump
+shot $OUT/shots/02_refactor.png
+cmd goto:3:1
+wait 2000
+dump
+cmd goto:13:3
+wait 2000
+clickzone Lightbulb
+wait 2000
+dump
+shot $OUT/shots/02_menu.png
+key escape
+wait 300
+cmd goto:11:1
+text const burst = 1;
+wait 1500
+dump
+cmd open:src/math.test.ts
+wait 3000
+cmd goto:7:24
+wait 2500
+move 330 222
+wait 600
+zones
+dump
+shot $OUT/shots/02_all_marks.png
+click 296 222
+wait 1500
+dump
+shot $OUT/shots/02_bulb_click_menu.png
+key escape
+wait 300
+cmd goto:3:24
+wait 2500
+move 330 142
+wait 600
+zones
+dump
+shot $OUT/shots/02_run_mark_line.png
+click 296 142
+wait 5000
+dump
+cmd SplitEditor
+wait 500
+cmd panes:dragdiv:0:684
+wait 300
+cmd panes:focus:0
+cmd goto:7:24
+wait 2500
+move 330 222
+wait 600
+zones
+shot $OUT/shots/02_narrow_pane.png
+quit

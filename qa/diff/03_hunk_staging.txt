@@ -1,0 +1,36 @@
+# Per-change buttons between the sides: Stage (the change goes to the index
+# and leaves this Index ↔ Working Tree view), Revert (the old lines come
+# back into the file, one undo step), then the staged view (HEAD ↔ Index):
+# Unstage one change. `git diff --cached` / `git diff` checked at the end.
+wait 1500
+cmd FocusSourceControl
+wait 800
+clickzone GitOpen(0)
+wait 1500
+dump
+# The discount change (change 1): Stage.
+clickzone DiffTab(Hunk(0, 1, Stage))
+wait 1500
+dump
+shot $OUT/shots/03a-staged-one.png
+# Now change 1 is the removed function: Stage it too.
+clickzone DiffTab(Hunk(0, 1, Stage))
+wait 1500
+dump
+# Change 0 (import sys): Revert, then save.
+clickzone DiffTab(Hunk(0, 0, Revert))
+wait 300
+dump
+key cmd+s
+wait 1500
+dump
+# The staged view: STAGED CHANGES is listed first in the panel.
+clickzone GitOpen(0)
+wait 1500
+dump
+shot $OUT/shots/03b-staged-view.png
+# Unstage the removed function (change 1 of HEAD ↔ Index).
+clickzone DiffTab(Hunk(0, 1, Unstage))
+wait 1500
+dump
+quit

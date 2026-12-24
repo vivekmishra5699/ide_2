@@ -1,0 +1,68 @@
+# (qa2-nav) Extension providers that misbehave, and the watchdog's toast
+# over zen mode and the settings page. Run:
+#   IDE2_EXTHOST_MEMORY_MB=96 EXTS=qa/exthost/fixtures qa/exthost/run.sh 10_slow_providers_watchdog.txt OUT qa.looper
+# 1. `looper.providers`: a workspace symbol provider that blocks the host
+#    for 3 s then names `sameLooper`, type definition / implementation
+#    providers that throw (JavaScript), a call hierarchy for Markdown.
+#    ⌘T `same`: TypeScript's row is there while the host is still busy
+#    (first dump, `loading=true`); then `sameLooper` too (second). ⇧⌘F12 /
+#    ⌘F12 / ⇧⌥H on `same` in lint.js answer from TypeScript (the host is
+#    asked only for what the real server does not provide). In notes.md
+#    ⇧⌥H gets the extension's `heading` called by `intro`; its outgoing
+#    calls throw: empty, nothing breaks. (Before: the host never announced
+#    workspace symbols or call hierarchy, so neither reached an extension.)
+# 2. Zen mode: the stuck-host toast with its Restart button still shows
+#    (`10_zen_toast.png`); the button restarts the host.
+# 3. The settings page open: the toast shows over it (`10_settings_toast.png`).
+wait 2500
+cmd open:src/lint.js
+wait 7000
+cmd surface:run:looper.providers
+wait 800
+key cmd+t
+text same
+wait 1500
+dump
+wait 3500
+dump
+key escape
+cmd goto:2:17
+key cmd+shift+f12
+wait 2000
+dump
+key escape
+key cmd+f12
+wait 2000
+dump
+key escape
+cmd ShowCallHierarchy
+wait 2500
+dump
+cmd open:notes.md
+wait 1000
+cmd goto:1:2
+cmd ShowCallHierarchy
+wait 2500
+dump
+clickzone Outline(CallsDirection)
+wait 1500
+dump
+cmd surface:channel:Looper
+cmd ToggleZenMode
+wait 300
+cmd surface:run:looper.spin
+wait 6500
+dump
+shot $OUT/shots/10_zen_toast.png
+clickzone ToastButton(18446744073709551608)
+wait 3500
+dump
+cmd ToggleZenMode
+cmd OpenSettings
+wait 500
+cmd surface:run:looper.spin
+wait 6500
+dump
+shot $OUT/shots/10_settings_toast.png
+wait 3000
+quit

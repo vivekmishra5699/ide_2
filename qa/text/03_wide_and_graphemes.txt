@@ -1,0 +1,59 @@
+wait 1200
+cmd open:wide.txt
+wait 400
+dump
+shot $OUT/shots/03_wide.png
+cmd goto:4:1
+key cmd+left
+key right
+key right
+key right
+key right
+key right
+dump
+key right
+dump
+key right
+dump
+key shift+left
+key shift+left
+dump
+shot $OUT/shots/03_select_family.png
+cmd goto:5:1
+key cmd+right
+key left
+key left
+key left
+dump
+key backspace
+dump
+buf 5 5
+cmd Undo
+cmd goto:6:1
+key cmd+left
+key right
+dump
+key alt+right
+key alt+right
+dump
+# Clicks (x moved +14 px with the gutter's run-mark slot, tests track).
+click 386 122
+dump
+click 392 122
+dump
+click 402 162
+dump
+click 408 162
+dump
+click 434 242
+dump
+click 469 242
+dump
+shot $OUT/shots/03_clicks.png
+cmd goto:8:1
+key cmd+left
+key down
+key up
+key alt+right
+dump
+quit

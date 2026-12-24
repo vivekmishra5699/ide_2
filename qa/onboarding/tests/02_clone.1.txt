@@ -1,0 +1,41 @@
+wait 900
+clickzone Onb(Clone)
+wait 300
+shot $OUT/shots/01_empty.png
+text ht tp://nope
+wait 100
+shot $OUT/shots/02_bad.png
+key cmd+a
+text $OUT/missing.git
+key tab
+key cmd+a
+text $OUT/code
+key enter
+wait 1500
+dump
+shot $OUT/shots/03_error.png
+clickzone Onb(CloneUrl)
+key cmd+a
+text $OUT/storefront.git
+wait 100
+shot $OUT/shots/04_ready.png
+key enter
+wait 2500
+dump
+shot $OUT/shots/05_opened.png
+cmd CloneRepository
+wait 200
+text $OUT/storefront.git
+wait 100
+dump
+shot $OUT/shots/06_taken.png
+key cmd+a
+text $OUT/second.git
+key enter
+wait 1500
+dump
+shot $OUT/shots/07_done.png
+clickzone Onb(CloneOpenNew)
+wait 200
+dump
+quit

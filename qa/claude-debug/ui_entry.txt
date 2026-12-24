@@ -1,0 +1,31 @@
+# The ways in: the Run and Debug view's button, the palette command, the
+# chips while Claude drives (driven through the harness, no Claude CLI).
+wait 1500
+cmd open:billing.py
+cmd FocusDebug
+wait 600
+zones
+shot @OUT@/ui_empty_state.png
+clickzone AskClaudeToDebug
+wait 600
+dump
+shot @OUT@/ui_ask_prefilled.png
+cmd ToggleChat
+wait 300
+cmd CommandPalette
+wait 300
+cmd palette:ask claude to debug
+wait 400
+shot @OUT@/ui_palette.png
+dump
+key escape
+cmd idetool:debug_set_breakpoints:{"file":"billing.py","lines":[35],"condition":"inv.customer == 'bob'"}
+cmd idetool:debug_start:{"file":"billing.py"}
+wait 5000
+cmd idetool:debug_step:{"kind":"over","count":2}
+wait 2000
+shot @OUT@/ui_driving.png
+dump
+cmd idetool:debug_stop:{}
+wait 1500
+quit

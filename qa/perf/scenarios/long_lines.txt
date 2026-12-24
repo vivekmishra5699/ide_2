@@ -1,0 +1,22 @@
+# Long lines (minified JS, 5 × 200 KB): drawn clipped to what is on screen.
+# Horizontal scroll far right, word wrap on, typing at column 100,000.
+# Check the screenshots: text continues past the left edge after scrolling,
+# wrapped rows are complete, the typed `zzz` shows at the caret.
+wait 800
+cmd open:@IN@/minified.js
+wait 2000
+scroll 900 400 0 -4000
+wait 300
+scroll 900 400 0 -4000
+wait 500
+shot @OUT@/long_hscroll.png
+cmd goto:3:100000
+wait 300
+text zzz
+wait 800
+shot @OUT@/long_typed.png
+buf 3 3
+cmd ToggleWordWrap
+wait 800
+shot @OUT@/long_wrapped.png
+quit

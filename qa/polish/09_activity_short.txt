@@ -1,0 +1,8 @@
+# The activity bar at the minimum window height (run with
+# IDE2_WINDOW_SIZE=1000x520): ten views close up to 36 px buttons 40 px
+# apart and stay clear of the settings gear (`zones`).
+cmd open:src/long.py
+wait 1000
+shot $OUT/shots/act520.png
+zones
+quit

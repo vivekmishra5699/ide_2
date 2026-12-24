@@ -1,0 +1,14 @@
+# While a run is going, Hot Spots says so (and how to stop it).
+wait 1200
+cmd open:split.py
+wait 500
+cmd RunWithProfiler
+wait 1500
+cmd ShowHotSpots
+wait 400
+move 1340 77
+wait 300
+shot @OUT@/pending.png
+wait 5000
+dump
+quit

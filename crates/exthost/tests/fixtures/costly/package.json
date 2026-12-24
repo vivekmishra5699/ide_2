@@ -1,0 +1,10 @@
+{
+  "name": "costly",
+  "publisher": "ide2test",
+  "displayName": "Costly",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./main.js",
+  "activationEvents": ["onLanguage:plaintext"],
+  "contributes": { "commands": [{ "command": "costly.burn", "title": "Costly: Burn" }] }
+}

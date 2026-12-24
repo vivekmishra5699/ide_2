@@ -1,0 +1,26 @@
+# Five files, two of them unsaved.
+1 STATE tabstrip: g0\[untitled alpha.conf\* beta.conf gamma.conf\* >delta.conf notes.conf\]
+# The menu has its 19 rows (6 closes, pin, copy x2, reveal x2, split right /
+# down / left / up (the panes track added three), separators).
+1 STATE popups: .*ctx_menu=19 
+# Pin: beta moves to the front with its pin.
+1 STATE tabstrip: g0\[pin:beta.conf untitled alpha.conf\* gamma.conf\* >delta.conf notes.conf\]
+# Close to the Right of delta: notes goes (saved, so no question).
+1 STATE tabstrip: g0\[pin:beta.conf untitled alpha.conf\* gamma.conf\* >delta.conf\]
+# Close Others: ONE question listing both unsaved files; Cancel keeps everything.
+1 asked once "Save changes to these 2 files before closing\? ⏎  ⏎   • alpha.conf ⏎   • gamma.conf" -> Cancel
+1 asked once .* -> Discard
+# …then Discard: the pinned tab stays.
+1 STATE tabstrip: g0\[pin:beta.conf >delta.conf\]
+# Close Saved (palette): only the unsaved gamma and the pinned beta stay.
+1 STATE tabstrip: g0\[pin:beta.conf >gamma.conf\*\]
+# Close to the Left of notes: gamma (unsaved, asked) and alpha go; pinned beta stays.
+1 STATE tabstrip: g0\[pin:beta.conf >notes.conf\]
+# Close All Editors: the pinned tab stays.
+1 STATE tabstrip: g0\[>pin:beta.conf\]
+# Copy Relative Path, Reveal in Finder only recorded.
+1 STATE toast Info: Path copied
+1 STATE external: reveal .*beta.conf
+# Split Right: beta in both groups; same-name files show their folder.
+1 STATE tabstrip: g0\[pin:beta.conf util.conf util.conf\] g1\[>beta.conf\]
+1 STATE tabstrip: g0\[beta.conf util.conf util.conf\] g1\[>beta.conf\]

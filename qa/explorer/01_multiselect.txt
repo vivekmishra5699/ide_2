@@ -1,0 +1,62 @@
+# Multi-selection: ⌘-click toggles, ⇧-click and ⇧↑↓ extend a range from the
+# anchor, ⌘A selects every visible row, a plain arrow ends it; it survives a
+# rescan (a file created outside the app); ⌘⌫ trashes the whole selection.
+# Rows (root expanded): 0 assets 67, 1 docs 89, 2 src 111, 3 app.js 133,
+# 4 notes.txt 155, 5 README.md 177 (row centres, x 120).
+wait 1500
+dump
+click 120 133
+wait 300
+click 120 177 cmd
+dump
+#! log STATE explorer-sel: multi=true selection=["app.js", "README.md"]
+shot $OUT/shots/01-cmd-click.png
+click 120 177 cmd
+dump
+#! log STATE explorer-sel: multi=false selection=["app.js"] anchor=Some("README.md")
+# ⌘-click on a folder selects it without expanding it.
+click 120 67 cmd
+dump
+#! log STATE explorer-sel: multi=true selection=["assets", "app.js"]
+#! nolog "assets/logo.txt"
+click 120 133
+click 120 89 shift
+dump
+#! log selection=["docs", "src", "app.js"] anchor=Some("app.js")
+key shift+down
+dump
+#! log selection=["src", "app.js"] anchor=Some("app.js")
+key shift+down
+key shift+down
+dump
+#! log selection=["app.js", "notes.txt"] anchor=Some("app.js")
+key cmd+a
+dump
+#! log selection=["assets", "docs", "src", "app.js", "notes.txt", "README.md"]
+shot $OUT/shots/01-select-all.png
+# 01_multiselect.during.sh creates zz.txt once that shot exists.
+wait 3000
+dump
+#! log "zz.txt"]
+#! log selection=["assets", "docs", "src", "app.js", "notes.txt", "README.md"] anchor
+# A right-click inside the selection keeps it; Refresh from the menu too.
+rclick 120 155
+dump
+cmd qa:ctx:Refresh
+wait 300
+dump
+#! log STATE popups: completion=none hover=false ctx_menu=21
+key down
+dump
+#! log STATE explorer-sel: multi=false selection=["README.md"]
+# ⌘⌫ on two entries: both go (to the test trash).
+click 120 155
+click 120 177 cmd
+key cmd+backspace
+wait 500
+dump
+#! missing notes.txt
+#! missing README.md
+#! exists app.js
+#! log Moved 2 items to the Trash
+quit

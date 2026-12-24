@@ -1,0 +1,45 @@
+wait 1200
+clickzone Onb(Import)
+wait 4000
+dump
+shot $OUT/shots/01_choose.png
+clickzone Onb(ImpDetails)
+wait 100
+shot $OUT/shots/02_details.png
+key end
+wait 100
+shot $OUT/shots/03_end.png
+clickzone Onb(ImpGo)
+key escape
+dump
+wait 3000
+dump
+wait 3000
+dump
+wait 3000
+dump
+shot $OUT/shots/05_toast.png
+clickzone Onb(Import)
+wait 200
+shot $OUT/shots/06_again.png
+key escape
+wait 300
+clickzone Onb(Recent(0))
+wait 900
+cmd open:app.py
+wait 500
+dump
+text ifmain
+wait 700
+shot $OUT/shots/07_snippet.png
+key tab
+wait 200
+buf
+shot $OUT/shots/08_applied.png
+key cmd+shift+j
+wait 600
+dump
+cmd open:README.md
+wait 6000
+dump
+quit

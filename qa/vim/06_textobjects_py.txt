@@ -1,0 +1,38 @@
+wait 1200
+cmd open:util.py
+wait 500
+cmd vim:on
+key escape
+text 10Gdaf
+buf 4 10
+text u
+text 14Gdif
+buf 12 15
+text u
+text 13Gfbdaa
+buf 13 13
+text u
+text 13Gfbciaz
+key escape
+buf 13 13
+text u
+text 6Gdic
+buf 3 8
+text u
+text 18Gf2daa
+buf 18 18
+text u
+text gggcc
+buf 1 1
+text u
+text gg]m
+dump
+text ]m
+dump
+text ]m
+dump
+text 14Gvaf
+dump
+shot $OUT/shots/06_vaf.png
+key escape
+quit

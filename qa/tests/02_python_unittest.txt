@@ -1,0 +1,20 @@
+# unittest without pytest: ⌃⌘T at the caret inside test_broken runs
+# `python -m unittest pyapp.test_unit.TestCalc.test_broken -v` (tee'd), the
+# mark fails with the assertion's message at line 16 and in Problems;
+# ⌃⌘U runs the file: add / divide pass, later is skipped.
+wait 1500
+cmd open:pyapp/test_unit.py
+wait 1200
+cmd goto:15:5
+key ctrl+cmd+t
+wait 4000
+term
+dump
+key ctrl+cmd+u
+wait 4500
+term
+dump
+cmd ToggleProblems
+wait 400
+shot $OUT/shots/02_unittest.png
+quit

@@ -1,0 +1,58 @@
+wait 1200
+cmd open:py/app.py
+wait 1500
+key ctrl+g
+text 30
+key enter
+wait 300
+zones
+dump
+shot $OUT/shots/03_crumbs.png
+clickzone CrumbSym(1
+wait 300
+dump
+shot $OUT/shots/03_sym_menu.png
+key up
+key enter
+wait 300
+dump
+clickzone CrumbSym(0
+wait 300
+dump
+key escape
+clickzone CrumbPath(0)
+wait 300
+dump
+shot $OUT/shots/03_path_menu.png
+key down
+key enter
+wait 300
+dump
+shot $OUT/shots/03_folder.png
+key down
+key down
+key enter
+wait 800
+dump
+cmd open:py/app.py
+wait 500
+key ctrl+g
+text 30
+key enter
+wait 300
+rclick 351 76
+wait 200
+clickzone CrumbSym(1
+key escape
+rclick 545 76
+wait 200
+cmd FocusOutline
+wait 300
+clickzone Outline(Row(3))
+wait 200
+dump
+clickzone Outline(Row(5))
+clickzone Outline(Row(5))
+wait 200
+dump
+quit

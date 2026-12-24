@@ -1,0 +1,34 @@
+# Shell-friendly keys, Option as Meta and dropping a file on the terminal.
+# Run with QA_SETTINGS='{"terminal_option_as_meta": true}'.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+# ⌘← to the line start, ⌘→ to its end: "cho hi" → "echo hi!".
+text cho hi
+key cmd+left
+text e
+key cmd+right
+text !
+key enter
+wait 600
+# ⌘⌫ deletes the whole line typed so far.
+text this would fail
+key cmd+backspace
+text echo after-kill
+key enter
+wait 600
+# ⌥B (Meta-b) moves back a word: "echo one two" → "echo one Xtwo".
+text echo one two
+key alt+b
+text X
+key enter
+wait 600
+# A file dropped on the terminal is typed as a quoted path.
+clickzone TerminalBody
+text wc -l
+key space
+cmd term:drop:$PROJ/src/a.ts
+key enter
+wait 800
+term
+quit

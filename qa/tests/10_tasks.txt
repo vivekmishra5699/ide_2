@@ -1,0 +1,32 @@
+# Task variables, .ide2/tasks.json, one-shot commands, recent first.
+# "where am I" expands file / line / column / selection / symbol / a Zed
+# name and runs in src/ with its env; "greet" asks for a new terminal; a
+# typed command runs as a one-shot task and comes first next time.
+wait 1500
+cmd open:math.test.js
+wait 1000
+cmd goto:7:11
+key shift+alt+right
+cmd RunTask
+wait 300
+text where am I
+key enter
+wait 2500
+term
+cmd RunTask
+wait 300
+text greet
+key enter
+wait 2500
+term
+cmd RunTask
+wait 300
+text echo oneshot-$((40+2)) in $(basename $PWD)
+key enter
+wait 2500
+term
+cmd RunTask
+wait 300
+dump
+key escape
+quit

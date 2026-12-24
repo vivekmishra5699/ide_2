@@ -1,0 +1,15 @@
+wait 1200
+cmd open:lf.txt
+wait 300
+dump
+cmd open:crlf.txt
+wait 300
+dump
+wait 5000
+dump
+buf 1 4
+cmd open:lf.txt
+wait 300
+dump
+buf 1 3
+quit

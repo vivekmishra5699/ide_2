@@ -1,0 +1,19 @@
+wait 2000
+dump
+wait 5000
+dump
+wait 5000
+dump
+shot $OUT/shots/02_syntax_error_toast.png
+cmd OpenSettings
+wait 400
+clickzone SettingCat(1)
+wait 300
+cmd qa:setting:minimap
+wait 500
+dump
+shot $OUT/shots/02_save_refused.png
+cmd OpenSettings
+wait 9000
+dump
+quit

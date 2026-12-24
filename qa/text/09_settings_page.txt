@@ -1,0 +1,31 @@
+wait 1200
+cmd open:trailing.txt
+wait 300
+cmd OpenSettings
+wait 300
+text whitespace
+wait 300
+shot $OUT/shots/09_settings_search.png
+clickzone SettingAct(5, 1)
+wait 200
+clickzone CloseSettings
+wait 300
+shot $OUT/shots/09_ws_trailing.png
+cmd open:lf.txt
+wait 300
+dump
+cmd OpenSettings
+wait 300
+key cmd+a
+key backspace
+text insert spaces
+wait 300
+zones
+clicknth 0 SettingAct(
+wait 300
+clickzone CloseSettings
+wait 300
+dump
+key tab
+buf 1 1
+quit

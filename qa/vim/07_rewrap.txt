@@ -1,0 +1,47 @@
+wait 1200
+cmd open:notes.md
+wait 500
+cmd vim:on
+key escape
+text 3Ggqip
+buf 1 10
+text 6Ggqq
+buf 1 12
+cmd open:app.ts
+wait 400
+text gggqq
+buf 1 3
+text u
+text :set tw=40
+key enter
+text gggqq
+buf 1 5
+text u
+buf 1 2
+text :reflow 60
+key enter
+buf 1 4
+text u
+buf 1 2
+text 5Ggww
+buf 5 5
+dump
+cmd vim:off
+cmd Undo
+buf 1 2
+cmd Rewrap
+buf 1 8
+dump
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key alt+q
+buf 1 3
+dump
+shot $OUT/shots/07_rewrap.png
+quit

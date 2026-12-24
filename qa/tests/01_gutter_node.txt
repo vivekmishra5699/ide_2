@@ -1,0 +1,19 @@
+# node:test from the gutter: marks on every test / suite, a click on the
+# mark of `adds` (line 6) runs only that test in the Tests terminal, the
+# mark turns passed; the suite's mark runs the suite: `fails on purpose`
+# fails, its message sits at line 16 (a line note) and in Problems.
+wait 1500
+cmd open:math.test.js
+wait 1500
+dump
+shot $OUT/shots/01a_marks.png
+clickzone Tests(Gutter(5,
+wait 4000
+term
+dump
+clickzone Tests(Gutter(4,
+wait 4500
+term
+dump
+shot $OUT/shots/01b_results.png
+quit

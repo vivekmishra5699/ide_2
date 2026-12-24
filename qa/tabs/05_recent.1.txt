@@ -1,0 +1,24 @@
+# Open Recent: ⌥⌘O lists recent folders (a missing one dimmed), typing
+# filters, ⌘⌫ removes, Enter opens; File › Open Recent in the native menu.
+wait 1200
+cmd nativemenu:dump
+key cmd+alt+o
+wait 300
+shot $OUT/shots/05_recent.png
+dump
+text gone
+dump
+key cmd+backspace
+dump
+key escape
+key cmd+alt+o
+dump
+key enter
+wait 1500
+dump
+cmd nativemenu:dump
+cmd ClearRecentProjects
+wait 300
+dump
+cmd nativemenu:dump
+quit

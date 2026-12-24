@@ -1,0 +1,18 @@
+# (post-merge QA; QA_SETUP="python3 -m venv .venv") The explorer's "Open
+# in Integrated Terminal" on the `sub` folder (row 4: .venv, docs, my dir,
+# src, sub): a terminal in sub/ with the project's .venv activated — the
+# same launch as any new terminal. (The menu gained "Select for Compare"
+# in the diff track: Open in Integrated Terminal is item 17, was 16.)
+wait 2000
+cmd FocusExplorer
+wait 300
+rclick 120 155
+wait 300
+clickzone CtxItem(17)
+wait 2500
+text pwd; echo "VENV=$VIRTUAL_ENV"
+key enter
+wait 800
+term
+dump
+quit

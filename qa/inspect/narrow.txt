@@ -1,0 +1,19 @@
+wait 800
+cmd open:index.html
+wait 400
+cmd LivePreview
+wait 3000
+key cmd+shift+c
+wait 300
+cmd inspect:pick:td.price.sale
+wait 1000
+cmd ToggleChat
+wait 800
+zones
+shot @SHOTS@/narrow-1-strip.png
+cmd inspect:off
+clickzone ChatFocusInput
+key cmd+shift+c
+wait 300
+cmd inspect:overlay
+quit

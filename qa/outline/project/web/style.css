@@ -1,0 +1,26 @@
+:root {
+  --accent: #38f;
+}
+
+.card,
+.panel {
+  padding: 8px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 4px;
+  }
+  .panel {
+    display: none;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#main > .title {
+  font-weight: bold;
+}

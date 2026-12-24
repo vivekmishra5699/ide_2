@@ -1,0 +1,28 @@
+wait 1200
+cmd open:docs/notes.md
+wait 1200
+key ctrl+g
+text 6
+key enter
+key cmd+alt+[
+wait 200
+cmd open:py/app.py
+wait 1000
+key ctrl+g
+text 26
+key enter
+key cmd+alt+[
+wait 200
+key ctrl+g
+text 9
+key enter
+cmd ShowCallHierarchy
+wait 300
+dump
+key ctrl+g
+text 1
+key enter
+cmd open:docs/notes.md
+wait 600
+dump
+quit

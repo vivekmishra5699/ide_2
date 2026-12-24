@@ -1,0 +1,39 @@
+# Item 3: word completions (default `fallback`). notes.txt has no language
+# server: typing `pri` on a new last line lists the file's words, nearest
+# first (`pricey` before `price`), never `pri` itself; Enter takes
+# `pricey`. In main.ts (TypeScript server) a comment gets words — `tot`
+# offers `total` from the file — while typing code lets the server answer
+# alone. Show Word Completions lists words on demand on an empty line.
+wait 1500
+cmd open:notes.txt
+wait 1500
+cmd goto:4:35
+key enter
+text pri
+wait 800
+dump
+shot $OUT/shots/03_plain_text.png
+key enter
+wait 300
+buf 4 7
+cmd open:src/main.ts
+wait 7000
+cmd goto:11:1
+text // tot
+wait 800
+dump
+shot $OUT/shots/03_comment.png
+key escape
+key enter
+text Circ
+wait 2500
+dump
+shot $OUT/shots/03_server_answers.png
+key escape
+key enter
+cmd ShowWordCompletions
+wait 800
+dump
+shot $OUT/shots/03_show_word_completions.png
+key escape
+quit

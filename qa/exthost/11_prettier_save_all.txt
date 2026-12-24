@@ -1,0 +1,39 @@
+# (qa2-nav) Prettier (the extension) against Save All: five dirty files
+# (one with CRLF line endings), format on save on. ⌥⌘S formats them one
+# after another through the extension and writes each: no tab left
+# modified, every file on disk formatted (`DISK` diff: `const x = 'y';`
+# added at the top of each), and `src/crlf.js` still CRLF (`CRLF` line).
+# Run: PROJECT=qa/exthost/project-saveall IDE2_TEST_SETTINGS='{"format_on_save": true}'
+#      EXTS=… qa/exthost/run.sh 11_prettier_save_all.txt OUT esbenp.prettier-vscode
+wait 2500
+cmd open:src/a.js
+wait 4000
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+cmd open:src/b.js
+wait 500
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+cmd open:src/c.js
+wait 500
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+cmd open:src/d.js
+wait 500
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+cmd open:src/crlf.js
+wait 500
+cmd goto:1:0
+text const   x = "y"  ;
+key enter
+wait 300
+dump
+key cmd+alt+s
+wait 10000
+dump
+quit

@@ -1,0 +1,41 @@
+wait 1500
+cmd idetool:debug_list:{}
+cmd idetool:debug_status:{}
+cmd idetool:debug_continue:{}
+cmd idetool:debug_start:{"file":"nope.py"}
+cmd idetool:debug_set_breakpoints:{"file":"billing.py","lines":[99]}
+cmd idetool:debug_set_breakpoints:{"file":"billing.py","lines":[35]}
+wait 300
+cmd idetool:debug_start:{"file":"billing.py"}
+wait 7000
+dump
+shot @OUT@/py_stopped.png
+cmd idetool:debug_variables:{}
+wait 800
+cmd idetool:debug_variables:{"path":"inv.lines[0]"}
+wait 800
+cmd idetool:debug_variables:{"path":"inv.lines[5]"}
+wait 800
+cmd idetool:debug_evaluate:{"expression":"[(l.sku, l.discount) for l in STANDARD.lines]"}
+wait 800
+cmd idetool:debug_evaluate:{"expression":"undefined_name + 1"}
+wait 800
+cmd idetool:debug_stack_trace:{}
+wait 800
+cmd idetool:debug_variables:{"frame":2}
+wait 800
+cmd idetool:debug_step:{}
+wait 2000
+cmd idetool:debug_step:{"kind":"over","count":3}
+wait 3000
+cmd idetool:debug_continue:{}
+wait 3000
+cmd idetool:debug_status:{}
+wait 1500
+cmd idetool:debug_clear_breakpoints:{}
+wait 300
+cmd idetool:debug_continue:{}
+wait 4000
+dump
+shot @OUT@/py_exited.png
+quit

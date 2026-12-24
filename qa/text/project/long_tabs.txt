@@ -1,0 +1,4 @@
+short
+	col1	col2	word00 word01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14 word15	日本語日本語日本語 end
+		nested	x
+	col1	col2	word00 word01 word02 word03 word04 word05 word06 word07 word08 word09 word10 word11 word12 word13 word14 word15	日本語日本語日本語 end

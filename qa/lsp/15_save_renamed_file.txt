@@ -1,0 +1,21 @@
+# (post-merge QA) A file renamed in the explorer while open is saved under
+# its new name (the tab's path was "money.ts/" and ⌘S failed with "Not
+# a directory"); its imports were updated first.
+wait 1500
+cmd open:src/main.ts
+wait 6000
+cmd open:src/util.ts
+cmd RenameFile
+wait 300
+key cmd+a
+text money.ts
+key enter
+wait 2500
+click 700 300
+cmd goto:6:0
+text export const EXTRA = 1;
+key enter
+key cmd+s
+wait 1500
+dump
+quit

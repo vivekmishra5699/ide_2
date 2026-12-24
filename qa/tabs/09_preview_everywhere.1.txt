@@ -1,0 +1,66 @@
+# Preview tabs from every way of opening a file (post-merge QA).
+wait 800
+# Explorer: a click previews; ↓ + Enter opens the next file kept (as in Zed).
+cmd explorer:click:alpha.conf
+wait 200
+dump
+key down
+key enter
+wait 200
+dump
+# Space peeks: in the preview tab (it opened a kept tab each time), the
+# keyboard stays in the tree. Rows: … beta, big, delta, gamma …
+cmd FocusExplorer
+key down
+key down
+key space
+wait 200
+dump
+key down
+key space
+wait 200
+dump
+# Type-to-filter + Enter: kept.
+cmd FocusExplorer
+text note
+key enter
+wait 200
+dump
+# A big file (background load) double-clicked: kept once it arrives.
+cmd explorer:dclick:big.conf
+wait 2500
+dump
+# A picture: its own tab (pictures never preview).
+cmd explorer:click:pic.png
+wait 500
+dump
+# Pin a preview: the next click doesn't replace it.
+cmd CloseOtherTabs
+cmd explorer:click:one
+cmd explorer:click:one/util.conf
+wait 200
+cmd tabs:rclick:util.conf
+cmd tabs:menu:Pin Tab
+cmd explorer:click:two
+cmd explorer:click:two/util.conf
+wait 200
+dump
+# Split: each group has its own preview; Close Others in a group closes
+# its preview, never the pin.
+cmd SplitEditor
+cmd explorer:click:gamma.conf
+wait 200
+dump
+cmd explorer:click:delta.conf
+wait 200
+dump
+cmd tabs:click:pic.png
+cmd CloseOtherTabs
+wait 200
+dump
+# ⌃Tab lists the group's tabs, the preview among them.
+cmd explorer:click:notes.conf
+key ctrl+tab
+dump
+cmd tabs:release
+quit

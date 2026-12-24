@@ -1,0 +1,8 @@
+wait 1200
+cmd open:trailing.txt
+wait 400
+shot $OUT/shots/08_ws_all.png
+cmd open:wide.txt
+wait 300
+shot $OUT/shots/08_ws_all_wide.png
+quit

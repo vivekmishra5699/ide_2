@@ -1,0 +1,25 @@
+# (post-merge QA) Hovers while paused: the debugger's value comes first; a
+# word it cannot evaluate (an undefined name with a problem on it) gets the
+# problem hover and the language server's, as when not paused. The pointer
+# rests through the normal mouse path (`move`), not a hook.
+wait 1500
+cmd open:hover.py
+wait 6000
+cmd dbg:add:7
+key f5
+wait 6000
+dump
+# `size` (line 5) → the debugger's value (12).
+cmd dbg:hover:5:6
+wait 1500
+dump
+shot @OUT@/13_value.png
+# `undefined_thing` (Pyright: not defined) → NameError in the debugger →
+# the problem hover.
+cmd dbg:hover:7:28
+wait 1500
+dump
+shot @OUT@/13_problem.png
+key shift+f5
+wait 1500
+quit

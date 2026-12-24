@@ -1,0 +1,297 @@
+# (post-merge QA) Costs in the debug build (`busy[…]` = the whole UI thread per
+# frame, `perf[…]` = drawing only): typing (one key per frame) and wheel
+# scrolling in a 14,000-line file with 1, 2 and 4 panes showing it; typing
+# in the editable work-tree diff of a 6,000- and a 30,000-line file (the
+# diff follows each keystroke); scrolling the Project Diff of 200 files.
+wait 1500
+cmd open:big14k.py
+cmd goto:7000:0
+wait 1000
+cmd bench:type40
+wait 5000
+cmd perf:reset
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+cmd perf:report:scroll-1pane
+cmd SplitEditor
+wait 800
+cmd bench:type40
+wait 5000
+cmd perf:reset
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+cmd perf:report:scroll-2panes
+cmd SplitEditorDown
+cmd panes:focus:0
+cmd SplitEditorDown
+cmd panes:focus:0
+wait 800
+cmd bench:type40
+wait 5000
+cmd perf:reset
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+wheel 700 500 -2
+wait 40
+cmd perf:report:scroll-4panes
+dump
+cmd JoinEditorGroups
+wait 500
+cmd open:d6k.py
+wait 500
+cmd GitOpenChanges
+wait 3000
+cmd goto:2801:0
+key end
+wait 500
+cmd bench:type40
+wait 8000
+dump
+cmd open:d30k.py
+wait 500
+cmd GitOpenChanges
+wait 3000
+cmd goto:2801:0
+key end
+wait 500
+cmd bench:type40
+wait 8000
+dump
+cmd GitOpenProjectDiff
+wait 6000
+cmd perf:reset
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+wheel 900 500 -3
+wait 40
+cmd perf:report:projectdiff-200-scroll
+dump
+quit

@@ -1,0 +1,36 @@
+# Python: run (command), edit above the hot lines (the heat follows),
+# "fix" sixty(), run again with the Hot Spots button: comparison per hot
+# spot; Functions mode; Clear.
+wait 1200
+cmd open:split.py
+wait 500
+cmd RunWithProfiler
+wait 7500
+cmd goto:3:0
+text import os
+key enter
+text import sys
+key enter
+wait 300
+dump
+shot @OUT@/py_edit_follow.png
+cmd goto:25:19
+key backspace
+key backspace
+key backspace
+text 90
+wait 300
+dump
+clickzone Rerun
+wait 6500
+dump
+shot @OUT@/py_compare_lines.png
+cmd profile:mode:funcs
+wait 300
+dump
+shot @OUT@/py_compare_funcs.png
+cmd profile:clear
+wait 300
+dump
+shot @OUT@/py_cleared.png
+quit

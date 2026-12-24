@@ -1,0 +1,27 @@
+# (qa2-nav) The Tests terminal is a terminal like the others: after Run
+# Tests in File, ⌘F in it finds `strictEqual` in the failure output
+# (`STATE termfind … matches=N`); finding `math.test.js:16` scrolls back
+# to node's stack line (the terminal is 12 rows), and ⌘-click on it opens
+# the test file in the
+# preview tab at the assertion (`STATE editor … cursor=16:…`, `preview:`).
+wait 1500
+cmd open:src/calc.js
+wait 800
+cmd open:math.test.js
+wait 1200
+cmd RunTestsInFile
+wait 5000
+cmd open:src/calc.js
+wait 500
+cmd term:find:strictEqual
+wait 600
+dump
+cmd term:find:math.test.js:16
+wait 600
+dump
+key escape
+term
+cmd term:clicktext:math.test.js:16
+wait 1500
+dump
+quit

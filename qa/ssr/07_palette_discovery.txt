@@ -1,0 +1,11 @@
+wait 1200
+key cmd+shift+p
+wait 200
+text structural
+wait 300
+dump
+shot $OUT/shots/21_palette.png
+key enter
+wait 400
+dump
+quit

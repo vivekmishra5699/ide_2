@@ -1,0 +1,28 @@
+# Lifecycle: the profile survives tab switches and closing / reopening the
+# file; the heat map hides and shows without losing the profile (button and
+# command); the native Run menu lists the commands.
+wait 1200
+cmd open:split.py
+wait 500
+cmd RunWithProfiler
+wait 7500
+cmd open:split.js
+wait 300
+cmd open:split.py
+wait 300
+dump
+cmd CloseTab
+wait 300
+cmd open:split.py
+wait 500
+dump
+shot @OUT@/life_reopened.png
+clickzone Profile(ToggleHeat)
+wait 300
+dump
+shot @OUT@/life_heat_off.png
+cmd ToggleHeatMap
+wait 300
+dump
+cmd nativemenu:dump
+quit

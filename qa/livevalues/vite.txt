@@ -1,0 +1,24 @@
+wait 1000
+cmd livevalues:set:on
+cmd open:src/App.tsx
+wait 800
+cmd browse:@URL@
+wait 6000
+cmd inspect:nativesel:click:#b1
+wait 300
+cmd inspect:nativesel:click:#b2
+wait 300
+cmd inspect:nativesel:click:#b3
+wait 300
+cmd inspect:nativesel:click:#b4
+wait 1200
+dump
+shot @SHOTS@/vite-1-notes.png
+cmd goto:7:0
+text console.log('rendering item', todo.title)
+key enter
+cmd Save
+wait 3000
+dump
+shot @SHOTS@/vite-2-after-hot-update.png
+quit

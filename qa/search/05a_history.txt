@@ -1,0 +1,62 @@
+wait 1500
+key cmd+shift+f
+wait 200
+text alpha
+key enter
+wait 300
+key cmd+a
+text beta
+key enter
+wait 300
+key cmd+a
+text gam
+wait 300
+key up
+wait 300
+dump
+key up
+wait 300
+dump
+key up
+wait 200
+dump
+key down
+key down
+wait 300
+dump
+cmd search:filters
+clickzone Search(Focus(Include))
+text src
+wait 200
+clickzone Search(Focus(Query))
+key enter
+wait 200
+clickzone Search(Focus(Include))
+key cmd+a
+key backspace
+key up
+wait 300
+dump
+key escape
+cmd open:src/app.js
+wait 200
+key cmd+f
+text cursor
+key enter
+key escape
+key cmd+f
+key cmd+a
+text draw
+key enter
+key escape
+key cmd+f
+key cmd+a
+key backspace
+key up
+wait 100
+dump
+key up
+wait 100
+dump
+shot $OUT/shots/16_find_history.png
+quit

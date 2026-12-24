@@ -1,0 +1,14 @@
+wait 2000
+cmd open:crlf/hot.txt
+wait 200
+dump
+buf 1 2
+key cmd+s
+wait 300
+dump
+cmd open:lf.txt
+wait 200
+dump
+key cmd+s
+wait 300
+quit

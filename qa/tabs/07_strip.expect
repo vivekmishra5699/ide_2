@@ -1,0 +1,10 @@
+1 STATE tabtints: .*notes.conf=git-modified
+1 STATE tabtints: .*broken.py=error
+# util.conf twice: each shows its folder (drawn; the tab ranges are wider).
+1 STATE tabranges: .*util.conf@[0-9]+-[0-9]+ util.conf@
+# Overflow: broken.py active and fully in view at the strip's left (x ≥ 284).
+1 STATE tabstrip: g0\[>broken.py .*c-rather-long-file-name-three.conf\]
+# The wheel scrolls the strip: broken.py's left edge moves under the sidebar.
+1 STATE tabranges: broken.py@(-[0-9]+|[0-9]{1,2}|1[0-9]{2}|2[0-7][0-9])-
+# Opening the last tab scrolls it back into view (right edge inside 1400).
+1 STATE tabranges: .*c-rather-long-file-name-three.conf@[0-9]+-(1[0-3][0-9]{2}|[0-9]{3})( |$)

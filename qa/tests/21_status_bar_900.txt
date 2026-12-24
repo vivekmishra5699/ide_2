@@ -1,0 +1,22 @@
+# (qa2-nav; IDE2_WINDOW_SIZE=900x700, DEBUG_TOOLS) The status bar at
+# 900 px with the Tests chip (after a run with a failure), the problem
+# counts (the failure is a Problems entry), the debugger's Paused segment
+# and the caret's problem message: `zones` lists the bar's click zones
+# (y ≥ 676); none may overlap, and `21_status_900.png` shows each readable.
+wait 1500
+cmd open:math.test.js
+wait 1500
+cmd RunTestsInFile
+wait 5000
+cmd dbg:add:16
+cmd goto:16:5
+key ctrl+cmd+shift+t
+wait 8000
+cmd goto:16:5
+wait 500
+shot $OUT/shots/21_status_900.png
+zones
+dump
+key shift+f5
+wait 800
+quit

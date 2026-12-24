@@ -1,0 +1,101 @@
+# Chords against everything else (qa2-app): a pending ⌘K and a focus
+# change, a modal opening mid-chord, vim, IME composition, the 5 s timeout
+# while typing elsewhere, and ⌘K in text fields.
+wait 1500
+cmd ToggleKeybindingsTroubleshooting
+cmd open:main.py
+wait 300
+# 1. ⌘K in the editor, then a click in the terminal, then typing: the
+#    click ends the chord, all of the typing reaches the shell.
+cmd ToggleTerminal
+wait 2500
+click 700 200
+key cmd+k
+dump
+clickzone TerminalBody
+text echo chordtest
+wait 400
+term
+cmd qa:files
+dump
+# 2. ⌘K in the editor, then FocusExplorer (a focus change without a click),
+#    then ⌘C: an editing chord must not run from the explorer (the file's
+#    line stays uncommented); ⌘/ there does not comment it either.
+click 700 200
+key cmd+k
+cmd FocusExplorer
+key cmd+c
+key cmd+/
+cmd qa:files
+dump
+# 3. A modal opening mid-chord: ⌘K, the palette by mouse (command), a key:
+#    the key goes to the palette, the chord is gone.
+cmd FocusSearch
+cmd open:main.py
+key cmd+k
+cmd CommandPalette
+text sav
+dump
+key escape
+# 4. Vim normal mode: ⌘K is a chord there too; ⌘K Z is zen mode, plain z
+#    afterwards is vim's again.
+cmd vim:on
+cmd open:main.py
+key escape
+key cmd+k
+key z
+dump
+key escape
+key escape
+dump
+cmd vim:off
+# 5. IME composition while a chord waits: the composed é is the chord's
+#    second key ("(⌘K, É) is not a command", as any other key would be) and
+#    the chord ends: a later ⌘C copies, it does not comment.
+cmd open:main.py
+cmd goto:1:1
+key cmd+k
+preedit ´
+commit é
+wait 200
+key cmd+c
+cmd qa:files
+dump
+key cmd+z
+# 6. The 5 s timeout: ⌘K, wait 5.5 s, ⌘C: a plain copy (no comment).
+key cmd+k
+wait 5600
+key cmd+c
+cmd qa:files
+dump
+# 7. ⌘K in text fields: the find bar, the Search view, the Claude prompt,
+#    the commit box: ⌘K ⌘C must not comment the editor's line behind them.
+key cmd+f
+text add
+key cmd+k
+key cmd+c
+cmd qa:files
+dump
+key escape
+cmd FocusSearch
+text add
+key cmd+k
+key cmd+c
+cmd qa:files
+dump
+cmd ToggleChat
+wait 300
+clickzone ChatFocusInput
+text hello
+key cmd+k
+key cmd+c
+cmd qa:files
+dump
+cmd ToggleChat
+cmd FocusSourceControl
+text msg
+key cmd+k
+key cmd+w
+cmd qa:files
+dump
+quit

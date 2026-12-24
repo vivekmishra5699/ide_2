@@ -1,0 +1,35 @@
+wait 1500
+cmd idetool:debug_set_breakpoints:{"file":"stats.js","lines":[5]}
+wait 300
+# First use downloads js-debug into the config dir: allow for it.
+cmd idetool:debug_start:{"file":"stats.js","timeout":180}
+wait 25000
+shot @OUT@/node_stopped.png
+cmd idetool:debug_variables:{}
+wait 1000
+cmd idetool:debug_evaluate:{"expression":"values.slice().sort((a, b) => a - b)"}
+wait 1000
+cmd idetool:debug_continue:{}
+wait 3000
+cmd idetool:debug_evaluate:{"expression":"JSON.stringify(sorted)"}
+wait 1000
+cmd idetool:debug_step:{"kind":"over"}
+wait 2000
+cmd idetool:debug_stack_trace:{}
+wait 1000
+cmd idetool:debug_variables:{"frame":1}
+wait 1000
+cmd idetool:debug_clear_breakpoints:{}
+cmd idetool:debug_continue:{}
+wait 4000
+dump
+# An uncaught TypeError pauses the program.
+cmd idetool:debug_start:{"file":"crash.js"}
+wait 8000
+shot @OUT@/node_exception.png
+cmd idetool:debug_evaluate:{"expression":"Object.keys(user)"}
+wait 1000
+cmd idetool:debug_continue:{}
+wait 4000
+dump
+quit

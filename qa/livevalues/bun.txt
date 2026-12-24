@@ -1,0 +1,23 @@
+wait 1000
+cmd livevalues:set:on
+cmd open:src/App.tsx
+wait 800
+cmd browse:@URL@
+wait 6000
+dump
+shot @SHOTS@/bun-1-notes.png
+cmd livevalues:hover:5
+wait 400
+shot @SHOTS@/bun-2-hover-render-count.png
+cmd livevalues:hover:12
+wait 400
+shot @SHOTS@/bun-3-hover-console.png
+cmd goto:12:0
+text console.log("hmr test", n * 2);
+key enter
+cmd Save
+wait 3000
+dump
+buf 11 14
+shot @SHOTS@/bun-4-after-hot-update.png
+quit

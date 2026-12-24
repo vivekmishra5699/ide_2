@@ -1,0 +1,110 @@
+# (post-merge QA) Diff tabs inside the pane tree. Split of a work-tree diff:
+# the new pane gets a second view of the same diff (it was a plain view of
+# the new side's text at the file's path); an edit in either view reaches
+# the other and the file's own tab; ⌘S from the second saves; a change
+# staged from one view leaves both; ⌥F5 and vim work in the second view;
+# ⌘I there goes to the file's own tab; moving a diff tab to another pane
+# keeps it a diff. Split of Claude's proposed edit, of a commit and of the
+# Project Diff: diff views too (a plain view of the proposed / old text
+# could be saved over the file); ⌘S in the proposal's second view writes
+# nothing; Reject closes both views and the pane that held only one.
+wait 1500
+cmd open:app.py
+wait 300
+cmd GitOpenChanges
+wait 1500
+cmd SplitEditor
+wait 800
+dump
+# An edit in the second view (line 4 is `import sys`).
+cmd goto:4:10
+key space
+text # view two
+wait 300
+dump
+cmd panes:focus:0
+wait 300
+dump
+buf 4 4
+shot $OUT/shots/12a-two-views.png
+# ⌘S from the second view saves the file.
+cmd panes:focus:1
+wait 200
+key cmd+s
+wait 1500
+dump
+# ⌥F5 in the second view: the next change.
+key alt+f5
+wait 200
+dump
+# Stage the first change (the import) from the second view: both views
+# lose it.
+cmd diff:hunk:0:0:stage
+wait 1500
+dump
+cmd panes:focus:0
+wait 300
+dump
+# vim in the second view: `o` + text + Esc edits the file.
+cmd panes:focus:1
+cmd vim:on
+cmd goto:4:0
+text otyped_in_vim = 1
+key escape
+cmd vim:off
+wait 300
+dump
+buf 5 5
+# ⌘I in the second view: the inline assistant opens in the file's own tab.
+key cmd+i
+wait 400
+dump
+key escape
+wait 200
+key cmd+s
+wait 1200
+# The first view (the second tab of the left pane) into the right pane:
+# still a diff, beside the second view.
+cmd panes:focus:0
+key cmd+2
+cmd MoveEditorRight
+wait 600
+dump
+cmd CloseEditorGroup
+wait 400
+dump
+# Claude's proposed edit to notes.md, split.
+cmd ToggleChat
+wait 400
+cmd chatsend:[[edit notes.md]]
+wait 2500
+cmd ToggleChat
+wait 300
+cmd SplitEditor
+wait 800
+dump
+shot $OUT/shots/12b-review-split.png
+key cmd+s
+wait 800
+clickzone ReviewDecision(false)
+wait 800
+dump
+# An old commit (View History → the first entry), split.
+cmd GitViewHistory
+wait 1200
+key enter
+wait 2000
+cmd SplitEditorDown
+wait 1500
+dump
+shot $OUT/shots/12c-commit-split.png
+cmd CloseEditorGroup
+wait 300
+# The Project Diff, split.
+cmd GitOpenProjectDiff
+wait 2000
+cmd SplitEditor
+wait 1500
+dump
+shot $OUT/shots/12d-project-split.png
+quit

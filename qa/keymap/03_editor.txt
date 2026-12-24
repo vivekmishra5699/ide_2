@@ -1,0 +1,92 @@
+wait 1500
+cmd open:main.py
+wait 300
+cmd keymap:file
+# ⌘K ⌘S opens the editor; search by name.
+key cmd+k
+key cmd+s
+wait 200
+text delete line
+wait 100
+dump
+shot $OUT/shots/03_search.png
+# Record keys: ⌥⌘C lists what it is bound to, everywhere (conflicts inline).
+key alt+cmd+k
+key alt+cmd+c
+wait 100
+dump
+shot $OUT/shots/03_record.png
+key escape
+key escape
+# Change Delete Line's ⇧⌘K to ⌃⌥D: press the keys, then Enter.
+cmd keymap:editor:search:ide2.deleteLine
+cmd keymap:editor:select:ide2.deleteLine@shift+cmd+k
+key enter
+key ctrl+alt+d
+wait 100
+dump
+shot $OUT/shots/03_capture.png
+key enter
+wait 300
+dump
+cmd keymap:file
+cmd keymap:resolve:ctrl+alt+d
+cmd keymap:resolve:shift+cmd+k
+# Add a second binding that conflicts: ⌘D (Add Selection to Next Find Match).
+key cmd+enter
+key cmd+d
+wait 100
+dump
+shot $OUT/shots/03_capture_conflict.png
+key enter
+wait 300
+dump
+shot $OUT/shots/03_conflict_inline.png
+# The conflicts filter.
+cmd keymap:editor:search:
+cmd keymap:editor:conflicts
+wait 100
+dump
+shot $OUT/shots/03_conflicts.png
+cmd keymap:editor:conflicts
+# A when on the user's ⌃⌥D binding (edited in place in the file).
+cmd keymap:editor:search:ide2.deleteLine
+cmd keymap:editor:select:ide2.deleteLine@ctrl+alt+d
+key cmd+e
+text editorLangId == python
+wait 100
+shot $OUT/shots/03_when.png
+key enter
+wait 300
+cmd keymap:file
+# A bad when is refused with the reason.
+key cmd+e
+text &&
+key enter
+wait 100
+dump
+key escape
+# Remove the ⌘D binding (a user entry: it leaves the file).
+cmd keymap:editor:select:ide2.deleteLine@cmd+d
+key cmd+backspace
+wait 300
+cmd keymap:file
+# Remove a default binding: Add Selection to Next Find Match on ⌘D.
+cmd keymap:editor:search:ide2.selectNextOccurrence
+cmd keymap:editor:select:ide2.selectNextOccurrence@cmd+d
+key cmd+backspace
+wait 300
+cmd keymap:file
+cmd keymap:resolve:cmd+d
+# Reset Delete Line: its entries go, ⇧⌘K is back.
+cmd keymap:editor:search:ide2.deleteLine
+cmd keymap:editor:select:ide2.deleteLine
+key alt+cmd+r
+wait 300
+cmd keymap:file
+cmd keymap:resolve:shift+cmd+k
+dump
+key escape
+key escape
+dump
+quit

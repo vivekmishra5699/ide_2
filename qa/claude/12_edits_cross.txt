@@ -1,0 +1,101 @@
+wait 2500
+cmd ToggleChat
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd focus:off
+cmd open:util.py
+wait 200
+click 120 134
+wait 600
+dump
+cmd chatsend:[[edit crlf.py]]
+wait 1500
+dump
+buf 1 2
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+buf 1 2
+shot $OUT/shots/12_01_crlf_rejected.png
+cmd open:app.py
+wait 200
+cmd SplitEditor
+wait 400
+cmd chatsend:[[edit app.py]]
+wait 1500
+dump
+buf 1 1
+cmd line:1
+cmd GitToggleHunk
+wait 600
+dump
+shot $OUT/shots/12_02_split_hunk_claude.png
+clickzone ChatX(EditsKeep(0))
+wait 400
+dump
+cmd chatsend:[[edit app.py]]
+wait 1500
+dump
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+buf 1 1
+shot $OUT/shots/12_03_split_hunk_rejected.png
+cmd ToggleChat
+cmd open:util.py
+wait 200
+cmd ToggleChat
+cmd chatsend:[[edit util.py]]
+wait 1500
+dump
+cmd ToggleChat
+cmd open:util.py
+key cmd+down
+key enter
+text # mine
+key cmd+s
+wait 1500
+cmd ToggleChat
+dump
+buf 1 4
+cmd ToggleChat
+cmd open:util.py
+text # unsaved
+wait 1800
+cmd ToggleChat
+dump
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+buf 1 4
+cmd ToggleChat
+cmd open:util.py
+key cmd+s
+wait 1500
+cmd ToggleChat
+dump
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+buf 1 4
+cmd chatsend:[[edit crlf.py]]
+wait 1500
+cmd ToggleChat
+click 120 134
+wait 300
+key f2
+text crlf2
+key enter
+wait 1500
+cmd ToggleChat
+dump
+shot $OUT/shots/12_04_renamed.png
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+clickzone ChatX(EditsKeep(0))
+wait 300
+dump
+quit

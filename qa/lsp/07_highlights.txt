@@ -1,0 +1,19 @@
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd goto:5:6
+wait 1200
+dump
+shot $OUT/shots/07_highlights_ts.png
+cmd goto:4:15
+wait 1200
+dump
+key shift+right
+wait 600
+dump
+cmd open:notes.txt
+cmd goto:2:6
+wait 800
+dump
+shot $OUT/shots/07_highlights_text.png
+quit

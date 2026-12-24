@@ -1,0 +1,2 @@
+STATE settings-list: scroll=([1-9][0-9]*) shown=[0-9]+ last=\1
+toasts=\[.*language server

@@ -1,0 +1,23 @@
+wait 1800
+dump
+shot $OUT/shots/01_welcome.png
+key tab
+key tab
+dump
+shot $OUT/shots/02_focus.png
+key enter
+wait 200
+dump
+key escape
+wait 100
+dump
+clickzone Onb(ClosePage)
+wait 100
+dump
+cmd Welcome
+wait 200
+clickzone Onb(Recent(1))
+wait 700
+dump
+shot $OUT/shots/03_opened.png
+quit

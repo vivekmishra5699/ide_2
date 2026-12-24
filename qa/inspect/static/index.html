@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inspect test</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .note { font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">Price list</h1>
+    <p class="note">Updated <b>today</b></p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Fruit</h2>
+      <table class="prices">
+        <tr><th>Item</th><th>Price</th></tr>
+        <tr><td>Apple</td><td class="price">1.20</td></tr>
+        <tr><td>Pear</td><td class="price sale">0.90</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2>Notes</h2>
+      <ul class="list">
+        <li>First
+        <li class="second">Second
+        <li>Third
+      </ul>
+      <div id="dynamic"></div>
+      <button id="go" class="btn">Count: <span id="n">0</span></button>
+      <fancy-card id="fancy"></fancy-card>
+      <iframe id="frame" title="frame" srcdoc="<p style='color:#ddd'>inside a frame</p>" width="220" height="44"></iframe>
+      <link rel="stylesheet" href="dist/theme.css">
+      <span class="badge big">new</span>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

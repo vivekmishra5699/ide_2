@@ -1,0 +1,20 @@
+wait 1500
+cmd open:src/index.ts
+wait 5000
+cmd ToggleCodeCanvas
+wait 1200
+cmd canvas:focus:src/geometry/shapes.ts:20
+wait 800
+cmd canvas:cmdclick:src/geometry/shapes.ts:20:14
+wait 4000
+cmd canvas:cards
+shot @OUT@/shots/ts-library-card.png
+cmd canvas:focus:src/geometry/shapes.ts:16
+wait 800
+cmd canvas:cmdclick:src/geometry/shapes.ts:16:8
+# (A server's empty answer is asked again for ~5.5 s first: the Resource
+# Meter's retries while a server may still be loading its project.)
+wait 7500
+shot @OUT@/shots/ts-no-definition-toast.png
+dump
+quit

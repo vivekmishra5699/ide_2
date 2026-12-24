@@ -1,0 +1,15 @@
+// The suite's own bindings, in VS Code's format (comments and a trailing
+// comma on purpose).
+[
+  // Rebind: ⇧⌘K comments the line, in Python files only.
+  { "key": "shift+cmd+k", "command": "editor.action.commentLine", "when": "editorLangId == python" },
+  // Remove a default: ⇧⌘K no longer deletes the line.
+  { "key": "shift+cmd+k", "command": "-editor.action.deleteLines" },
+  // Add a chord for it instead.
+  { "key": "cmd+k cmd+d", "command": "editor.action.deleteLines" },
+  // Remove by the old name.
+  { "command": "-ToggleBrowser" },
+  // Save moves to ⌃⌥S (the menus must show it).
+  { "key": "ctrl+alt+s", "command": "workbench.action.files.save" },
+  { "key": "cmd+s", "command": "-workbench.action.files.save" },
+]

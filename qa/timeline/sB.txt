@@ -1,0 +1,70 @@
+# Session 2 (after a restart): the history is still there; scrub back,
+# preview, restore one file, restore everything, then undo by going forward.
+wait 2000
+cmd ToggleTimeline
+wait 500
+cmd timeline:fit
+wait 400
+dump
+shot @S@/shots/B1_restart.png
+cmd timeline:hover:Marker(2)
+wait 300
+shot @S@/shots/B2_hover.png
+clickzone Timeline(Marker(2))
+wait 800
+shot @S@/shots/B3_selected.png
+clickzone Timeline(EventFile(0))
+wait 1000
+shot @S@/shots/B4_diff.png
+dump
+clickzone Timeline(Before)
+wait 1200
+shot @S@/shots/B5_before_claude.png
+dump
+clickzone Timeline(RestoreFile(2))
+wait 800
+shot @S@/shots/B6_confirm_file.png
+dump
+clickzone Timeline(ConfirmYes)
+wait 1500
+cmd timeline:cat:src/util.py
+dump
+cmd open:app.py
+wait 300
+cmd goto:3:0
+text zzz
+wait 200
+drag 950 720 380 720
+wait 1500
+shot @S@/shots/B7_drag_far_left.png
+dump
+clickzone Timeline(RestoreAll)
+wait 800
+shot @S@/shots/B8_confirm_all.png
+dump
+key enter
+wait 2000
+cmd timeline:cat:app.py
+cmd timeline:cat:src/util.py
+cmd timeline:cat:notes.txt
+cmd timeline:cat:made.txt
+dump
+shot @S@/shots/B8b_after_restore.png
+cmd timeline:fit
+wait 300
+cmd timeline:select:-1
+clickzone Timeline(Before)
+wait 1200
+shot @S@/shots/B9_before_restore.png
+dump
+clickzone Timeline(RestoreAll)
+wait 800
+clickzone Timeline(ConfirmYes)
+wait 2000
+cmd timeline:cat:app.py
+cmd timeline:cat:src/util.py
+cmd timeline:cat:notes.txt
+cmd timeline:cat:made.txt
+dump
+shot @S@/shots/B10_final.png
+quit

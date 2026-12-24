@@ -1,0 +1,23 @@
+# Go and Rust, run for real; their debugging only up to the launch
+# decision (IDE2_DEBUG_DRYRUN: lldb and Delve are never started here).
+wait 1500
+cmd open:gopkg/calc_test.go
+wait 1500
+clickzone Tests(Gutter(10,
+wait 9000
+term
+dump
+cmd goto:5:3
+key ctrl+cmd+shift+t
+wait 1500
+cmd open:rs/src/lib.rs
+wait 1500
+clickzone Tests(Gutter(14,
+wait 15000
+term
+dump
+cmd goto:10:5
+key ctrl+cmd+shift+t
+wait 15000
+dump
+quit

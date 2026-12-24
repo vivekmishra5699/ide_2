@@ -1,0 +1,20 @@
+# Live: the real Claude CLI edits a file; the Timeline attributes it to the
+# prompt's turn (one short prompt; uses the signed-in Claude account).
+wait 2500
+cmd ToggleChat
+wait 1500
+key shift+tab
+wait 300
+cmd chatsend:Append exactly one new line "- coffee" at the end of the file notes.txt in the current folder. Use the Edit tool once and do nothing else. No explanation needed.
+wait 40000
+clickzone ReviewDecision(true)
+wait 20000
+dump
+cmd ToggleTimeline
+wait 400
+cmd timeline:fit
+wait 400
+dump
+cmd timeline:cat:notes.txt
+shot @S@/shots/D_claude_live.png
+quit

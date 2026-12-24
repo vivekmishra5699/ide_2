@@ -1,0 +1,66 @@
+# A click in the terminal or the Claude prompt takes the keyboard from
+# whichever panel had it (qa2-app): the explorer, the Outline view, the Test
+# Explorer's filter, the commit box, the Search view.
+wait 1500
+cmd open:main.py
+cmd ToggleTerminal
+wait 2500
+cmd ToggleChat
+wait 300
+# The explorer → the terminal.
+cmd FocusExplorer
+clickzone TerminalBody
+text echo one
+cmd keymap:context
+# The Outline view → the terminal.
+cmd FocusOutline
+wait 300
+clickzone TerminalBody
+text  two
+cmd keymap:context
+# The Test Explorer's filter → the terminal.
+cmd FocusTestExplorer
+wait 300
+clickzone Tests(Filter
+text zz
+clickzone TerminalBody
+text  three
+cmd keymap:context
+# The commit box → the terminal.
+cmd FocusSourceControl
+text msg
+clickzone TerminalBody
+text  four
+cmd keymap:context
+# The Search view → the terminal.
+cmd FocusSearch
+text q
+clickzone TerminalBody
+text  five
+cmd keymap:context
+wait 300
+term
+# The explorer, the commit box, the Outline view, the Test filter → the
+# Claude prompt.
+cmd FocusExplorer
+clickzone ChatFocusInput
+text one
+cmd keymap:context
+cmd FocusSourceControl
+text x
+clickzone ChatFocusInput
+text two
+cmd keymap:context
+cmd FocusOutline
+wait 300
+clickzone ChatFocusInput
+text alpha
+cmd keymap:context
+cmd FocusTestExplorer
+wait 300
+clickzone Tests(Filter
+clickzone ChatFocusInput
+text  beta
+cmd keymap:context
+dump
+quit

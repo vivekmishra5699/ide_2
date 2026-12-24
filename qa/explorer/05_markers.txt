@@ -1,0 +1,41 @@
+# Diagnostics and git in the tree. Pyright reports on src/main.py (an
+# undefined name: error; an unused expression: warning); src and its
+# folders get a dot in the worst colour, the file a red count. Diagnostics
+# injected as a server would publish them (`explorer:diag`) for a file that
+# is not open: docs/guide.md with 3 warnings (yellow), src/lib/helpers.py
+# with an error. util.py is edited and saved (git M), a copy is untracked (U).
+# Rows: 0 assets 67, 1 docs 89, 2 src 111, 3 app.js 133, ...
+wait 1500
+click 120 111
+# 0 assets, 1 docs, 2 src, 3 lib 133, 4 main.py 155, 5 util.py 177.
+# A double click keeps main.py open (a single click's preview would be
+# replaced by util.py's, and Pyright drops a closed file's diagnostics).
+dclick 120 155
+wait 300
+click 120 177
+key enter
+key cmd+end
+text # changed
+key cmd+s
+cmd explorer:diag:docs/guide.md:0:3
+cmd explorer:diag:src/lib/helpers.py:1:0
+click 120 89
+# 0 assets, 1 docs, 2 guide.md, 3 src, 4 lib, 5 main.py, 6 util.py,
+# 7 app.js 221. Duplicate app.js (untracked copy), Esc leaves the name.
+click 120 221
+key cmd+d
+key escape
+wait 12000
+dump
+wait 6000
+dump
+#! log src/main.py:1e1w
+#! log "docs/guide.md:0e3w"
+#! log "src/lib/helpers.py:1e0w"
+#! log dirs=["docs:warning", "src/lib:error", "src:error"]
+shot $OUT/shots/05-markers.png
+cmd explorer:diag:docs/guide.md:0:0
+wait 200
+dump
+#! log dirs=["src/lib:error", "src:error"]
+quit

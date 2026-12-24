@@ -1,0 +1,12 @@
+wait 1500
+dump
+cmd open:gamma2.conf
+buf 1 1
+cmd open:crlf.conf
+buf 1 2
+dump
+cmd Save
+wait 300
+cmd open:delta.conf
+buf 1 1
+quit

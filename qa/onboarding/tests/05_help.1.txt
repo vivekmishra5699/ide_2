@@ -1,0 +1,27 @@
+wait 900
+cmd onb:menus
+cmd About
+wait 200
+shot $OUT/shots/01_about.png
+clickzone Onb(CopyInfo)
+wait 100
+dump
+key escape
+cmd GettingStarted
+wait 2500
+webtext
+webshot $OUT/shots/02_guide_page.png
+shot $OUT/shots/02_guide.png
+cmd ReleaseNotes
+wait 1500
+webtext
+cmd ReportIssue
+wait 400
+buf
+dump
+shot $OUT/shots/03_report.png
+cmd ConfigureSnippets
+wait 400
+buf
+dump
+quit

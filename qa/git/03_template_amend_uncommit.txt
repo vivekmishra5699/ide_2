@@ -1,0 +1,36 @@
+wait 1800
+dump
+cmd open:notes.md
+wait 300
+click 800 450
+cmd goto:4:0
+key end
+key enter
+text - The git QA suite lives in qa/git.
+cmd Save
+wait 400
+cmd FocusSourceControl
+clickzone GitFocusCommit
+key cmd+a
+text docs: mention the QA suite
+clickzone GitCommit
+wait 2500
+dump
+cmd git:amend
+wait 800
+dump
+shot $OUT/shots/03a-amend.png
+clickzone GitFocusCommit
+key cmd+a
+text docs: mention the git QA suite
+clickzone GitCommit
+wait 2500
+dump
+cmd git:uncommit
+wait 1200
+dump
+shot $OUT/shots/03b-uncommitted.png
+cmd git:uncommit
+wait 1200
+dump
+quit

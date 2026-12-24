@@ -1,0 +1,38 @@
+# Item 4: the Problems panel's filter row. main.ts has two errors (and the
+# other files what the server finds). Errors off: the rows and the "N of M"
+# follow, the status bar's totals do not. Typing in the box (after a click
+# on it) filters by message / file / source / code; Esc clears it. "Current
+# file" keeps the active file's rows. Phase 2: the choice is back.
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd ToggleProblems
+wait 1500
+dump
+shot $OUT/shots/06_all.png
+clickzone ProblemsFilter(0)
+wait 300
+dump
+clickzone ProblemsFilter(0)
+click 700 870
+text missing
+wait 400
+dump
+shot $OUT/shots/06_text.png
+key escape
+wait 300
+dump
+text 2304
+wait 300
+dump
+key escape
+key escape
+clickzone ProblemsFilter(3)
+wait 300
+cmd open:src/util.ts
+wait 1500
+dump
+shot $OUT/shots/06_current_file.png
+clickzone ProblemsFilter(2)
+wait 300
+quit

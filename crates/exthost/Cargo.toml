@@ -1,0 +1,44 @@
+[package]
+name = "ide-exthost"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Extension host: runs VS Code extensions on QuickJS with LLRT's Node.js modules"
+
+[lib]
+path = "src/lib.rs"
+
+# Standalone host, for tests and for measuring it on its own. The editor
+# starts the same code with `ide2 --extension-host`.
+[[bin]]
+name = "ide2-exthost"
+path = "src/main.rs"
+
+[dependencies]
+# QuickJS (the engine LLRT is built on): ~1.5 MB idle, against ~45 MB for
+# Node. Bindings and async job queue from rquickjs.
+rquickjs = { version = "0.11", features = ["full-async"] }
+# Node.js built-in modules (fs, path, child_process, net, events, buffer,
+# crypto, zlib…) implemented in Rust for QuickJS, and CommonJS `require`.
+llrt_modules = { version = "0.8.1-beta", default-features = false, features = [
+    "abort", "assert", "async-hooks", "buffer", "child-process", "console", "events",
+    "exceptions", "fs", "navigator", "net", "os", "path", "perf-hooks", "process",
+    "stream-web", "string-decoder", "timers", "tty", "url", "util", "zlib",
+] }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+# Hashes for Node's `crypto.createHash`, random bytes, and the file walk
+# behind `workspace.findFiles` (honours .gitignore).
+sha1 = "0.10"
+sha2 = "0.10"
+md-5 = "0.10"
+getrandom = "0.3"
+ignore = "0.4"
+libc = "0.2"
+# `http` / `https` / `fetch` for extension code (already in the editor:
+# the same TLS through the system's Security framework).
+reqwest = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

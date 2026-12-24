@@ -1,0 +1,15 @@
+wait 1500
+cmd FocusExplorer
+wait 300
+dump
+rclick 120 89
+wait 200
+dump
+shot $OUT/shots/18_explorer_menu.png
+cmd qa:ctx:Find in Folder…
+wait 300
+text cursor
+wait 600
+dump
+shot $OUT/shots/19_find_in_folder.png
+quit

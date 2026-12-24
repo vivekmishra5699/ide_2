@@ -1,0 +1,31 @@
+wait 1500
+cmd open:src/shapes.ts
+cmd open:src/util.ts
+cmd open:src/main.ts
+wait 7000
+cmd open:src/util.ts
+key cmd+down
+text export   const   ONE=1;
+cmd open:src/shapes.ts
+key cmd+down
+text export   const   TWO=2;
+cmd open:src/main.ts
+key cmd+down
+text export   const   THREE=3;
+wait 500
+dump
+key cmd+alt+s
+wait 6000
+dump
+cmd open:src/util.ts
+cmd goto:2:18
+key f2
+wait 300
+text formatCost
+key enter
+wait 4000
+dump
+cmd open:src/main.ts
+buf 1 3
+buf 9 11
+quit

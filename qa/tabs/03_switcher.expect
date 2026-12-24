@@ -1,0 +1,16 @@
+1 STATE mru: delta.conf gamma.conf beta.conf alpha.conf untitled
+# Opens on the previous file (row 1), the group's tabs in recency order (unsaved dot on gamma).
+1 STATE tabpopup: kind=Switcher selected=1 query="" rows=\["delta.conf", "gamma.conf\*", "beta.conf", "alpha.conf", "untitled"\]
+1 STATE tabpopup: kind=Switcher selected=2
+# Released on beta (row 2).
+1 STATE tabstrip: g0\[>pin:beta.conf untitled alpha.conf gamma.conf\* delta.conf\]
+1 STATE mru: beta.conf delta.conf gamma.conf alpha.conf untitled
+# A quick tap: back to delta; another: beta again.
+1 STATE tabstrip: g0\[pin:beta.conf untitled alpha.conf gamma.conf\* >delta.conf\]
+1 STATE mru: delta.conf beta.conf gamma.conf alpha.conf untitled
+# ⌃⇧Tab: the least recent row; Esc closes without switching.
+1 STATE tabpopup: kind=Switcher selected=4 query="" rows=\["beta.conf", "delta.conf"
+1 STATE tabpopup: closed
+# Down + Enter picks gamma; a click on row 2 picks delta.
+1 STATE mru: gamma.conf beta.conf delta.conf alpha.conf untitled
+1 STATE mru: delta.conf gamma.conf beta.conf alpha.conf untitled

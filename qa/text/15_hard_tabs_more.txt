@@ -1,0 +1,44 @@
+wait 1500
+cmd open:main.go
+wait 300
+cmd vim:on
+key escape
+text 6G>>
+buf 6 6
+text <<<<
+buf 6 6
+text u
+text u
+text 6Go
+text x
+key escape
+buf 6 8
+text u
+text 7G==
+buf 7 7
+text 6GV2j>
+buf 6 8
+text u
+cmd vim:off
+cmd goto:6:0
+key shift+down
+key shift+down
+key tab
+buf 6 8
+key shift+tab
+buf 6 8
+cmd goto:6:0
+cmd AddCursorBelow
+cmd AddCursorBelow
+key tab
+buf 6 8
+cmd Undo
+cmd fold:6
+wait 200
+cmd ConvertIndentationToSpaces
+wait 200
+buf 5 9
+dump
+cmd Undo
+buf 5 9
+quit

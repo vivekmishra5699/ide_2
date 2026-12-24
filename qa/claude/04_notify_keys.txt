@@ -1,0 +1,61 @@
+wait 1500
+cmd ToggleChat
+cmd focus:off
+cmd chatsend:hello there
+wait 700
+dump
+cmd chatsend:[[bash ls -la]]
+wait 600
+dump
+shot $OUT/shots/01_card_with_keys.png
+key cmd+alt+z
+wait 600
+dump
+cmd chatsend:[[ask]]
+wait 700
+dump
+clicknth 0 ChatX(FormSkip
+wait 600
+cmd focus:on
+cmd chatsend:while focused
+wait 600
+dump
+cmd chatx:notifications:always
+cmd chatsend:always mode
+wait 600
+dump
+cmd chatx:notifications:off
+cmd focus:off
+cmd chatsend:off mode
+wait 600
+dump
+cmd chatx:notifications:unfocused
+clickzone ChatFocusInput
+cmd chatsend:[[bash pwd]]
+wait 600
+key cmd+y
+wait 600
+dump
+cmd chatsend:[[bash whoami]]
+wait 600
+key cmd+alt+y
+wait 600
+dump
+key escape
+cmd chatsend:[[bash date]]
+wait 600
+click 700 500
+key cmd+y
+wait 400
+dump
+shot $OUT/shots/02_card_editor_focus.png
+key cmd+alt+y
+wait 600
+dump
+clickzone ChatFocusInput
+wait 200
+shot $OUT/shots/03_card_prompt_focus.png
+key cmd+alt+y
+wait 600
+dump
+quit

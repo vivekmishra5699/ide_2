@@ -1,0 +1,15 @@
+# Python environment activation. Run with QA_SETUP="python3 -m venv .venv"
+# (and QA_ENV="SHELL=/bin/bash" for bash); without the setup it shows a
+# project with no environment: nothing activated, nothing printed.
+wait 2000
+cmd ToggleTerminal
+wait 3500
+# The shell's first screen: only the prompt (with "(.venv)" when activated).
+term
+text which python; echo "VENV=$VIRTUAL_ENV"
+key enter
+wait 1200
+term
+dump
+shot $OUT/shots/04_venv.png
+quit

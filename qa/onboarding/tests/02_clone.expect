@@ -1,0 +1,9 @@
+1 STATE clone: .*missing.git.*error=Some\(\("There is no such repository
+# With nothing open the clone opens in this window.
+1 STATE welcome: up=false no_folder=false .*title="ide_2 — .*/storefront"
+1 STATE toast Success: Cloned storefront
+# The folder is remembered; one that is taken is refused before it starts.
+1 STATE clone: url="$OUT/storefront.git" dir="$OUT/code" .*problem=Some
+# With a folder open, it asks where to open.
+1 STATE clone: .*done=Some\("$OUT/code/second"\)
+1 STATE external: .*$OUT/code/second

@@ -1,0 +1,16 @@
+[package]
+name = "ide-lsp-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ide-jsonrpc = { path = "../jsonrpc" }
+lsp-types.workspace = true
+tokio = { workspace = true, features = ["process", "io-util", "sync", "rt", "macros"] }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+futures.workspace = true
+url = "2"

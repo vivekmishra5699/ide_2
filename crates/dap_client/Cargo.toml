@@ -1,0 +1,14 @@
+[package]
+name = "ide-dap-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ide-jsonrpc = { path = "../jsonrpc" }
+tokio = { workspace = true, features = ["process", "io-util", "sync", "rt", "macros", "net", "time"] }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+futures.workspace = true

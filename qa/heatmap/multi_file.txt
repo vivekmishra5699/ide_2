@@ -1,0 +1,19 @@
+# A program over two files: run main.py; the hot code is in work.py,
+# which is not open. Hot Spots lists it; clicking the row opens work.py at
+# the hot line with its heat. Expand the standard library group.
+wait 1200
+cmd open:multi/main.py
+wait 500
+cmd RunWithProfiler
+wait 10000
+dump
+shot @OUT@/multi_list.png
+cmd profile:row:0
+wait 800
+dump
+shot @OUT@/multi_open.png
+clickzone Profile(Row(7))
+wait 300
+dump
+shot @OUT@/multi_lib_open.png
+quit

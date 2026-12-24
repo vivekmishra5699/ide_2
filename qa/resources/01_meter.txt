@@ -1,0 +1,20 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 2500
+cmd ToggleTerminal
+wait 1500
+text node server.js
+key enter
+wait 3000
+cmd ShowResourceMeter
+wait 6500
+dump
+wait 1500
+cmd res:toggle:lsp:typescript
+wait 2500
+shot @OUT@/meter2.png
+dump
+wait 500
+quit

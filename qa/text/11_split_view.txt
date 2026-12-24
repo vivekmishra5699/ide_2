@@ -1,0 +1,28 @@
+wait 1200
+cmd open:crlf.txt
+wait 300
+cmd SplitEditor
+wait 300
+dump
+key cmd+right
+key enter
+text from the right
+cmd FocusOtherGroup
+wait 200
+dump
+cmd ChangeEndOfLine
+wait 200
+key up
+key enter
+wait 200
+dump
+cmd FocusOtherGroup
+wait 200
+dump
+key cmd+s
+wait 300
+dump
+cmd FocusOtherGroup
+wait 200
+dump
+quit

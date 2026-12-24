@@ -1,0 +1,30 @@
+wait 1500
+cmd open:app.py
+wait 600
+click 800 300
+key alt+z
+wait 300
+cmd line:1
+cmd goto:14:0
+key cmd+'
+wait 300
+dump
+shot $OUT/shots/11a-wrapped-block.png
+key down
+key down
+key down
+dump
+cmd goto:14:0
+key end
+dump
+cmd fold:17
+wait 200
+cmd goto:20:0
+key cmd+'
+wait 300
+cmd goto:13:0
+key cmd+alt+[
+wait 300
+dump
+shot $OUT/shots/11b-fold.png
+quit

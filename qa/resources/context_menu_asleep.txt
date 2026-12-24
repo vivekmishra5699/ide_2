@@ -1,0 +1,68 @@
+wait 1500
+cmd open:src/index.ts
+wait 7000
+cmd res:sleep:typescript
+wait 1500
+rclick 601 321
+wait 300
+dump
+clickzone CtxItem(5)
+wait 6000
+dump
+cmd open:src/index.ts
+cmd res:sleep:typescript
+wait 1500
+rclick 601 321
+wait 300
+clickzone CtxItem(9)
+wait 6000
+dump
+cmd open:src/index.ts
+cmd res:sleep:typescript
+wait 1500
+rclick 601 321
+wait 300
+clickzone CtxItem(10)
+wait 6000
+dump
+text perim2
+key enter
+wait 3000
+buf 1 1
+buf 12 12
+cmd goto:11:0
+key space
+key space
+key space
+key space
+key space
+cmd res:sleep:typescript
+wait 1500
+buf 11 11
+rclick 601 321
+wait 300
+clickzone CtxItem(13)
+wait 6000
+buf 11 11
+cmd res:sleep:typescript
+wait 1500
+rclick 601 321
+wait 300
+clickzone CtxItem(12)
+wait 6000
+dump
+key escape
+cmd open:src/index.ts
+wait 500
+cmd res:sleep:typescript
+wait 1500
+rclick 601 321
+wait 300
+clickzone CtxItem(12)
+wait 6000
+dump
+key enter
+wait 3000
+dump
+buf 1 8
+quit

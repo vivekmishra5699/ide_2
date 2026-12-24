@@ -1,0 +1,21 @@
+# A run too short to sample: after split.py's profile, Profile on quick.py
+# (~3 ms). Hot Spots switches to that run (STATE profile: loaded=false,
+# notes=0, failed=Some("python quick.py"), message "This run finished in
+# … — too short to sample…") with a Run again button (screenshot); the
+# split.py profile is not shown as this run's. Run again re-runs quick.py.
+wait 1200
+cmd open:split.py
+wait 400
+clickzone Profile(RunProfiled)
+wait 7000
+dump
+cmd open:quick.py
+wait 400
+clickzone Profile(RunProfiled)
+wait 4000
+dump
+shot @OUT@/short_run.png
+clickzone Profile(Rerun)
+wait 4000
+dump
+quit

@@ -1,0 +1,8 @@
+wait 900
+dump
+cmd Welcome
+wait 200
+clickzone Onb(Reopen)
+wait 300
+dump
+quit

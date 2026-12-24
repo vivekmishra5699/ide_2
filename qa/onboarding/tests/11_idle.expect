@@ -1,0 +1,3 @@
+# Nothing is drawn while nothing changes (one frame: the reset's own).
+1 perf\[page\]: [01] frames
+1 perf\[sheet\]: [01] frames

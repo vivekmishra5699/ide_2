@@ -1,0 +1,10 @@
+wait 1200
+cmd ToggleChat
+wait 400
+shot $OUT/shots/04_narrow.png
+click 440 410
+key end
+wait 200
+shot $OUT/shots/05_scrolled.png
+dump
+quit

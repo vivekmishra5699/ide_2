@@ -1,0 +1,86 @@
+wait 1500
+cmd open:main.py
+wait 300
+cmd keymap:context
+# ⌘K waits for a second key: the status bar says so.
+key cmd+k
+dump
+shot $OUT/shots/01_chord_pending.png
+# Esc cancels.
+key escape
+dump
+# An unbound second key says so.
+key cmd+k
+key cmd+9
+dump
+shot $OUT/shots/01_not_a_command.png
+# ⌘K ⌘C comments the line (Add Line Comment); again: stays commented.
+key cmd+k
+key cmd+c
+key cmd+k
+key cmd+c
+buf 1 2
+# ⌘K ⌘U uncomments; again: stays uncommented.
+key cmd+k
+key cmd+u
+key cmd+k
+key cmd+u
+buf 1 2
+# ⌘K ⌘0 folds all, ⌘K ⌘J unfolds.
+key cmd+k
+key cmd+0
+dump
+key cmd+k
+key cmd+j
+dump
+# ⌘K M: the language picker.
+key cmd+k
+key m
+wait 200
+dump
+key escape
+# ⌘K ⌘S: the Keyboard Shortcuts editor.
+key cmd+k
+key cmd+s
+wait 200
+dump
+shot $OUT/shots/01_editor.png
+# "Here": only what the keys do in the editor (a cheat sheet of it).
+cmd keymap:editor:here
+dump
+shot $OUT/shots/01_here_editor.png
+key escape
+dump
+# The old single keys still work: ⇧⌘, opens keybindings.json; ⌘/ comments.
+key cmd+/
+buf 1 1
+key cmd+z
+# ⌘K in a focused terminal clears it (no chord there).
+cmd ToggleTerminal
+wait 2500
+text echo before-clear
+key enter
+wait 600
+term
+key cmd+k
+wait 600
+term
+dump
+cmd keymap:resolve:cmd+k
+# The same from the terminal (⌘K clears there, so the command): ⌘K is
+# Clear Terminal there, Undo has no key.
+cmd OpenKeyboardShortcuts
+wait 200
+cmd keymap:editor:here
+cmd keymap:editor:search:cmd+k
+dump
+cmd keymap:editor:search:undo
+dump
+key escape
+key escape
+cmd ToggleTerminal
+cmd keymap:resolve:cmd+k
+cmd keymap:resolve:cmd+k cmd+s
+cmd keymap:shortcut:OpenKeyboardShortcuts
+cmd keymap:shortcut:CloseSavedTabs
+quit

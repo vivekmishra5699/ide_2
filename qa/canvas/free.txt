@@ -1,0 +1,31 @@
+# A hidden map lets go of its tiles' contents 30 s after hiding (here at
+# once with `cmd canvas:free`): STATE canvas shows loaded=0 freed=true;
+# showing it again reads them back (loaded=8), the card stays, and a new
+# ⌘-click still makes a card. Memory: see the QA report (footprint).
+wait 1200
+cmd open:src/index.ts
+wait 4000
+key cmd+alt+m
+wait 1500
+cmd canvas:focus:src/index.ts
+wait 800
+cmd canvas:cmdclick:src/index.ts:11:29
+wait 3000
+cmd canvas:cards
+shot @OUT@/shots/free-before.png
+key escape
+wait 300
+cmd canvas:free
+wait 300
+dump
+key cmd+alt+m
+wait 2500
+dump
+cmd canvas:cards
+shot @OUT@/shots/free-after.png
+cmd canvas:focus:src/index.ts
+wait 800
+cmd canvas:cmdclick:src/index.ts:12:29
+wait 3000
+cmd canvas:cards
+quit

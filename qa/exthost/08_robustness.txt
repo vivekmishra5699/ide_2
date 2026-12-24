@@ -1,0 +1,34 @@
+# A misbehaving extension must not take the host or the editor down.
+# Run: IDE2_EXTHOST_MEMORY_MB=96 EXTS=qa/exthost/fixtures qa/exthost/run.sh 08_robustness.txt OUT qa.looper
+wait 2500
+cmd open:src/lint.js
+wait 2500
+cmd surface:run:looper.throw
+wait 800
+dump
+# 8 s of busy code: the editor is told after 5 s and offers a restart.
+cmd surface:run:looper.spin
+wait 7000
+dump
+shot $OUT/shots/08_blocked.png
+wait 3000
+dump
+# Memory: the cap stops the allocation; the host lives on.
+cmd surface:run:looper.leak
+wait 6000
+cmd surface:channel:Looper
+dump
+# The host is killed: the editor restarts it after 1 s.
+cmd surface:run:looper.crash
+wait 600
+dump
+wait 3500
+dump
+# Stuck again: the toast's Restart button ends the stuck host at once.
+cmd surface:run:looper.spin
+wait 6000
+clickzone ToastButton(18446744073709551608)
+wait 3000
+dump
+cmd surface:channel:Looper
+quit

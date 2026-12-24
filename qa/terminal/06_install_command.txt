@@ -1,0 +1,12 @@
+# "Install 'ide2' Command in PATH" from the command palette. Run with
+# QA_ENV="IDE2_CLI_INSTALL_DIR=$OUT/bin" so the link goes to a test folder.
+wait 2000
+key cmd+shift+p
+text install ide2
+wait 300
+dump
+key enter
+wait 500
+dump
+shot $OUT/shots/06_installed.png
+quit

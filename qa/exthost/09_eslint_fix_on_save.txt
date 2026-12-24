@@ -1,0 +1,19 @@
+# (qa2-nav) `eslint_fix_on_save` with the ESLint extension: the built-in
+# ESLint server is replaced by the extension, so the fixes on save come
+# from the extension (`source.fixAll.eslint` asked of the host). Run with
+# IDE2_TEST_SETTINGS='{"eslint_fix_on_save": true}'. Line 3 lacks its `;`
+# (`semi: always`, fixable) and a typed line 5 too: after ⌘S both have it
+# on disk (`DISK` lines from the runner's `git diff`); `==` stays (no fix).
+wait 2500
+cmd open:src/lint.js
+wait 9000
+dump
+cmd goto:4:2
+key enter
+text export const added = 2
+wait 300
+key cmd+s
+wait 4000
+buf
+dump
+quit

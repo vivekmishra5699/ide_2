@@ -1,0 +1,35 @@
+wait 3000
+cmd ToggleChat
+cmd open:app.py
+wait 300
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[multi app.py]]
+wait 2500
+cmd ToggleChat
+cmd open:app.py
+wait 600
+cmd line:2
+cmd GitToggleHunk
+wait 600
+dump
+shot $OUT/shots/03_git_and_claude.png
+cmd line:19
+cmd Fold
+wait 300
+cmd ToggleWordWrap
+wait 300
+dump
+shot $OUT/shots/03_fold_wrap.png
+cmd SplitEditor
+wait 800
+dump
+shot $OUT/shots/03_split.png
+cmd line:25
+key cmd+alt+backspace
+wait 400
+dump
+buf 24 26
+quit

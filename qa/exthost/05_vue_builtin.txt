@@ -1,0 +1,11 @@
+# Vue (Vue.volar): the extension rewrites VS Code's own TypeScript
+# extension at load time, so it is not run; the built-in Vue language
+# server serves .vue files and the Extensions list says why.
+wait 2500
+cmd open:src/Hello.vue
+wait 9000
+cmd ShowExtensions
+wait 1500
+dump
+shot $OUT/shots/05_extensions.png
+quit

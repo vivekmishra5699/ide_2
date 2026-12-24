@@ -1,0 +1,42 @@
+# Programs that never end, stopped with Ctrl+C in their terminal: the
+# profile up to then still loads (Python, Node, Bun). Then an unsupported
+# file type (Rust): the command says why.
+wait 1200
+cmd open:forever.py
+wait 500
+cmd RunWithProfiler
+wait 3500
+dump
+shot @OUT@/ctrlc_running.png
+key ctrl+c
+wait 2500
+dump
+shot @OUT@/ctrlc_loaded.png
+cmd open:forever.js
+wait 500
+cmd RunWithProfiler
+wait 3500
+key ctrl+c
+wait 3000
+dump
+shot @OUT@/ctrlc_node.png
+cmd open:bunproj/forever.ts
+wait 500
+cmd RunWithProfiler
+wait 3500
+key ctrl+c
+wait 3000
+dump
+shot @OUT@/ctrlc_bun.png
+cmd open:main.rs
+wait 500
+cmd RunWithProfiler
+wait 500
+dump
+shot @OUT@/unsupported.png
+cmd profile:clear
+cmd ShowHotSpots
+wait 300
+dump
+shot @OUT@/unsupported_panel.png
+quit

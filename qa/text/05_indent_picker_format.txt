@@ -1,0 +1,39 @@
+wait 1200
+cmd open:two.js
+wait 4000
+dump
+clickzone StatusIndentation
+wait 300
+shot $OUT/shots/05_indent_menu.png
+key enter
+wait 300
+shot $OUT/shots/05_size_menu.png
+key down
+key down
+key enter
+wait 200
+dump
+cmd ConvertIndentationToTabs
+wait 200
+dump
+buf 1 6
+shot $OUT/shots/05_converted_tabs.png
+cmd Undo
+buf 2 3
+cmd DetectIndentation
+wait 200
+dump
+cmd IndentUsingTabs
+wait 200
+key down
+key down
+key down
+key down
+key enter
+wait 200
+dump
+cmd FormatDocument
+wait 3000
+buf 1 6
+dump
+quit

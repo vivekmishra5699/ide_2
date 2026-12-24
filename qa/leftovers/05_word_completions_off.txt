@@ -1,0 +1,10 @@
+# Item 3 with `"word_completions": "off"`: plain text gets no list.
+wait 1500
+cmd open:notes.txt
+wait 1500
+cmd goto:4:35
+key enter
+text pri
+wait 800
+dump
+quit

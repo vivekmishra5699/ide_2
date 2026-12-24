@@ -1,0 +1,44 @@
+wait 1200
+cmd open:crates/app/src/renderer.rs
+wait 300
+clickzone Canvas(Toggle)
+wait 7000
+dump
+shot @OUT@/shots/level-far-fit.png
+cmd canvas:zoom:0.09
+wait 300
+shot @OUT@/shots/level-far-files.png
+cmd canvas:focus:crates/app/src/syntax.rs
+wait 700
+cmd canvas:zoom:0.22
+wait 300
+dump
+shot @OUT@/shots/level-mid-symbols.png
+cmd canvas:zoom:0.45
+wait 300
+shot @OUT@/shots/level-mid-bars.png
+cmd canvas:zoom:0.75
+wait 300
+dump
+shot @OUT@/shots/level-near-9px.png
+cmd canvas:focus:crates/app/src/syntax.rs:420
+wait 800
+dump
+shot @OUT@/shots/level-near-read.png
+scroll 1000 500 -300
+wait 300
+shot @OUT@/shots/level-near-scrolled.png
+pinch 1000 500 -0.4
+wait 100
+pinch 1000 500 -0.4
+wait 100
+pinch 1000 500 -0.4
+wait 300
+dump
+clickzone Canvas(Fit)
+wait 600
+dump
+key escape
+wait 300
+dump
+quit

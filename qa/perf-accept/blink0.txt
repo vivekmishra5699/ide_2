@@ -1,0 +1,8 @@
+cmd focus:off
+wait 800
+cmd open:src/App.tsx
+wait 3000
+cmd focus:on
+wait 30000
+dump
+quit

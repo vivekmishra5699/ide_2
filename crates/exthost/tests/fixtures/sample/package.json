@@ -1,0 +1,26 @@
+{
+  "name": "sample",
+  "publisher": "ide2test",
+  "displayName": "%display%",
+  "version": "1.2.3",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:plaintext"],
+  "contributes": {
+    "commands": [
+      { "command": "sample.hello", "title": "Sample: Hello" },
+      { "command": "sample.pick", "title": "Sample: Pick" },
+      { "command": "sample.input", "title": "Sample: Input" },
+      { "command": "sample.edit", "title": "Sample: Edit" },
+      { "command": "sample.report", "title": "Sample: Report" }
+    ],
+    "configuration": {
+      "title": "Sample",
+      "properties": {
+        "sample.greeting": { "type": "string", "default": "hi" },
+        "sample.nested": { "type": "object", "default": { "depth": 2, "on": true } },
+        "sample.marker": { "type": "string", "default": "TODO" }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+wait 1500
+cmd open:main.py
+wait 6000
+cmd ToggleCodeCanvas
+wait 1500
+shot @OUT@/shots/py-map.png
+cmd canvas:focus:main.py
+wait 800
+cmd canvas:cmdclick:main.py:9:17
+wait 4000
+cmd canvas:cards
+cmd canvas:cmdclick:#1:27:33
+wait 4000
+cmd canvas:cards
+shot @OUT@/shots/py-cards.png
+dump
+quit

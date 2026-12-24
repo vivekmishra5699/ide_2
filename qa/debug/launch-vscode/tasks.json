@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "failing task", "type": "shell", "command": "echo building...; echo 'error: the build is broken' >&2; exit 3" },
+    { "label": "prepare", "type": "shell", "command": "echo prepared > prepared.txt; echo prepare done" },
+  ],
+}

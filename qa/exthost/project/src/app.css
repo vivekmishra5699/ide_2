@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.card {
+  @apply p-4;
+}

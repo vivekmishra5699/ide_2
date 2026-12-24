@@ -1,0 +1,6 @@
+wait 1500
+cmd ToggleChat
+wait 300
+dump
+shot $OUT/shots/01_draft_restored.png
+quit

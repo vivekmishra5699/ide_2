@@ -1,0 +1,46 @@
+{
+  // Comments and trailing commas are allowed, as in VS Code.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Py: loop with args",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/loop.py",
+      "args": ["--name", "${workspaceFolderBasename}", "two words"],
+      "env": { "GREETING": "hello from launch.json" },
+      "envFile": "${workspaceFolder}/.env.debug",
+      "console": "internalConsole",
+    },
+    {
+      "name": "Node: count with args",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/count.js",
+      "args": ["a1", "b2"],
+      "env": { "GREETING": "hi node" },
+    },
+    {
+      "name": "Py: task fails first",
+      "type": "python",
+      "request": "launch",
+      "program": "${file}",
+      "preLaunchTask": "failing task",
+    },
+    {
+      "name": "Py: task then run",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/loop.py",
+      "console": "internalConsole",
+      "preLaunchTask": "prepare",
+    },
+    {
+      "name": "Node: attach to a process",
+      "type": "node",
+      "request": "attach",
+      "processId": "${command:pickProcess}",
+    },
+    { "name": "Browser (not supported)", "type": "chrome", "request": "launch" },
+  ],
+}

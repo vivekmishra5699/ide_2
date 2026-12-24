@@ -1,0 +1,14 @@
+# Zen mode with zen_line_numbers off and zen_full_screen on (run with
+# POLISH_SETTINGS='{"zen_line_numbers": false, "zen_full_screen": true, "zen_centered_width": 80}'):
+# no line numbers, an 80-column column, and full screen is recorded instead
+# of done in a test run (STATE external: full screen (zen mode)).
+cmd open:src/long.py
+wait 1000
+cmd ToggleZenMode
+wait 500
+dump
+shot $OUT/shots/zen_options.png
+cmd ToggleZenMode
+wait 300
+dump
+quit

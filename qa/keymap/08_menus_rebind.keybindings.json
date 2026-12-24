@@ -1,0 +1,14 @@
+// Rebinds whose keys the menus must follow (qa2-app).
+[
+  { "key": "ctrl+alt+s", "command": "workbench.action.files.save" },
+  { "key": "cmd+s", "command": "-workbench.action.files.save" },
+  { "key": "ctrl+alt+d", "command": "editor.action.revealDefinition" },
+  { "key": "f12", "command": "-editor.action.revealDefinition" },
+  { "key": "ctrl+alt+w", "command": "workbench.action.closeActiveEditor" },
+  { "key": "cmd+w", "command": "-workbench.action.closeActiveEditor" },
+  { "key": "ctrl+alt+i", "command": "inlineChat.start" },
+  { "key": "ctrl+alt+c", "command": "filesExplorer.copy", "when": "explorerFocus" },
+  { "key": "cmd+c", "command": "-filesExplorer.copy" },
+  { "key": "ctrl+alt+t", "command": "ide2.runTestAtCursor" },
+  { "key": "ctrl+cmd+t", "command": "-ide2.runTestAtCursor" }
+]

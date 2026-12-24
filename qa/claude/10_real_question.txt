@@ -1,0 +1,19 @@
+wait 1500
+cmd chatmodel:haiku
+cmd ToggleChat
+wait 4000
+cmd chatsend:Call AskUserQuestion once with one multiSelect question that has three options, then stop.
+wait 20000
+dump
+shot $OUT/shots/01_real_form.png
+clicknth 0 ChatX(FormPick(
+clicknth 2 ChatX(FormPick(
+clicknth 0 ChatX(FormOther(
+text something else
+wait 200
+dump
+clicknth 0 ChatX(FormSubmit
+wait 15000
+dump
+shot $OUT/shots/02_real_answered.png
+quit

@@ -1,0 +1,24 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:[[slow 14]] Fix the login bug in the first conversation
+wait 700
+cmd threads:new
+wait 200
+cmd chatsend:[[slow 8]] Write tests for the parser
+wait 1500
+dump
+shot $OUT/shots/01_two_working.png
+cmd threads:send:0:queued in the first while it streams
+wait 300
+dump
+cmd threads:switch:0
+wait 400
+shot $OUT/shots/02_first_shown_second_streams.png
+wait 4500
+dump
+shot $OUT/shots/03_second_done_unread.png
+wait 3500
+dump
+shot $OUT/shots/04_all_done.png
+quit

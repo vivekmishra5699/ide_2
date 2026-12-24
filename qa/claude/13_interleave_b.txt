@@ -1,0 +1,6 @@
+wait 2000
+cmd ToggleChat
+wait 300
+dump
+buf 1 2
+quit

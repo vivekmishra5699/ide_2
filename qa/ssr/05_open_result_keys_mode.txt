@@ -1,0 +1,28 @@
+wait 1200
+key cmd+alt+shift+f
+wait 300
+text $A.unwrap()
+wait 900
+dump
+clickzone Ssr(Open(0, 1))
+wait 500
+dump
+shot $OUT/shots/17_open_result_selected.png
+clickzone Ssr(Focus(Pattern))
+key down
+wait 100
+dump
+key enter
+wait 400
+dump
+clickzone Ssr(Mode)
+wait 200
+text unwrap
+wait 800
+dump
+shot $OUT/shots/18_back_to_text_mode.png
+clickzone Ssr(Mode)
+wait 900
+dump
+shot $OUT/shots/19_structural_again.png
+quit

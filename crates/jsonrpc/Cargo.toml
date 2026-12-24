@@ -1,0 +1,11 @@
+[package]
+name = "ide-jsonrpc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true, features = ["process", "io-util", "sync"] }
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true

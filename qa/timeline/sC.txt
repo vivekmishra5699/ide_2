@@ -1,0 +1,55 @@
+# Session 3: git operations through the IDE, a debug session, and a file
+# changed while the IDE was closed.
+wait 2500
+cmd ToggleTimeline
+wait 400
+cmd timeline:fit
+wait 300
+dump
+cmd open:app.py
+wait 300
+cmd GitStageAll
+wait 1000
+cmd GitCommit
+wait 300
+text Save progress
+key enter
+wait 2000
+cmd open:app.py
+click 700 300
+cmd goto:1:0
+text X
+key cmd+s
+wait 2500
+cmd GitDiscardFile
+wait 3000
+cmd timeline:cat:app.py
+cmd goto:1:0
+text Y
+key cmd+s
+wait 2500
+cmd GitStash
+wait 3000
+cmd timeline:cat:app.py
+cmd GitStashPop
+wait 3000
+cmd timeline:cat:app.py
+cmd GitSwitchBranch
+wait 600
+text feature-x
+wait 300
+key enter
+wait 3000
+cmd open:hello.js
+wait 500
+cmd DebugStart
+wait 45000
+cmd ToggleTimeline
+wait 300
+cmd timeline:fit
+wait 400
+dump
+shot @S@/shots/C_git_debug.png
+cmd timeline:hover:Marker(
+wait 300
+quit

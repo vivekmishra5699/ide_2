@@ -1,0 +1,62 @@
+# (post-merge QA) Go to definition (lsp's nav_jump) with vim keys, splits,
+# a pinned tab, and back / forward after preview tabs replaced each other.
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd vim:on
+key escape
+# gd on formatPrice → util.ts:2 in the preview tab.
+cmd goto:10:14
+text gd
+wait 2500
+dump
+# ctrl-o back to main.ts:10.
+key ctrl+o
+wait 300
+dump
+# gy on `shapes` (type definition: several places → picker), Esc.
+cmd goto:4:8
+text gy
+wait 2500
+dump
+key escape
+# gI on s.area() → "2 implementations" picker, Esc.
+cmd goto:7:13
+text gI
+wait 2500
+dump
+key escape
+# ctrl-w ] on formatPrice → a split to the right with util.ts:2 in it.
+cmd goto:10:14
+key ctrl+w
+text ]
+wait 3000
+dump
+shot $OUT/shots/11_split_definition.png
+# Back in the left group: gd on TAX_RATE → util.ts:6 opens in the LEFT
+# group (its own preview tab), not the right group's.
+cmd FocusOtherGroup
+cmd open:src/main.ts
+cmd goto:9:24
+text gd
+wait 2500
+dump
+# History: from main.ts F12 on Shape → shapes.ts:1 replaces the left
+# group's preview tab (util.ts); back twice (main.ts 4:17, then 9:25 where
+# gd was pressed; the jump history keeps where each jump started) and
+# forward once (main.ts 4:17).
+cmd open:src/main.ts
+cmd goto:4:16
+key f12
+wait 2500
+dump
+key ctrl+-
+wait 400
+dump
+key ctrl+-
+wait 600
+dump
+key ctrl+shift+-
+wait 600
+dump
+quit

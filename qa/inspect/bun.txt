@@ -1,0 +1,50 @@
+wait 1000
+cmd open:src/App.tsx
+wait 500
+cmd browse:@URL@
+wait 6000
+cmd InspectElement
+cmd inspect:pick:li
+wait 3000
+dump
+shot @SHOTS@/bun-1-li-tailwind.png
+cmd inspect:pick:span.price
+wait 1000
+dump
+cmd inspect:pick:section
+wait 1000
+dump
+cmd inspect:pick:#buy
+wait 1000
+dump
+cmd inspect:class
+wait 300
+dump
+cmd inspect:pick:h2
+wait 1000
+cmd inspect:rule:0
+wait 300
+dump
+shot @SHOTS@/bun-2-card-css.png
+cmd inspect:crumb:0
+wait 300
+dump
+cmd idetool:browser_source_of:{"selector":"span.price"}
+wait 1500
+cmd inspect:alt:#buy
+wait 2500
+cmd inspect:send
+shot @SHOTS@/bun-3-chip.png
+cmd ToggleChat
+cmd inspect:click:#buy
+wait 600
+cmd idetool:browser_eval:{"script":"'button says ' + document.querySelector('#buy').textContent"}
+wait 300
+cmd inspect:off
+cmd goto:14:12
+cmd RevealInPage
+wait 600
+webshot @SHOTS@/bun-4-reveal-price.png
+wait 1500
+dump
+quit

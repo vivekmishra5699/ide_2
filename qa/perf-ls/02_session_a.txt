@@ -1,0 +1,7 @@
+#cfg session
+wait 1500
+cmd open:scripts/work.py
+wait 2500
+cmd open:src/App.tsx
+wait 3000
+quit

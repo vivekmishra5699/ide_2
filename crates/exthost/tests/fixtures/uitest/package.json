@@ -1,0 +1,52 @@
+{
+  "name": "uitest",
+  "publisher": "ide2test",
+  "displayName": "UI Test",
+  "version": "0.0.1",
+  "icon": "media/logo.png",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./main.js",
+  "contributes": {
+    "commands": [
+      { "command": "uitest.openPanel", "title": "UI Test: Open Panel", "icon": "$(preview)" },
+      { "command": "uitest.refresh", "title": "Refresh", "icon": { "light": "media/refresh-light.svg", "dark": "media/refresh-dark.svg" } },
+      { "command": "uitest.leaf", "title": "Leaf" },
+      { "command": "uitest.flip", "title": "Flip" },
+      { "command": "uitest.closePanel", "title": "Close Panel" }
+    ],
+    "configuration": {
+      "properties": {
+        "uitest.showExplorer": { "type": "boolean", "default": false }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [{ "id": "uitest-box", "title": "UI Box", "icon": "media/box.svg" }],
+      "panel": [{ "id": "uitest-hidden", "title": "Hidden", "icon": "$(beaker)", "when": "uitest.never" }]
+    },
+    "views": {
+      "uitest-box": [
+        { "id": "uitest.tree", "name": "Things" },
+        { "type": "webview", "id": "uitest.web", "name": "Web" }
+      ],
+      "uitest-hidden": [{ "id": "uitest.hiddenView", "name": "Hidden view" }],
+      "explorer": [{ "id": "uitest.explorerView", "name": "Explorer view", "when": "config.uitest.showExplorer" }]
+    },
+    "menus": {
+      "editor/title": [
+        { "command": "uitest.openPanel", "group": "navigation@2", "when": "uitest.ready" },
+        { "command": "uitest.refresh", "group": "navigation@1", "when": "resourceScheme == file" },
+        { "command": "uitest.leaf", "group": "1_other" }
+      ],
+      "view/title": [
+        { "command": "uitest.refresh", "group": "navigation", "when": "view == uitest.tree" },
+        { "command": "uitest.flip", "group": "1_more", "when": "view == uitest.tree" }
+      ],
+      "commandPalette": [{ "command": "uitest.leaf", "when": "false" }]
+    },
+    "keybindings": [
+      { "command": "uitest.openPanel", "key": "ctrl+shift+u", "mac": "Cmd+Shift+U" },
+      { "command": "uitest.leaf", "key": "ctrl+k ctrl+l", "mac": "meta+k meta+l", "args": { "from": "key" }, "when": "uitest.ready && editorTextFocus" },
+      { "command": "uitest.closePanel", "key": "ctrl+alt+w", "mac": "alt+cmd+w", "when": "activeWebviewPanelId == 'uitest.panel'" }
+    ]
+  }
+}

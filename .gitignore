@@ -1,0 +1,30 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Built apps and local backups
+/dist/
+
+# Python (test scripts)
+__pycache__/
+*.pyc
+
+# Editors
+/.idea/
+/.vscode/
+*.swp
+*.swo
+
+# Claude Code, this machine only
+/.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment (test projects under qa/ carry fake .env files on purpose)
+/.env
+/.env.local
+
+# Working notes, kept on this machine
+/IDE2_FEATURES.md

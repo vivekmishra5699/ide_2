@@ -1,0 +1,18 @@
+wait 1500
+cmd open:src/broken.ts
+wait 5000
+cmd open:src/index.ts
+cmd type:// unsaved edit
+wait 300
+cmd FocusSearch
+text length
+key enter
+wait 1500
+key cmd+alt+m
+wait 1500
+dump
+shot @OUT@/shots/deco-map.png
+cmd canvas:focus:src/broken.ts
+wait 800
+shot @OUT@/shots/deco-near.png
+quit

@@ -1,0 +1,20 @@
+# Phase 1: before the rename the copies name gamma.conf; after it (and no
+# other edit), gamma2.conf, and the trashed file's copy is gone.
+1 STATE hotexit: on=true pending=false backups=.*"trash.conf=.*"gamma.conf=
+1 STATE hotexit: on=true pending=false backups=.*"gamma2.conf=
+1 !STATE hotexit: on=true pending=false backups=.*"gamma2.conf=.*trash.conf=
+1 !STATE hotexit: on=true pending=false backups=.*trash.conf=.*"gamma2.conf=
+# Phase 2: everything back after the crash, under the new name, the
+# deleted file marked deleted, nothing of the trashed one.
+2 STATE hotexit: restored .*"gamma2.conf"
+2 !STATE hotexit: restored .*"gamma.conf"
+2 !STATE hotexit: restored .*"trash.conf"
+2 STATE hotexit: restored .*changed_on_disk=\["zap.conf \(deleted\)"\]
+2 STATE tabstrip: g0\[pin:alpha.conf\*
+2 STATE tabstrip: .*g1\[delta.conf\*
+2 BUF     1 \| MOVED-EDIT# gamma
+2 BUF     1 \| CRLF-EDITcrlf one
+2 BUF     2 \| crlf two
+2 BUF     1 \| SPLIT-EDIT# delta
+2 STATE text: eol=CRLF
+3 BUF     1 \| crlf-count 2

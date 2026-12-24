@@ -1,0 +1,27 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 2500
+cmd ToggleTerminal
+wait 1200
+text node server.js
+key enter
+wait 1500
+cmd ShowResourceMeter
+wait 5000
+dump
+clickzone Resource(Act(lsp:python, Restart))
+wait 7000
+dump
+clickzone Act(pid:
+wait 2500
+dump
+clickzone Resource(Act(term:1, Close))
+wait 2500
+dump
+clickzone Resource(SleepIdle)
+wait 2500
+dump
+shot @OUT@/actions.png
+quit

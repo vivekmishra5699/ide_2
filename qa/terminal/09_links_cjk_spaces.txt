@@ -1,0 +1,25 @@
+# (post-merge QA) Terminal links whose paths hold CJK characters (two cells
+# each) or spaces, and that they open in the preview tab at the position.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+text sh print_links2.sh
+key enter
+wait 1500
+term
+cmd term:links
+# CJK in the path (and in the text before it): docs/日本語.ts at 3:14.
+cmd term:clicktext:docs/
+wait 400
+dump
+# A Python traceback naming a path with a space → line 2.
+clickzone TerminalBody
+cmd term:clicktext:my dir/file name.py", line
+wait 400
+dump
+# A quoted path:line with a space: a link, opens at line 3.
+clickzone TerminalBody
+cmd term:clicktext:'my dir
+wait 400
+dump
+quit

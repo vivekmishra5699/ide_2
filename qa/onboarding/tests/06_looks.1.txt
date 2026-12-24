@@ -1,0 +1,15 @@
+wait 1200
+clickzone Onb(Theme(3))
+wait 400
+shot $OUT/shots/01_light.png
+clickzone Onb(Setup)
+wait 1500
+shot $OUT/shots/02_light_setup.png
+key escape
+wait 200
+clickzone Onb(Clone)
+wait 200
+shot $OUT/shots/03_light_clone.png
+key escape
+dump
+quit

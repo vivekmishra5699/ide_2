@@ -1,0 +1,36 @@
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd goto:7:13
+key cmd+f12
+wait 2500
+dump
+shot $OUT/shots/02_impl_picker.png
+key down
+key enter
+wait 800
+dump
+cmd open:src/main.ts
+cmd goto:4:7
+key cmd+shift+f12
+wait 2500
+dump
+shot $OUT/shots/02_typedef.png
+key escape
+cmd open:src/main.ts
+cmd goto:10:14
+key f12
+wait 2500
+dump
+key f12
+wait 2500
+dump
+shot $OUT/shots/02_def_fallback_refs.png
+cmd open:src/main.ts
+cmd goto:7:13
+rclick 455 222
+wait 300
+zones
+shot $OUT/shots/02_ctx_menu.png
+key escape
+quit

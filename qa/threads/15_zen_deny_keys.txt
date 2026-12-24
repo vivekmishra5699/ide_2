@@ -1,0 +1,28 @@
+wait 2500
+cmd ToggleChat
+cmd chatsend:[[slow 4]] the first conversation
+cmd threads:new
+cmd chatsend:[[bash ls]] the second asks to run a command
+wait 1500
+dump
+cmd ToggleZenMode
+wait 400
+key cmd+alt+z
+wait 600
+dump
+shot $OUT/shots/15_01_zen_card_hidden.png
+cmd ToggleZenMode
+wait 400
+dump
+shot $OUT/shots/15_02_zen_left_same_conversation.png
+cmd threads:switch:0
+wait 400
+key cmd+alt+z
+wait 600
+dump
+cmd threads:switch:1
+wait 400
+key cmd+alt+z
+wait 800
+dump
+quit

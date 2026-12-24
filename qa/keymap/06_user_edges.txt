@@ -1,0 +1,61 @@
+# keybindings.json edge cases (qa2-app): a BOM, a plain-letter binding, a
+# chord shadowing a single key, a removed context default, a default removed
+# and added back, the Keyboard Shortcuts editor over them; then the file
+# replaced atomically from outside (the hook, at 10 s).
+wait 1500
+cmd open:main.py
+wait 300
+dump
+cmd keymap:file
+# "a" types an a (a plain letter is typing).
+cmd goto:1:1
+text a
+buf 1 1
+key backspace
+# ⌘E waits for a second key now; ⌘E ⌘E deletes the line.
+key cmd+e
+dump
+key cmd+e
+buf 1 2
+key cmd+z
+# ⇧⌘K (removed and added back) still deletes the line.
+key shift+cmd+k
+buf 1 2
+key cmd+z
+cmd keymap:resolve:shift+cmd+k
+cmd keymap:resolve:cmd+e
+cmd keymap:resolve:a
+# ⌘K in a focused terminal: the clear binding is removed, nothing else
+# takes it there (no chord in a terminal).
+cmd ToggleTerminal
+wait 2500
+cmd keymap:resolve:cmd+k
+text echo still-here
+key enter
+wait 400
+key cmd+k
+wait 300
+term
+dump
+cmd ToggleTerminal
+# The Keyboard Shortcuts editor: ⌘E's conflict, the chord, the plain key.
+cmd OpenKeyboardShortcuts
+wait 200
+cmd keymap:editor:search:cmd+e
+dump
+cmd keymap:editor:conflicts
+dump
+shot $OUT/shots/06_conflicts.png
+# Record keys while a chord is pending: ⌘K then ⌘S in the record box.
+cmd keymap:editor:record
+key cmd+k
+key cmd+s
+dump
+key escape
+key escape
+# The atomic replace (hook at 10 s): ⌃⌥S saves, ⌘E is Use Selection again.
+wait 6000
+dump
+cmd keymap:resolve:cmd+e
+cmd keymap:resolve:ctrl+alt+s
+quit

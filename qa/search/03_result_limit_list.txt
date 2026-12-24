@@ -1,0 +1,42 @@
+wait 1500
+key cmd+shift+f
+wait 200
+text hitword
+wait 2500
+dump
+move 150 500
+shot $OUT/shots/08_limit_statement.png
+cmd search:collapseall
+wait 200
+dump
+shot $OUT/shots/09_all_folded.png
+clickzone Search(File(2))
+wait 200
+dump
+cmd search:expandall
+cmd search:scroll:1000000
+wait 200
+dump
+shot $OUT/shots/10_scrolled_to_end.png
+cmd search:scroll:0
+wheel 150 500 -5
+wait 100
+dump
+clickzone Search(Focus(Query))
+key cmd+down
+key down
+key down
+wait 100
+dump
+key backspace
+wait 100
+dump
+key enter
+wait 400
+dump
+key escape
+key f4
+wait 400
+dump
+shot $OUT/shots/11_f4_next.png
+quit

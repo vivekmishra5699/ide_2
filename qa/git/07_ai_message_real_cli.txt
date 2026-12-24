@@ -1,0 +1,12 @@
+wait 1500
+cmd FocusSourceControl
+wait 300
+clickzone AiMessage
+wait 4000
+dump
+wait 6000
+dump
+wait 10000
+dump
+shot $OUT/shots/07-real.png
+quit

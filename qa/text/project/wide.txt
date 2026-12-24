@@ -1,0 +1,9 @@
+ascii line for reference
+日本語のテキスト = 1;
+emoji 😀 face; next
+zwj 👨‍👩‍👧 family; next
+flag 🇯🇵 and skin 👍🏽 ok
+é combining café done
+	Tab	stops	here
+mix	中文	x😀y
+ascii line for reference

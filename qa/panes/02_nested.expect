@@ -1,0 +1,17 @@
+1 STATE panes: n=5 focused=4 zoom=- tree=row\(0.50: col\(0.50: 4, 0\), col\(0.50: 1, row\(0.50: 3, 2\)\)\)
+1 STATE pane 4: rect=284,28,842,452 tabs=2 shows=notes.conf
+1 STATE pane 0: rect=284,452,842,876 tabs=2 shows=alpha.conf
+1 STATE pane 3: rect=842,452,1121,876 tabs=2 shows=delta.conf
+1 STATE pane 2: rect=1121,452,1400,876 tabs=2 shows=gamma.conf
+# down from notes: alpha (0); right: delta (3), the nearest; down: none;
+# left: alpha; up: notes; next in reading order from 4: 0; previous: 4.
+1 STATE panes: n=5 focused=0 zoom=-
+1 STATE panes: n=5 focused=3 zoom=-
+1 STATE panes: n=5 focused=4 zoom=-
+# Even sizes: the bottom-right row of two splits its half evenly; the
+# outer columns stay halves.
+1 STATE panes: n=5 focused=4 zoom=- tree=row\(0.50: col\(0.50: 4, 0\), col\(0.50: 1, row\(0.50: 3, 2\)\)\)
+# Maximised: the one pane fills the area, no dividers; shift-escape restores.
+1 STATE panes: n=5 focused=4 zoom=4
+1 STATE pane 4: rect=284,28,1400,876 tabs=2 shows=notes.conf
+1 STATE panedividers: $

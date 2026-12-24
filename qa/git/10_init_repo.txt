@@ -1,0 +1,9 @@
+wait 1500
+cmd FocusSourceControl
+wait 300
+shot $OUT/shots/10a-not-a-repo.png
+clickzone InitRepo
+wait 1500
+dump
+shot $OUT/shots/10b-initialized.png
+quit

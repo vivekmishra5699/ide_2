@@ -1,0 +1,19 @@
+wait 1200
+dump
+shot $OUT/shots/04_restored.png
+cmd tabs:click:beta.conf
+buf 1 1
+cmd Undo
+buf 1 1
+buf 57 57
+cmd Redo
+cmd tabs:click:alpha.conf
+dump
+# Closed, then reopened: folds and cursor come back.
+cmd tabs:rclick:alpha.conf
+cmd tabs:menu:Close
+cmd open:alpha.conf
+dump
+cmd tabs:rclick:alpha.conf
+cmd tabs:menu:Close
+quit

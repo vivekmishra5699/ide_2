@@ -1,0 +1,22 @@
+# (post-merge QA) A second view of an unsaved 14,000-line file in another
+# pane: both views share the file's highlighter but have buffers (and
+# versions) of their own. Each pane's sync parsed the same text again and
+# the parse's redraw had the other one sync: ~130 frames a second, forever,
+# with nothing happening. Idle must draw nothing.
+wait 1500
+cmd open:big14k.py
+cmd goto:7000:0
+wait 1000
+cmd type:x
+wait 1500
+cmd SplitEditor
+wait 1500
+cmd perf:reset
+wait 1500
+cmd perf:report:idle-two-views
+cmd bench:type10
+wait 2000
+cmd perf:reset
+wait 1500
+cmd perf:report:idle-after-typing
+quit

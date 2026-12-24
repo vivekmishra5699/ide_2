@@ -1,0 +1,20 @@
+#settings {"typescript_server": "tsserver"}
+wait 1000
+cmd open:src/App.tsx
+wait 7000
+cmd res:show
+cmd res:toggle:lsp:typescript
+cmd res:sample
+wait 2000
+dump
+shot SHOTS/05_tsserver.png
+cmd goto:12:22
+cmd ShowHover
+wait 2500
+dump
+key escape
+cmd goto:24:1
+text con
+wait 3000
+dump
+quit

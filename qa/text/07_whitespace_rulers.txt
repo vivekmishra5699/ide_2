@@ -1,0 +1,14 @@
+wait 1200
+cmd open:two.js
+wait 400
+cmd goto:2:0
+key shift+down
+key shift+down
+key shift+right
+key shift+right
+key shift+right
+shot $OUT/shots/07_ws_selection.png
+cmd open:trailing.txt
+wait 300
+shot $OUT/shots/07_ws_selection_none.png
+quit

@@ -1,0 +1,64 @@
+# Inspecting while stopped (Python): watches (re-evaluated at each stop,
+# an error shown as such, expandable), the hover value (expandable), Copy
+# Value, Evaluate Selection in the Debug Console, Set Value (right-click a
+# variable → Set Value…, type, Enter), a watch added with the + button, and
+# Run to Cursor (its one-off breakpoint is gone afterwards).
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd dbg:add:8
+cmd dbg:watch:total
+cmd dbg:watch:n * 2
+cmd dbg:watch:items
+cmd dbg:watch:nope_undefined
+key f5
+wait 6000
+dump
+cmd dbg:expand:watch:2
+wait 800
+key f5
+wait 2500
+dump
+shot @OUT@/04_watches.png
+cmd dbg:hover:8:10
+wait 1200
+dump
+cmd dbg:hover:7:28
+wait 1200
+cmd dbg:expand:hover:0
+wait 1000
+dump
+shot @OUT@/04_hover.png
+cmd dbg:copyvar:total
+cmd goto:8:10
+cmd DebugEvaluateSelection
+wait 1200
+dump
+cmd dbg:rclick:Dbg(Var(3))
+wait 300
+dump
+cmd dbg:menu:Set Value…
+wait 200
+key cmd+a
+text 100
+wait 200
+shot @OUT@/04_setvalue_field.png
+key enter
+wait 1500
+dump
+shot @OUT@/04_setvalue.png
+clickzone Dbg(WatchAdd)
+text total + 1
+key enter
+wait 1200
+dump
+cmd dbg:remove:8
+cmd dbg:runto:9
+wait 2500
+dump
+shot @OUT@/04_runto.png
+key f5
+wait 3000
+dump
+quit

@@ -1,0 +1,36 @@
+cmd focus:off
+wait 800
+cmd open:src/sync.ts
+wait 3000
+cmd SplitEditor
+wait 1000
+cmd goto:3:0
+commit const a1 = "é😀" + nope1;
+key enter
+wait 300
+cmd FocusOtherGroup
+wait 300
+cmd goto:10:0
+commit const a2 = "日本" + nope2;
+key enter
+cmd goto:1:0
+commit // 😀😀
+key enter
+wait 300
+cmd FocusOtherGroup
+cmd goto:20:0
+cmd perfh:paste:@PASTE@
+wait 300
+cmd FocusOtherGroup
+key cmd+z
+wait 4000
+cmd perfh:hlcheck
+dump
+buf
+cmd FocusOtherGroup
+wait 500
+cmd perfh:hlcheck
+dump
+buf
+shot @SHOTS@/split_sync.png
+quit

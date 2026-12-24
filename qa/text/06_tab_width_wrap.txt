@@ -1,0 +1,24 @@
+wait 1200
+cmd open:lf.txt
+wait 300
+dump
+key tab
+buf 1 1
+cmd open:tabs.py
+wait 300
+dump
+cmd goto:3:2
+key shift+down
+key shift+right
+shot $OUT/shots/06_tabs8_selection.png
+cmd open:long_tabs.txt
+wait 400
+dump
+shot $OUT/shots/06_wrap_tabs.png
+cmd goto:2:0
+key down
+key down
+dump
+key end
+dump
+quit

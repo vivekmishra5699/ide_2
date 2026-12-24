@@ -1,0 +1,9 @@
+# Error Lens writes each problem at the end of its line and indent-rainbow
+# colours the indentation: both only through editor decorations
+# (`STATE host-decos`; see also the picture).
+wait 2500
+cmd open:src/lint.js
+wait 9000
+dump
+shot $OUT/shots/lens.png
+quit

@@ -1,0 +1,80 @@
+# Jump labels: ⌥⌘J then a character labels every place it shows in both
+# panes of a split (nearest first, short labels first, no label a prefix
+# of another); a label in the other pane jumps there and focuses it; a
+# second character narrows; ⇧+label extends the selection; Esc cancels; a
+# click cancels; vim's gz moves and dgz + label deletes up to the label.
+cmd open:src/long.py
+wait 1000
+click 700 300
+cmd SplitEditor
+wait 500
+click 400 300
+wait 200
+key cmd+alt+j
+wait 200
+dump
+text r
+wait 300
+dump
+shot $OUT/shots/labels_r.png
+# 'w' labels line 11 in the other pane.
+text w
+wait 200
+dump
+# Second character narrows: "re" (return); then the nearest label.
+key cmd+alt+j
+text r
+text e
+wait 300
+dump
+shot $OUT/shots/labels_re.png
+text a
+wait 200
+dump
+# ⇧ + label extends the selection.
+key cmd+alt+j
+text v
+wait 200
+text S
+wait 200
+dump
+# Esc cancels.
+key cmd+alt+j
+text c
+key esc
+wait 200
+dump
+# A click cancels (and does what a click does).
+key cmd+alt+j
+text c
+click 1000 500
+wait 200
+dump
+# vim in a small file: gz + h + label moves; dgz + q + label deletes up to it.
+cmd JoinEditorGroups
+cmd open:notes.txt
+wait 500
+cmd ToggleVimMode
+wait 200
+key esc
+text gg0
+text gz
+text h
+wait 200
+dump
+text s
+wait 200
+dump
+text gg0
+text dgz
+text q
+wait 200
+dump
+text a
+wait 300
+dump
+buf
+text u
+wait 200
+buf
+quit

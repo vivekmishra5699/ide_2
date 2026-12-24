@@ -1,0 +1,22 @@
+wait 1500
+cmd open:src/main.ts
+wait 6000
+cmd open:notes.txt
+wait 500
+dump
+clickzone Lsp(Language)
+wait 300
+shot $OUT/shots/09_language_picker.png
+text typescript
+wait 200
+dump
+key enter
+wait 4000
+dump
+shot $OUT/shots/09_notes_as_ts.png
+cmd ChangeLanguageMode
+text auto
+key enter
+wait 1500
+dump
+quit

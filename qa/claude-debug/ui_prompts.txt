@@ -1,0 +1,27 @@
+# The Allow prompts for the debugger tools that run code (no Claude CLI:
+# the harness sends the CLI's permission request). A plain breakpoint needs
+# no prompt; a conditional one, a logpoint, debug_start (file, module, npm
+# script) and debug_evaluate do, each saying what will run.
+wait 1500
+cmd open:billing.py
+cmd ToggleChat
+wait 1500
+cmd idetool:ask:debug_set_breakpoints:{"file":"billing.py","lines":[46]}
+wait 300
+dump
+cmd idetool:ask:debug_start:{"file":"billing.py","args":["--verbose","two words"]}
+wait 400
+dump
+shot @OUT@/prompt_start.png
+cmd idetool:ask:debug_set_breakpoints:{"file":"billing.py","lines":[35],"condition":"inv.customer == 'bob'"}
+wait 400
+shot @OUT@/prompt_condition.png
+cmd idetool:ask:debug_set_breakpoints:{"file":"billing.py","lines":[36,37],"log_message":"rate={rate}"}
+wait 300
+cmd idetool:ask:debug_start:{"module":"pytest","args":["-x"]}
+wait 300
+cmd idetool:ask:debug_evaluate:{"expression":"[l.discount for l in STANDARD.lines]"}
+wait 400
+dump
+shot @OUT@/prompt_evaluate.png
+quit

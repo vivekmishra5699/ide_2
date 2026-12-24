@@ -1,0 +1,12 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 4000
+cmd ShowResourceMeter
+wait 8000
+cmd perf:reset
+wait 20000
+cmd perf:report:idle-meter-open
+dump
+quit

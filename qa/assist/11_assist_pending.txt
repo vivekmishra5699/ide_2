@@ -1,0 +1,50 @@
+wait 2500
+cmd open:app.py
+wait 300
+cmd line:6
+key cmd+i
+text first answer
+key enter
+wait 1500
+dump
+cmd open:util.py
+wait 300
+key cmd+i
+wait 200
+dump
+cmd open:app.py
+wait 300
+dump
+cmd SplitEditor
+wait 500
+key cmd+i
+wait 200
+dump
+shot $OUT/shots/11_01_second_view_refused.png
+cmd CloseTab
+wait 300
+cmd open:app.py
+key cmd+enter
+wait 300
+dump
+buf 5 8
+cmd line:13
+key cmd+i
+text [[slow]] streaming then the tab closes
+key enter
+wait 1200
+dump
+cmd CloseTab
+wait 500
+dump
+cmd open:app.py
+wait 300
+buf 12 17
+cmd line:19
+key cmd+i
+text pending at quit
+key enter
+wait 1500
+dump
+buf 18 24
+quit

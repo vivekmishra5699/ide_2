@@ -1,0 +1,56 @@
+wait 3000
+cmd ToggleChat
+cmd open:app.py
+wait 300
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[edit app.py]]
+wait 1500
+dump
+buf 1 1
+cmd chatsend:[[write notes/new.txt]]
+wait 1500
+cmd chatsend:[[edit util.py]]
+wait 1500
+dump
+shot $OUT/shots/01_bar.png
+clicknth 0 ChatX(EditsOpen(0))
+wait 1200
+dump
+shot $OUT/shots/02_diff.png
+cmd open:app.py
+wait 300
+clickzone ChatX(EditsReject(0))
+wait 1500
+buf 1 1
+dump
+clickzone ChatX(EditsKeep(1))
+wait 300
+clickzone ChatX(EditsReject(0))
+wait 1500
+dump
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(3)
+wait 200
+cmd chatsend:[[edit app.py]]
+wait 1500
+cmd chatsend:[[edit src/lib/helpers.py]]
+wait 1500
+dump
+shot $OUT/shots/03_auto_mode.png
+clickzone ChatX(EditsToggle)
+wait 200
+shot $OUT/shots/04_collapsed.png
+clickzone ChatX(EditsRejectAll)
+wait 1500
+dump
+buf 1 1
+cmd chatsend:[[edit util.py]]
+wait 1500
+clickzone ChatX(EditsKeepAll)
+wait 300
+dump
+quit

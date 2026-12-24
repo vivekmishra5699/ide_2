@@ -1,0 +1,11 @@
+.card {
+  border: 1px solid #333;
+}
+
+.card h2 {
+  letter-spacing: 0.02em;
+}
+
+.price {
+  font-weight: 600;
+}

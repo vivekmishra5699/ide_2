@@ -1,0 +1,48 @@
+# Every kind of diff tab opens in the new view: a commit (View History),
+# File History (the file's own section first), a stash (Git: Show Stash…),
+# Claude's proposed edit (review tab, Accept / Reject kept in the tab
+# strip), the Timeline's then ↔ now. (Open Changes and the staged view are
+# in 01–03.)
+wait 2500
+cmd GitViewHistory
+wait 1200
+key enter
+wait 2000
+dump
+shot $OUT/shots/04a-commit.png
+cmd open:lib/shapes.ts
+wait 300
+cmd GitFileHistory
+wait 1200
+key enter
+wait 2000
+dump
+shot $OUT/shots/04b-file-history.png
+cmd GitShowStash
+wait 1200
+key enter
+wait 2000
+dump
+shot $OUT/shots/04c-stash.png
+cmd ToggleChat
+wait 400
+cmd chatsend:[[edit notes.md]]
+wait 2500
+dump
+shot $OUT/shots/04d-review.png
+clickzone ReviewDecision(false)
+wait 800
+cmd ToggleChat
+wait 300
+cmd open:app.py
+wait 300
+cmd goto:1:0
+text # timeline edit
+key enter
+key cmd+s
+wait 1500
+cmd timeline:diff:-1:app.py
+wait 2000
+dump
+shot $OUT/shots/04e-timeline.png
+quit

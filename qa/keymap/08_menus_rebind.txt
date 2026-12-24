@@ -1,0 +1,41 @@
+# After a rebinding (qa2-app): the in-window menus (`qa:menus`), the native
+# menu, the editor's, the tab's and the explorer's right-click menus show
+# the keys that work now; the old keys no longer do it, the new ones do.
+wait 1500
+cmd open:main.py
+wait 300
+cmd qa:menus
+cmd nativemenu:dump
+cmd keymap:shortcut:Save
+cmd keymap:shortcut:GoToDefinition
+cmd keymap:shortcut:CloseTab
+cmd keymap:shortcut:InlineAssist
+cmd keymap:shortcut:RunTestAtCursor
+# The editor's right-click menu.
+rclick 700 140
+wait 200
+cmd qa:menus
+shot $OUT/shots/08_editor_menu.png
+key escape
+# The tab's right-click menu.
+cmd tabs:rclick:main.py
+wait 200
+cmd qa:menus
+key escape
+# The explorer's.
+cmd FocusExplorer
+rclick 120 89
+wait 200
+cmd qa:menus
+shot $OUT/shots/08_explorer_menu.png
+key escape
+# The keys: ⌘S does nothing now, ⌃⌥S saves.
+cmd open:main.py
+text x
+key cmd+s
+wait 200
+dump
+key ctrl+alt+s
+wait 300
+dump
+quit

@@ -1,0 +1,17 @@
+1 STATE tabstrip: g0\[untitled alpha.conf beta.conf gamma.conf delta.conf\] g1\[>delta.conf\]
+# gamma moved into the right pane.
+1 SCRIPT drop zone 842,64,1400,876
+1 STATE tabstrip: g0\[untitled alpha.conf beta.conf delta.conf\] g1\[delta.conf >gamma.conf\]
+# beta onto the bottom edge: a new pane below the right one.
+1 SCRIPT drop zone 842,470,1400,876
+1 STATE tabstrip: g0\[untitled alpha.conf delta.conf\] g1\[delta.conf gamma.conf\] g2\[>beta.conf\]
+1 STATE panes: n=3 focused=2 zoom=- tree=row\(0.50: 0, col\(0.50: 1, 2\)\)
+# alpha copied (alt) onto that pane's strip, after its tab: the left pane keeps it.
+1 SCRIPT drop zone 842,452,1400,488
+1 STATE tabstrip: g0\[untitled alpha.conf delta.conf\] g1\[delta.conf gamma.conf\] g2\[beta.conf >alpha.conf\]
+# Onto its own pane's middle: nothing moves.
+1 STATE tabstrip: g0\[>untitled alpha.conf delta.conf\] g1\[delta.conf gamma.conf\] g2\[beta.conf alpha.conf\]
+# The explorer drop on the left edge: a new pane on the far left.
+1 STATE tabstrip: g0\[untitled alpha.conf delta.conf\] g1\[delta.conf gamma.conf\] g2\[beta.conf alpha.conf\] g3\[>notes.conf\]
+1 STATE panes: n=4 focused=3 zoom=- tree=row\(0.50: row\(0.50: 3, 0\), col\(0.50: 1, 2\)\)
+1 STATE pane 3: rect=284,28,563,876 tabs=1 shows=notes.conf

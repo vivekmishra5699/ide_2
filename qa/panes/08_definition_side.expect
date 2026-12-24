@@ -1,0 +1,12 @@
+# The definition of formatPrice (util.ts:2) in a new pane on the right.
+1 STATE tabstrip: g0\[main.ts\] g1\[>preview:util.ts\]
+1 STATE editor: path=\S*util.ts .*cursor=2:
+1 STATE panes: n=2 focused=1 zoom=- tree=row\(0.50: 0, 1\)
+# TAX_RATE (util.ts:6): the same right pane, its util.ts tab.
+1 STATE editor: path=\S*util.ts .*cursor=6:
+1 STATE tabstrip: g0\[main.ts\] g1\[>preview:util.ts\]
+# cmd-alt-click on Circle in the left pane: a picker (class, constructor);
+# the pick opens shapes.ts in the right pane (its preview tab).
+1 STATE lsp_ui picker: Some\(Location\) "2 places for the definition"
+1 STATE tabstrip: g0\[main.ts\] g1\[>preview:shapes.ts\]
+1 STATE editor: path=\S*shapes.ts .*cursor=6:

@@ -1,0 +1,33 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:first
+cmd threads:new
+cmd chatsend:second
+cmd threads:new
+cmd chatsend:third
+wait 1000
+cmd res:show
+cmd res:sample
+wait 1500
+dump
+wait 6000
+cmd res:sample
+wait 2500
+dump
+shot $OUT/shots/01_background_asleep.png
+cmd ToggleChat
+wait 6000
+cmd res:sample
+wait 2500
+dump
+cmd ToggleChat
+cmd threads:switch:0
+wait 300
+cmd chatsend:wake the first one
+wait 1500
+cmd res:sample
+wait 2500
+dump
+shot $OUT/shots/02_woken.png
+quit

@@ -1,0 +1,22 @@
+{
+  "name": "looper",
+  "publisher": "qa",
+  "displayName": "Looper",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "looper.spin", "title": "Looper: Spin 8 s" },
+      { "command": "looper.throw", "title": "Looper: Throw" },
+      { "command": "looper.leak", "title": "Looper: Leak" },
+      { "command": "looper.crash", "title": "Looper: Kill the host" },
+      { "command": "looper.providers", "title": "Looper: Register misbehaving providers" },
+      { "command": "looper.hello", "title": "Looper: Hello" }
+    ],
+    "keybindings": [
+      { "command": "looper.hello", "key": "ctrl+alt+shift+l" }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+wait 1200
+cmd open:app.ts
+wait 600
+cmd vim:on
+key escape
+text :vs
+key enter
+wait 300
+dump
+shot $OUT/shots/01_vs.png
+key ctrl+w
+text h
+dump
+key ctrl+w
+text l
+dump
+text :q
+key enter
+wait 200
+dump
+text :sp util.py
+key enter
+wait 400
+dump
+key ctrl+w
+text w
+dump
+text :only
+key enter
+dump
+key ctrl+w
+text v
+key ctrl+w
+text c
+dump
+text :close
+key enter
+dump
+text :new
+key enter
+wait 200
+dump
+key ctrl+w
+text o
+text :e notes.md
+key enter
+wait 600
+dump
+text :bp
+key enter
+dump
+text :bn
+key enter
+dump
+text :cn
+key enter
+dump
+text xx
+text :e
+key enter
+dump
+text :e!
+key enter
+buf 19 19
+dump
+text 23Gw
+key ctrl+w
+text ]
+wait 2500
+dump
+text :only
+key enter
+text :E
+key enter
+dump
+text :tabo
+key enter
+dump
+text :bd
+key enter
+dump
+quit

@@ -1,0 +1,11 @@
+STATE lightbulb: line=13 fix
+STATE lightbulb: line=4 refactor
+STATE lightbulb: none
+code_actions=true
+STATE lightbulb: line=7 fix
+ZONE .*Lightbulb\(6\)
+ZONE .*Tests\(Gutter\(2, 
+!ZONE .*Lightbulb\(2\)
+STATE dbg bps=\["[^,]*:7[^,]*\]
+!STATE dbg bps=\[\]
+STATE tests: .*chip=Some

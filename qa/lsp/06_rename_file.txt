@@ -1,0 +1,25 @@
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd open:src/util.ts
+cmd RenameFile
+wait 300
+key cmd+a
+text money.ts
+key enter
+wait 4000
+dump
+cmd open:src/main.ts
+buf 1 3
+cmd open:src/labels.ts
+cmd RenameFile
+wait 300
+key cmd+a
+text ui/labels.ts
+key enter
+wait 4000
+dump
+buf 1 2
+key cmd+s
+wait 1500
+quit

@@ -1,0 +1,12 @@
+# bun test (installed here): the `sum` suite's mark runs `bun test
+# bun/sum.test.ts -t '^sum( |$)' --reporter=junit … | tee …`; `adds`
+# passes, `breaks` fails with bun's message (read from its output: bun's
+# JUnit has none) at line 10.
+wait 1500
+cmd open:bun/sum.test.ts
+wait 1500
+clickzone Tests(Gutter(2,
+wait 5000
+term
+dump
+quit

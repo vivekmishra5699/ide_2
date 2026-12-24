@@ -1,0 +1,22 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-py,
+# LSP_SETTINGS='{"[python]": {"tab_width": 8}, "tab_width": 2}') A file
+# whose language is not its extension's — `tool` (`#!/usr/bin/env
+# python3`) and `notes.txt` set to Python with the language picker — reads
+# the `[python]` block (tab_width 8), as `app.py` does.
+wait 1500
+cmd open:app.py
+wait 4000
+dump
+cmd open:tool
+wait 1500
+dump
+# models.py set to TypeScript with the picker: no longer [python] (2).
+cmd open:models.py
+wait 500
+cmd lsp:lang:ts
+wait 500
+dump
+cmd lsp:lang:auto
+wait 500
+dump
+quit

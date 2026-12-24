@@ -1,0 +1,8 @@
+1 STATE welcome: up=false no_folder=true
+# Unsaved text without a folder is there again, and the page isn't over it.
+2 STATE welcome: up=false no_folder=true
+2 BUF +1 \| some words to keep
+# A launch with a folder isn't interrupted.
+3 STATE welcome: up=false no_folder=false .*title="ide_2 — .*/last"
+# "Open the last folder" does.
+4 STATE welcome: up=false no_folder=false .*title="ide_2 — .*/last"

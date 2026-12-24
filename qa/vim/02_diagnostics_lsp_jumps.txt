@@ -1,0 +1,86 @@
+wait 1200
+cmd open:other.ts
+wait 300
+cmd open:app.ts
+wait 600
+cmd vim:on
+key escape
+wait 7000
+dump
+text gg]d
+dump
+text ]d
+dump
+text [d
+dump
+text gg
+text :cn
+key enter
+dump
+text :cn
+key enter
+dump
+text :cn
+key enter
+dump
+text :cn
+key enter
+dump
+text :cp
+key enter
+dump
+text :cl
+key enter
+wait 200
+dump
+shot $OUT/shots/02_problems.png
+text :cc 1
+key enter
+dump
+text gg
+text G
+dump
+key ctrl+o
+dump
+key ctrl+i
+dump
+text 23Gw
+text gd
+wait 2500
+dump
+key ctrl+o
+wait 200
+dump
+key ctrl+]
+wait 2500
+dump
+key ctrl+t
+wait 200
+text 23Gw
+text gy
+wait 2500
+dump
+text 23Gw
+text gI
+wait 2500
+dump
+text 23Gw
+text gD
+wait 2500
+dump
+text 23Gw
+text K
+wait 2500
+dump
+key escape
+text gr
+wait 2500
+dump
+text 11Goconst n = this.it
+key ctrl+n
+wait 2500
+dump
+key ctrl+n
+dump
+key escape
+quit

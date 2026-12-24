@@ -1,0 +1,92 @@
+# Fresh-eyes screenshots of the wave's new surfaces (qa2-app), run by
+# surfaces.sh at 1400×900 and 1280×800 (and the activity bar at the
+# minimum window height, 880×520). The project is a copy of qa/tests/project
+# with one uncommitted change in src/calc.js.
+wait 1500
+# The pane tree with four files.
+cmd open:math.test.js
+cmd SplitEditor
+cmd open:src/calc.js
+cmd SplitEditorDown
+cmd open:calc.py
+cmd panes:focus:0
+cmd SplitEditorDown
+cmd open:package.json
+wait 800
+shot $OUT/shots/s01_panes.png
+cmd JoinEditorGroups
+# Side-by-side diff, Project Diff, the blame column.
+cmd open:src/calc.js
+cmd GitOpenChanges
+wait 800
+shot $OUT/shots/s02_diff_side_by_side.png
+cmd GitOpenProjectDiff
+wait 1000
+shot $OUT/shots/s03_project_diff.png
+cmd CloseAllTabs
+cmd open:src/calc.js
+cmd ToggleBlameColumn
+wait 800
+shot $OUT/shots/s04_blame.png
+cmd ToggleBlameColumn
+# The Outline view.
+cmd FocusOutline
+wait 600
+shot $OUT/shots/s05_outline.png
+# The Test Explorer with results and coverage.
+cmd open:math.test.js
+wait 800
+cmd RunTestsInFile
+wait 5000
+cmd LoadCoverageFile
+wait 400
+key enter
+wait 800
+cmd open:src/calc.js
+cmd FocusTestExplorer
+wait 800
+shot $OUT/shots/s06_test_explorer.png
+# The inline assistant: the field, then a streamed answer (stub CLI).
+cmd FocusExplorer
+cmd open:src/calc.js
+cmd line:3
+cmd assist:open
+cmd assist:prompt:add a doc comment
+wait 300
+shot $OUT/shots/s07_assist_field.png
+cmd assist:send
+wait 2500
+shot $OUT/shots/s08_assist_diff.png
+key escape
+key escape
+# Conversations strip and History.
+cmd ToggleChat
+wait 300
+cmd chatsend:first conversation
+wait 800
+cmd threads:new
+cmd chatsend:second conversation
+wait 1200
+shot $OUT/shots/s09_conversations.png
+cmd ClaudeConversationHistory
+wait 400
+shot $OUT/shots/s10_history.png
+key escape
+cmd ToggleChat
+# The Keyboard Shortcuts editor.
+cmd OpenKeyboardShortcuts
+wait 400
+shot $OUT/shots/s11_keyboard_shortcuts.png
+key escape
+# Zen mode, then jump labels in it.
+cmd open:src/calc.js
+cmd ToggleZenMode
+wait 600
+shot $OUT/shots/s12_zen.png
+cmd JumpToText
+text r
+wait 300
+shot $OUT/shots/s13_jump_labels.png
+key escape
+cmd ToggleZenMode
+quit

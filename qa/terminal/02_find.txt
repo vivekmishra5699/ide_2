@@ -1,0 +1,48 @@
+# Find in the terminal: ⌘F over the terminal searches the whole scrollback.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+text sh many_lines.sh
+key enter
+wait 2500
+key cmd+f
+text needle
+wait 300
+# 30 "NEEDLE" + 1 "needle", case-insensitive; the current one is the last.
+dump
+shot $OUT/shots/02_find_open.png
+# Enter: next, wrapping to the oldest (line 10, far up the scrollback).
+key enter
+wait 200
+dump
+term
+shot $OUT/shots/02_find_wrapped_to_top.png
+# Shift+Enter: back to the newest.
+key shift+enter
+wait 200
+dump
+# Aa: case-sensitive "needle" → 1.
+clickzone TermFind(Case)
+wait 200
+dump
+clickzone TermFind(Case)
+# .*: a regex, `line \d+0 N` → 30; a broken one says "Bad regex".
+clickzone TermFind(Regex)
+key cmd+a
+text line \d+0 N
+wait 200
+dump
+key cmd+a
+text line (
+wait 200
+dump
+shot $OUT/shots/02_find_bad_regex.png
+# Esc: the bar closes and the shell has the keyboard again.
+key escape
+wait 200
+dump
+text echo typed-after-escape
+key enter
+wait 800
+term
+quit

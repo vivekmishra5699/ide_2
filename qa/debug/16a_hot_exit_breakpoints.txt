@@ -1,0 +1,13 @@
+# (post-merge QA) Breakpoints against hot exit, part 1: a breakpoint on
+# loop.py:8, two empty lines put at the top (unsaved) move it to 10; quit
+# (the unsaved text is kept for the next launch). Part 2: 16b (KEEP=1).
+wait 1500
+cmd open:loop.py
+cmd dbg:add:8
+cmd goto:1:0
+key enter
+key enter
+wait 1500
+buf 1 3
+dump
+quit

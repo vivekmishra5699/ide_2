@@ -1,0 +1,26 @@
+# Dragging dividers: the vertical one, a horizontal one, and past the
+# minimum (a pane keeps 180 x 120); then a window resize keeps the ratios.
+wait 800
+cmd open:alpha.conf
+cmd SplitEditor
+cmd open:beta.conf
+cmd SplitEditorDown
+cmd open:gamma.conf
+wait 300
+dump
+cmd panes:dragdiv:0:600
+wait 100
+dump
+cmd panes:dragdiv:1:300
+wait 100
+dump
+cmd panes:dragdiv:0:1390
+wait 100
+dump
+cmd panes:dragdiv:1:860
+wait 100
+dump
+shot $OUT/shots/03_min.png
+cmd EvenGroupSizes
+dump
+quit

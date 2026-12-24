@@ -1,0 +1,21 @@
+[package]
+name = "ide-browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["full"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots"] }
+futures.workspace = true
+reqwest = { workspace = true, features = ["json"] }
+tracing.workspace = true
+thiserror.workspace = true
+dashmap.workspace = true
+url = "2"
+dirs = "6"
+which = "7"

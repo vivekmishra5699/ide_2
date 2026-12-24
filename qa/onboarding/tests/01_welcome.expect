@@ -1,0 +1,8 @@
+# No folder: the page, the recent folders with the missing one marked.
+1 STATE welcome: up=true no_folder=true focus=None .*recent=\["storefront", "api-server", "gone-project \(gone\)", "notes"\]
+# Tab goes through the page, Enter presses.
+1 STATE welcome: up=true .*focus=Some\(Clone\)
+1 STATE sheet: Some\(Clone\)
+# It can be closed, comes back from the command, and a recent folder opens.
+1 STATE welcome: up=false no_folder=true
+1 STATE welcome: up=false no_folder=false .*title="ide_2 — .*/api-server"

@@ -1,0 +1,23 @@
+# The call stack is not cut at 10 frames: deep.py recurses 14 times and
+# stops at the bottom; all 16 frames are listed (the view scrolls), the
+# frame 12 levels up can be picked (its `n` shows), and the frame's other
+# scopes (Globals) are groups to expand.
+wait 1500
+cmd open:deep.py
+cmd FocusDebug
+wait 300
+cmd goto:4:0
+key f9
+key f5
+wait 6000
+dump
+shot @OUT@/11_stack.png
+cmd dbg:scroll:200
+wait 300
+shot @OUT@/11_stack_scrolled.png
+clickzone Dbg(Frame(12))
+wait 1500
+dump
+key shift+f5
+wait 1000
+quit

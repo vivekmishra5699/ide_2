@@ -1,0 +1,6 @@
+STATE words: mode=fallback .*shown=[1-9] others=0 first=pricey,price
+BUF +[0-9]+ \| pricey$
+STATE words: mode=fallback .*shown=[1-9][0-9]* .*first=total
+!STATE words: mode=fallback .*first=pri,
+STATE words: mode=fallback .*shown=0 others=[1-9][0-9]* first=Circle
+STATE words: mode=fallback .*shown=[1-9][0-9]* others=0

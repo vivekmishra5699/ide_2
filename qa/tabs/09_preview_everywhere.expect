@@ -1,0 +1,22 @@
+1 STATE tabstrip: g0\[untitled >preview:alpha.conf\]
+# ↓ + Enter: kept, the preview stays.
+1 STATE tabstrip: g0\[untitled preview:alpha.conf >beta.conf\]
+# Space: the preview (delta, then gamma in its place); the tree keeps the keys.
+1 STATE tabstrip: g0\[untitled >preview:delta.conf beta.conf\]
+1 STATE tabstrip: g0\[untitled >preview:gamma.conf beta.conf\]
+1 !STATE tabstrip: g0\[untitled beta.conf delta.conf
+# Filter + Enter: kept.
+1 STATE tabstrip: g0\[untitled preview:gamma.conf beta.conf >notes.conf\]
+# Double click on a file loading in the background: kept.
+1 STATE tabstrip: g0\[untitled preview:gamma.conf beta.conf notes.conf >big.conf\]
+1 !preview:big.conf
+1 STATE tabstrip: g0\[.* >pic.png\]
+# The pinned util.conf (one/) stays; two/util.conf is the preview.
+1 STATE tabstrip: g0\[pin:util.conf pic.png >preview:util.conf\]
+# Split: g1's preview is its own; g0's stays.
+1 STATE tabstrip: g0\[pin:util.conf pic.png preview:util.conf\] g1\[util.conf >preview:gamma.conf\]
+1 STATE tabstrip: g0\[pin:util.conf pic.png preview:util.conf\] g1\[util.conf >preview:delta.conf\]
+1 !g1\[.*gamma.conf.*delta.conf
+# Close Others on pic.png (g0): its preview goes, the pin stays; g1 untouched.
+1 STATE tabstrip: g0\[pin:util.conf >pic.png\] g1\[util.conf preview:delta.conf\]
+1 STATE tabpopup: kind=Switcher

@@ -1,0 +1,4 @@
+wait 1500
+dump
+shot $OUT/shots/06_restored.png
+quit

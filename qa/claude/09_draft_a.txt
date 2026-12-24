@@ -1,0 +1,7 @@
+wait 1500
+cmd ToggleChat
+clickzone ChatFocusInput
+text half-written question about util.py
+wait 200
+dump
+quit

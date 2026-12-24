@@ -1,0 +1,48 @@
+wait 1200
+cmd open:view.tsx
+wait 500
+cmd vim:on
+key escape
+buf 4 4
+text 4Gfwdst
+buf 4 4
+text u
+text 4Gfwcst<em>
+buf 4 4
+text u
+text 4Gfhysiw"
+buf 4 4
+text 4Gfhcs"'
+buf 4 4
+text 4Gfhds'
+buf 4 4
+text 4Gfhysiwtspan class="x"
+key enter
+buf 4 4
+text u
+text 4GVS<section>
+buf 3 7
+shot $OUT/shots/04_section.png
+text u
+text 4Gfwvat
+dump
+key escape
+text 4Gfwdit
+buf 4 4
+text u
+cmd open:app.ts
+wait 400
+text 16Gfaysiw]
+text fb.
+buf 16 16
+text cs](
+buf 16 16
+text 22Gfhcs"'
+buf 22 22
+text 22Gfhds(
+buf 22 22
+text 22Gfhvee
+text S}
+buf 22 22
+dump
+quit

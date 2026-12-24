@@ -1,0 +1,15 @@
+#cfg session
+#keep
+wait 4000
+cmd res:show
+wait 2500
+dump
+shot SHOTS/02_restored.png
+clickzone Resource(Act(lsp:markdown, Start))
+wait 2500
+cmd open:scripts/work.py
+wait 3500
+cmd res:sample
+wait 1500
+dump
+quit

@@ -1,0 +1,76 @@
+# debug_start / debug_evaluate / conditional breakpoints ask first: the
+# script presses Allow (`clicknth 0 ChatPermission(`) every 3 s.
+# Live: the real Claude CLI finds stats.js's bug with the debugger (js-debug).
+wait 1500
+cmd open:stats.js
+wait 500
+cmd chatsend:stats.js says the median for search is 88 ms but it should be 95 ms. Use the debugger to find out why. Don't edit files.
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+shot @OUT@/live_node_30s.png
+dump
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+dump
+clickzone ChatToolToggle
+wait 600
+shot @OUT@/live_node_60s.png
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+wait 3000
+clicknth 0 ChatPermission(
+dump
+shot @OUT@/live_node_90s.png
+quit

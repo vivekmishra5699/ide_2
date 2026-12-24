@@ -1,0 +1,16 @@
+wait 1500
+key cmd+shift+f
+wait 200
+key up
+wait 300
+dump
+key up
+wait 300
+dump
+cmd open:src/app.js
+wait 200
+key cmd+f
+key up
+wait 100
+dump
+quit

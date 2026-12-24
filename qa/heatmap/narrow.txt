@@ -1,0 +1,29 @@
+# Run with IDE2_WINDOW_SIZE=1000x700. (1) A long breadcrumb stops short of
+# the Run / Profile buttons (nothing drawn over them). (2) With the browser
+# and Claude panels open the bottom panel is ~260 px wide: its 7 tabs fit as
+# icons (active one underlined), none under the panel's close button, and
+# the Hot Spots header keeps only the controls that fit (no overlap, nothing
+# left of the panel). (3) No note pill covers code: where there is no room
+# after a line's text, a dot right of the text area (LineNote zones at the
+# edge) stands for its notes and shows them on hover. Check the ZONE lines
+# and the screenshots.
+wait 1200
+cmd open:deep/nested/package/structure/for/testing/breadcrumbs/module_with_a_rather_long_file_name.py
+wait 500
+cmd goto:6:17
+wait 500
+shot @OUT@/narrow_breadcrumb.png
+cmd open:split.py
+wait 400
+cmd RunWithProfiler
+wait 7000
+cmd ToggleBrowser
+wait 1500
+cmd ToggleChat
+wait 2500
+zones
+shot @OUT@/narrow_panels.png
+move 489 282
+wait 600
+shot @OUT@/narrow_marker_hover.png
+quit

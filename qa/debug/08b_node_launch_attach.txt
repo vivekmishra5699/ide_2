@@ -1,0 +1,37 @@
+# Node with launch.json (LAUNCH=1): "Node: count with args" passes its args
+# and env (watches at a breakpoint on line 13, and the program's output);
+# then "Node: attach to a process" asks for the process (`${command:pickProcess}`):
+# the picker lists the `node wait.js` run.sh started (@PID@), picking it
+# attaches, F6 pauses it in `beat`, Stop detaches.
+wait 1500
+cmd open:count.js
+cmd FocusDebug
+wait 300
+cmd goto:13:0
+key f9
+cmd dbg:watch:process.argv.slice(2)
+cmd dbg:watch:process.env.GREETING
+cmd dbg:config:Node: count with args
+wait 8000
+dump
+shot @OUT@/08b_node_args.png
+key f5
+wait 3000
+dump
+cmd dbg:config:Node: attach to a process
+wait 500
+text @PID@
+wait 300
+dump
+shot @OUT@/08b_attach_picker.png
+cmd dbg:pickpid:@PID@
+wait 6000
+dump
+key f6
+wait 3000
+dump
+shot @OUT@/08b_attached_paused.png
+key shift+f5
+wait 2000
+dump
+quit

@@ -1,0 +1,18 @@
+cmd focus:off
+wait 800
+cmd open:src/App.tsx
+wait 3000
+cmd focus:on
+wait 9000
+dump
+key right
+wait 9000
+scroll 700 400 -40
+wait 9000
+click 700 300
+wait 9000
+dump
+cmd focus:off
+wait 4000
+dump
+quit

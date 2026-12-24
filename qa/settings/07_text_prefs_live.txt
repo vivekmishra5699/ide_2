@@ -1,0 +1,89 @@
+wait 1800
+cmd open:ind/x.ts
+wait 300
+dump
+cmd open:ind/Makefile
+wait 200
+dump
+cmd open:ind/m.go
+wait 200
+dump
+cmd open:ind/y.py
+wait 200
+dump
+cmd open:ind/indented.ts
+wait 200
+dump
+cmd open:ind/tabbed.mk
+wait 200
+dump
+cmd open:ind/x.ts
+wait 300
+shot $OUT/shots/07_before.png
+wait 14000
+dump
+shot $OUT/shots/07_after_editorconfig.png
+cmd goto:2:0
+key tab
+buf 1 2
+key cmd+s
+wait 300
+cmd open:ind/later.ts
+wait 200
+dump
+cmd open:ind/new.ts
+wait 200
+dump
+text // one
+key escape
+key enter
+text two
+key escape
+key cmd+s
+wait 300
+dump
+cmd open:ind/Makefile
+wait 200
+dump
+cmd goto:1:0
+key tab
+buf 1 1
+key cmd+s
+wait 300
+cmd open:ind/m.go
+wait 200
+dump
+cmd open:ind/y.py
+wait 200
+dump
+cmd open:ind/indented.ts
+wait 200
+dump
+cmd open:ind/tabbed.mk
+wait 200
+dump
+cmd open:ind/prose.txt
+wait 200
+key alt+q
+buf 1 4
+cmd Undo
+cmd vim:on
+key escape
+text gggqq
+buf 1 4
+cmd vim:off
+cmd open:ind/x.ts
+wait 200
+cmd IndentUsingSpaces
+wait 200
+key up
+key enter
+wait 200
+dump
+shot $OUT/shots/07_explicit.png
+wait 12000
+dump
+cmd open:ind/later.ts
+wait 200
+dump
+quit

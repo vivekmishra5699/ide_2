@@ -1,0 +1,80 @@
+wait 1200
+cmd open:wide.txt
+wait 300
+cmd vim:on
+key escape
+text 4G0x
+buf 4 4
+text u
+text 3G0x
+buf 3 3
+text u
+text 4G0rX
+buf 4 4
+text u
+text 4G03x
+buf 4 4
+text u
+text 3G0~~~
+buf 3 3
+text uuu
+text 4G0ylp
+buf 4 4
+text u
+text 4G0aZ
+key escape
+buf 4 4
+text u
+text 3G0w
+dump
+text 3G0e
+dump
+text 3G$b
+dump
+text 3G0de
+buf 3 3
+text u
+text 4G$X
+buf 4 4
+text u
+text 4G0fo
+text daw
+buf 4 4
+text u
+text 1G0ysiw"
+buf 1 1
+text u
+text 1G0diw
+buf 1 1
+text u
+text 4G0cl
+text Q
+key escape
+buf 4 4
+text u
+text 1G0fキ
+key ctrl+v
+text j
+dump
+shot $OUT/shots/09_visual_block_cjk.png
+text d
+buf 1 2
+text u
+text 2G09lk
+dump
+text 2G08lk
+dump
+text 1G0fテj
+dump
+text 5G0>>
+buf 5 5
+text u
+text 6G04l
+shot $OUT/shots/09_block_cursor_cjk.png
+dump
+text 3G0ve
+shot $OUT/shots/09_visual_combining.png
+text y
+text 7G$p
+buf 7 7
+quit

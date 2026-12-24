@@ -1,0 +1,12 @@
+wait 900
+clickzone Onb(Clone)
+wait 200
+text octocat/Hello-World
+key tab
+key cmd+a
+text $OUT/code
+key enter
+wait 7000
+dump
+shot $OUT/shots/01_opened.png
+quit

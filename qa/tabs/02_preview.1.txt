@@ -1,0 +1,52 @@
+# Preview tabs: explorer single clicks share one italic tab; double-click,
+# typing, saving, dragging keep it; a search result opens as a preview too.
+wait 800
+# Explorer rows (1400x900): one 68, two 90, alpha 112, beta 134, delta 156, gamma 178, notes 200.
+click 150 112
+wait 300
+dump
+click 150 134
+wait 300
+shot $OUT/shots/02_preview_italic.png
+dump
+# Double-click its tab: kept.
+cmd tabs:dclick:beta.conf
+dump
+# gamma as a preview, then typing in it keeps it.
+click 150 178
+wait 200
+dump
+cmd type:q
+dump
+# delta as a preview, saved: kept.
+click 150 156
+wait 200
+cmd Save
+dump
+# notes as a preview, its tab dragged: kept.
+click 150 200
+wait 200
+dump
+cmd tabs:drag:notes.conf
+dump
+# A double-click in the explorer opens a kept tab directly.
+cmd CloseTab
+dclick 150 200
+wait 200
+dump
+# A search result opens as a preview.
+key cmd+shift+f
+text routes
+wait 1200
+clickzone SearchOpen(0)
+wait 300
+dump
+# An explorer click replaces the search result's preview.
+cmd tabs:rclick:delta.conf
+cmd tabs:menu:Close
+key cmd+shift+e
+wait 200
+click 150 156
+wait 200
+dump
+quit

@@ -1,0 +1,13 @@
+# Run after 05a with KEEP=1 (same project and config): the breakpoints
+# come back with their conditions, log message, hit count and disabled
+# state; then Remove All empties the list.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 500
+dump
+shot @OUT@/05b_restored.png
+clickzone Dbg(BpsRemoveAll)
+wait 300
+dump
+quit

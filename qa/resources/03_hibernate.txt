@@ -1,0 +1,20 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 4000
+dump
+wait 22000
+dump
+cmd res:sleep:python
+wait 1500
+dump
+shot @OUT@/status_asleep.png
+cmd goto:19:0
+text x = 1
+wait 7000
+dump
+cmd ShowResourceMeter
+wait 2500
+shot @OUT@/hib.png
+quit

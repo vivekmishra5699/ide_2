@@ -1,0 +1,9 @@
+wait 2000
+dump
+shot $OUT/shots/10_restored.png
+# Zen mode comes back on (kept across a restart, as VS Code's
+# zenMode.restore); leaving it puts back the side bar it hid.
+cmd ToggleZenMode
+wait 300
+dump
+quit

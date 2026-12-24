@@ -1,0 +1,2 @@
+STATE panecache: hits=[1-9][0-9]* misses=[0-9]+ kept=[1-9] off=false
+STATE panes: n=3

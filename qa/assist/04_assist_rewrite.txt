@@ -1,0 +1,43 @@
+wait 2500
+cmd open:app.py
+wait 300
+cmd line:7
+key cmd+i
+wait 200
+dump
+text add a docstring
+wait 200
+shot $OUT/shots/04_01_field.png
+key enter
+wait 1500
+dump
+buf 4 12
+shot $OUT/shots/04_02_diff.png
+key cmd+enter
+wait 300
+dump
+buf 4 12
+key cmd+z
+wait 300
+buf 4 12
+dump
+key cmd+shift+z
+wait 300
+buf 4 12
+cmd line:15
+key cmd+i
+text [[slow]] make it nicer
+key enter
+wait 1500
+dump
+buf 12 18
+shot $OUT/shots/04_03_streaming.png
+key escape
+wait 300
+dump
+buf 12 18
+key escape
+wait 200
+dump
+buf 12 18
+quit

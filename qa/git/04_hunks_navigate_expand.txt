@@ -1,0 +1,42 @@
+wait 1500
+cmd open:app.py
+wait 700
+click 800 300
+cmd goto:1:0
+key alt+f3
+dump
+key alt+f3
+dump
+key alt+f3
+dump
+key alt+f3
+dump
+key shift+alt+f3
+dump
+cmd line:1
+cmd goto:15:4
+key cmd+'
+wait 300
+dump
+shot $OUT/shots/04a-expanded.png
+key up
+dump
+key down
+key down
+dump
+click 600 522
+dump
+click 600 402
+dump
+clicknth 0 HunkToggle
+wait 200
+dump
+shot $OUT/shots/04b-two-expanded.png
+clickzone Next)
+wait 300
+dump
+shot $OUT/shots/04c-moved-next.png
+key cmd+'
+wait 200
+dump
+quit

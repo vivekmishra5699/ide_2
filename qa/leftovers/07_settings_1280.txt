@@ -1,0 +1,49 @@
+# Item 5: the settings page at 1280×800 (08: the same at 1920×1080). Every
+# category; rows as tall as their descriptions (up to four lines, the rest
+# on hover: lsp_start's); End / Home / Page Down scroll with a scrollbar;
+# a toast while the page is open sits above its footer buttons.
+wait 1500
+cmd open:notes.txt
+wait 800
+cmd OpenSettings
+wait 600
+shot $OUT/shots/cat0.png
+key end
+wait 300
+dump
+shot $OUT/shots/cat0_end.png
+key home
+key pagedown
+wait 300
+dump
+clickzone SettingCat(1)
+wait 300
+shot $OUT/shots/cat1.png
+clickzone SettingCat(2)
+wait 300
+shot $OUT/shots/cat2.png
+clickzone SettingCat(3)
+wait 300
+shot $OUT/shots/cat3.png
+clickzone SettingCat(4)
+wait 300
+shot $OUT/shots/cat4.png
+clickzone SettingCat(5)
+wait 300
+shot $OUT/shots/cat5.png
+clickzone SettingCat(6)
+wait 300
+shot $OUT/shots/cat6.png
+clickzone SettingCat(7)
+wait 300
+shot $OUT/shots/cat7.png
+text start language
+wait 400
+move 420 232
+wait 400
+shot $OUT/shots/hover_long.png
+cmd CodeActions
+wait 500
+shot $OUT/shots/toast.png
+dump
+quit

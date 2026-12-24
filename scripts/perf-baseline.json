@@ -1,0 +1,8 @@
+{
+  "startup_ms": 131.0,
+  "type_p95_ms": 4.1,
+  "scroll_p95_ms": 2.15,
+  "idle_fps": 0.25,
+  "open_bg_ms": 40.0,
+  "footprint_mb": 90.0
+}

@@ -1,0 +1,44 @@
+# (qa2-nav) Everything on one gutter and one line end, in a pane tree, on
+# wrapped lines. Run with DEBUG_TOOLS=…, QA_SETTINGS='{"inline_blame":
+# true, "word_wrap": "on"}' and
+# QA_SETUP="python3 …/qa/tests/qa_setup_17.py" (makes line 16 of
+# test_unit.py
+#   `self.assertEqual(total, 3, "one plus one, a long message to wrap " + undefined_msg)`
+# with `total = add(1, 1)` on line 15, committed).
+# Line 16 then has: a run mark (failed after Run Tests in File), the
+# failure as a line note, Pyright's inline problem (`undefined_msg`), a
+# breakpoint, the debugger's inline value while paused there (Debug Test)
+# and inline blame; line 20 is edited (git bar, its hunk expanded); fold
+# chevrons on the defs. The left pane is half the editor (calc.py in the
+# right one), so line 16 wraps. `17_everything.png`: nothing overlaps or
+# hides another; the dumps list each layer. Two fixes shown here: the
+# debugger's values stay inside `test_broken` (lines 15–16; before, line 8
+# of `test_add` said `total = 2`, another function's variable), and on
+# line 16 the failed test's message comes before the muted values (before:
+# the values, then the message cut off).
+wait 1500
+cmd open:pyapp/test_unit.py
+wait 7000
+cmd RunTestsInFile
+wait 5000
+dump
+cmd goto:20:13
+text   # edited
+wait 1500
+cmd GitToggleHunk
+wait 500
+cmd dbg:add:16
+cmd goto:16:9
+key ctrl+cmd+shift+t
+wait 9000
+cmd SplitEditor
+wait 400
+cmd open:calc.py
+wait 500
+cmd FocusGroupLeft
+wait 1500
+dump
+shot $OUT/shots/17_everything.png
+key shift+f5
+wait 1000
+quit

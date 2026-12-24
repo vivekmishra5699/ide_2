@@ -1,0 +1,33 @@
+wait 1200
+cmd open:crlf.txt
+wait 300
+dump
+key cmd+right
+key enter
+text typed
+key cmd+s
+wait 300
+dump
+shot $OUT/shots/01_crlf_status.png
+zones
+cmd open:lf.txt
+wait 300
+clickzone StatusEndOfLine
+wait 300
+shot $OUT/shots/01_eol_picker.png
+key down
+key enter
+wait 200
+dump
+key cmd+s
+wait 300
+dump
+cmd ChangeEndOfLine
+wait 200
+key up
+key enter
+wait 200
+dump
+cmd Undo
+dump
+quit

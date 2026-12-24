@@ -1,0 +1,41 @@
+wait 1500
+cmd open:overlays.ts
+wait 7000
+shot $OUT/shots/14_diagnostics.png
+cmd goto:4:36
+wait 1200
+shot $OUT/shots/14_doc_highlights.png
+key cmd+f
+text x
+wait 400
+shot $OUT/shots/14_find_tints.png
+key escape
+cmd goto:4:41
+wait 400
+shot $OUT/shots/14_bracket.png
+cmd goto:4:41
+key cmd+d
+key cmd+d
+key cmd+d
+wait 300
+shot $OUT/shots/14_multicursor.png
+key escape
+cmd goto:3:36
+key alt+right
+key backspace
+text B
+key cmd+s
+wait 1500
+cmd GitToggleHunk
+wait 800
+shot $OUT/shots/14_hunk_inline.png
+cmd goto:3:0
+key end
+preedit 日本
+wait 200
+shot $OUT/shots/14_ime.png
+commit 日本
+wait 300
+buf 3 3
+dump
+quit

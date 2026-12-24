@@ -1,0 +1,94 @@
+wait 1000
+cmd open:src/App.tsx
+wait 500
+cmd browse:@URL@
+wait 5000
+cmd InspectElement
+cmd inspect:pick:li.todo
+wait 2500
+dump
+shot @SHOTS@/vite-1-li-in-list.png
+cmd inspect:pick:span.mark
+wait 1000
+dump
+cmd inspect:pick:b.badge
+wait 1000
+dump
+cmd inspect:pick:header
+wait 1000
+dump
+cmd inspect:pick:ul.todos
+wait 1000
+dump
+cmd inspect:pick:#add
+wait 1000
+dump
+cmd inspect:pick:li.todo
+wait 1000
+cmd inspect:crumb:1
+wait 300
+dump
+cmd inspect:rule:0
+wait 300
+dump
+cmd inspect:click:#add
+wait 600
+cmd idetool:browser_eval:{"script":"'button says ' + document.querySelector('#add').textContent"}
+wait 300
+cmd inspect:alt:li.todo
+wait 2500
+dump
+cmd inspect:send
+shot @SHOTS@/vite-2-chip.png
+clickzone Inspect(ChipRemove(0))
+wait 200
+dump
+clickzone Inspect(Ask)
+wait 1500
+dump
+cmd idetool:browser_source_of:{"selector":"b.badge"}
+wait 1500
+cmd idetool:browser_source_of:{"selector":"li.todo","index":2}
+wait 1500
+cmd idetool:browser_source_of:{"selector":"#nope"}
+wait 800
+cmd ToggleChat
+cmd inspect:esc
+wait 300
+cmd inspect:overlay
+dump
+cmd inspect:click:#add
+wait 500
+cmd idetool:browser_eval:{"script":"'button says ' + document.querySelector('#add').textContent"}
+wait 300
+cmd open:src/App.tsx
+cmd goto:13:8
+cmd RevealInPage
+wait 600
+webshot @SHOTS@/vite-3-reveal-span.png
+wait 1500
+dump
+cmd inspect:on
+cmd inspect:hover:h1
+wait 300
+cmd goto:31:10
+text My
+cmd Save
+wait 2500
+cmd idetool:browser_eval:{"script":"'h1 says ' + document.querySelector('h1').textContent"}
+cmd inspect:overlay
+webshot @SHOTS@/vite-4-after-hot-update.png
+cmd inspect:pick:h1
+wait 2500
+dump
+cmd browse:@URL@?again=1
+wait 4000
+cmd inspect:overlay
+clickzone BrowserDevice
+wait 800
+cmd inspect:hover:li.todo
+wait 300
+cmd inspect:overlay
+webshot @SHOTS@/vite-5-phone-width.png
+shot @SHOTS@/vite-6-phone-ide.png
+quit

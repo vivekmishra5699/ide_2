@@ -1,0 +1,11 @@
+.badge {
+  color: #fff;
+  background: #7c3aed;
+  border-radius: 999px;
+  padding: 0 8px;
+}
+.badge.big {
+  font-size: 20px;
+}
+
+/*# sourceMappingURL=theme.css.map */

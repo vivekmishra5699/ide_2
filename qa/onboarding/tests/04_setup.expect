@@ -1,0 +1,10 @@
+1 STATE setup: Git Essential ok
+1 STATE setup: GitIdentity Essential missing
+1 STATE setup: Node Essential missing: .*fix=Some
+1 STATE setup: Claude Essential missing: .*fix=Some
+# What the buttons would run (nothing is installed in a test).
+1 STATE external: .*[Nn]ode
+1 STATE external: terminal: curl -fsSL https://claude.ai/install.sh
+1 STATE setup: ShellCommand Other ok $OUT/bin/ide2
+# The name is for the user to fill in: typed into a terminal, not run.
+1 git config --global user.name "Your Name"

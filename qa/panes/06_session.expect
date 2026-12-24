@@ -1,0 +1,19 @@
+# Phase 1: a pane on top (dragged to y=350), two below; a pin (first in
+# its strip), a preview, second views of beta and gamma, unsaved delta.
+1 STATE tabstrip: g0\[pin:beta.conf untitled alpha.conf notes.conf\] g1\[beta.conf preview:gamma.conf\] g2\[gamma.conf >delta.conf\*\]
+1 STATE panes: n=3 focused=2 zoom=- tree=col\(0.38: 0, row\(0.50: 1, 2\)\)
+# Phase 2: the same after the restart (the empty untitled buffer is not
+# kept; the unsaved delta.conf comes back through hot exit).
+2 STATE hotexit: restored \["delta.conf"\]
+2 STATE tabstrip: g0\[pin:beta.conf alpha.conf notes.conf\] g1\[beta.conf preview:gamma.conf\] g2\[gamma.conf >delta.conf\*\]
+2 STATE panes: n=3 focused=2 zoom=- tree=col\(0.38: 0, row\(0.50: 1, 2\)\)
+2 STATE pane 0: rect=284,28,1400,350 tabs=3 shows=notes.conf
+2 STATE pane 1: rect=284,350,842,876 tabs=2 shows=gamma.conf
+2 STATE pane 2: rect=842,350,1400,876 tabs=2 shows=delta.conf
+# Phase 3: an old two-group session (no tree): side by side at its ratio,
+# each group showing its tab (files open but not in the layout join the
+# first group, as before).
+3 STATE panes: n=2 focused=1 zoom=- tree=row\(0.30: 0, 1\)
+3 STATE tabstrip: g0\[alpha.conf notes.conf .*\] g1\[>pin:beta.conf\]
+3 STATE pane 0: rect=284,28,619,876 tabs=4 shows=notes.conf
+3 STATE pane 1: rect=619,28,1400,876 tabs=1 shows=beta.conf

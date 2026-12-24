@@ -1,0 +1,21 @@
+wait 1500
+cmd open:main.py
+wait 300
+cmd ImportVsCodeKeybindings
+wait 300
+dump
+cmd keymap:file
+cmd keymap:resolve:cmd+k cmd+e
+cmd keymap:resolve:ctrl+r
+cmd keymap:resolve:shift+cmd+d
+# Again: nothing new, all four already there.
+cmd ImportVsCodeKeybindings
+wait 300
+cmd keymap:file
+# The chord from VS Code works.
+text x
+key cmd+k
+key cmd+e
+wait 300
+dump
+quit

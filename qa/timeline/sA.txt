@@ -1,0 +1,37 @@
+# Session 1: record a little of everything.
+wait 1500
+cmd open:app.py
+cmd ToggleTimeline
+wait 400
+cmd goto:1:0
+text # v1
+key cmd+s
+wait 2600
+text -v2
+key cmd+s
+wait 2600
+cmd timeline:claude:src/util.py
+wait 2500
+cmd ToggleTerminal
+wait 2000
+text echo hello > made.txt
+key enter
+wait 1500
+text false
+key enter
+wait 1500
+cmd Run
+wait 6000
+wait 4000
+cmd ToggleTimeline
+wait 400
+cmd timeline:fit
+wait 400
+dump
+cmd timeline:cat:app.py
+cmd timeline:cat:src/util.py
+cmd timeline:cat:notes.txt
+cmd timeline:cat:made.txt
+shot @S@/shots/A_strip.png
+zones
+quit

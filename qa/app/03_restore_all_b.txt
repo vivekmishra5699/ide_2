@@ -1,0 +1,9 @@
+# The same config and project launched again (run three times by
+# restore_all.sh): everything comes back the same each time.
+wait 3000
+cmd keymap:resolve:ctrl+alt+s
+cmd keymap:resolve:shift+cmd+k
+dump
+cmd qa:files
+shot $OUT/shots/03_after_restart.png
+quit

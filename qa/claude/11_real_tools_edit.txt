@@ -1,0 +1,14 @@
+wait 1500
+cmd chatmodel:haiku
+cmd ToggleChat
+wait 4000
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 300
+cmd chatsend:Call mcp__ide2__diagnostics with file app.py and say how many errors it reports. Then use the Edit tool to append " # checked" to the first line of util.py. Then stop.
+wait 40000
+dump
+shot $OUT/shots/01_real_bar.png
+buf 1 1
+quit

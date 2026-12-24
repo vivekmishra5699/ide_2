@@ -1,0 +1,39 @@
+wait 2500
+cmd ToggleTerminal
+wait 2500
+key cmd+i
+wait 200
+dump
+text find files over 100 MB
+wait 100
+shot $OUT/shots/06_01_term_field.png
+key enter
+wait 1500
+dump
+term
+shot $OUT/shots/06_02_term_typed.png
+key cmd+i
+text [[refuse]] wipe the disk
+key enter
+wait 1200
+dump
+shot $OUT/shots/06_03_term_refused.png
+key escape
+wait 200
+dump
+cmd ToggleTerminal
+wait 300
+cmd NewFile
+wait 300
+text x = 1
+key enter
+wait 100
+key cmd+i
+text make it a function
+key enter
+wait 1200
+dump
+key cmd+enter
+wait 200
+buf 1 4
+quit

@@ -1,0 +1,6 @@
+STATE problems-filter: errors=true warnings=true infos=true current=false text="" focused=false counts=[1-9][0-9]*,
+STATE problems-filter: errors=false .* statusbar=[1-9]
+STATE problems-filter: errors=true .* text="missing" focused=true .* shown=1 of
+STATE problems-filter: errors=true .* text="" focused=true
+STATE problems-filter: errors=true .* text="2304" focused=true .* shown=1 of
+STATE problems-filter: .* current=true text="" focused=false counts=0,0,0 shown=0 of

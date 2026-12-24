@@ -1,0 +1,42 @@
+wait 1500
+cmd ToggleChat
+cmd chatsend:[[slow 5]] first
+wait 500
+cmd chatsend:[[ask]] second
+cmd chatsend:[[bash ls]] third
+cmd chatsend:fourth
+wait 200
+dump
+wait 2600
+dump
+cmd chatsend:fifth while the form waits
+wait 300
+dump
+shot $OUT/shots/13_01_form_and_queue.png
+clicknth 0 ChatX(FormSkip
+wait 1200
+dump
+shot $OUT/shots/13_02_card_and_queue.png
+key cmd+alt+z
+wait 1500
+dump
+cmd chatsend:[[slow 8]] long
+wait 400
+cmd chatsend:queued before New
+wait 200
+cmd threads:clear
+wait 800
+dump
+cmd chatsend:[[slow 8]] long again
+wait 400
+cmd chatsend:queued at quit
+wait 200
+cmd ToggleChat
+cmd open:util.py
+text # unsaved at quit
+cmd ToggleChat
+clickzone ChatFocusInput
+text draft at quit
+wait 1500
+dump
+quit

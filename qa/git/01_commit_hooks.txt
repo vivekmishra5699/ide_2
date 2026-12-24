@@ -1,0 +1,37 @@
+wait 1500
+cmd open:app.py
+wait 400
+cmd goto:14:0
+key end
+key enter
+text # FIXME handle discounts
+cmd Save
+wait 300
+cmd FocusSourceControl
+cmd GitStageAll
+wait 700
+clickzone GitFocusCommit
+text Add a discount placeholder
+dump
+shot $OUT/shots/01a-staged.png
+clickzone GitCommit
+wait 2500
+dump
+shot $OUT/shots/01b-hook-failed.png
+cmd git:output
+click 800 450
+cmd goto:15:0
+key cmd+shift+k
+cmd goto:14:0
+key end
+key enter
+text # Discounts are applied by the caller.
+cmd Save
+wait 300
+cmd GitStageAll
+wait 800
+clickzone GitCommit
+wait 2500
+dump
+shot $OUT/shots/01c-committed.png
+quit

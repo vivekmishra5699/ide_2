@@ -1,0 +1,29 @@
+# Side by side: aligned rows (fillers where a side has nothing), word
+# ranges, the mode switch (remembered), next / previous change, the
+# narrow fallback is covered by 01b (1100x800).
+wait 1500
+cmd open:app.py
+wait 500
+cmd GitOpenChanges
+wait 1200
+dump
+shot $OUT/shots/01a-side-by-side.png
+cmd diff:next
+wait 200
+dump
+key alt+f5
+wait 200
+dump
+key shift+alt+f5
+wait 200
+dump
+clickzone DiffTab(Mode(Unified))
+wait 300
+dump
+shot $OUT/shots/01b-unified.png
+clickzone DiffTab(Mode(Split))
+wait 300
+cmd diff:top:0
+wait 200
+dump
+quit

@@ -1,0 +1,22 @@
+# Keystroke cost in the editable work-tree diff of a 6,000-line file: the
+# diff is redone on every edit (`perf[typing-in-diff]`), against typing in
+# the file's own tab (`perf[typing-in-file]`).
+wait 1500
+cmd open:big.py
+wait 500
+cmd goto:2801:0
+key end
+cmd perf:reset
+text # typed in the file
+wait 300
+cmd perf:report:typing-in-file
+cmd GitOpenChanges
+wait 1500
+cmd goto:2801:0
+key end
+cmd perf:reset
+text # typed in the diff
+wait 300
+cmd perf:report:typing-in-diff
+dump
+quit

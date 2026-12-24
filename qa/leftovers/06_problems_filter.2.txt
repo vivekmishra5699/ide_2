@@ -1,0 +1,8 @@
+wait 1500
+cmd open:src/main.ts
+wait 6000
+cmd ToggleProblems
+wait 1500
+dump
+shot $OUT/shots/06_phase2.png
+quit

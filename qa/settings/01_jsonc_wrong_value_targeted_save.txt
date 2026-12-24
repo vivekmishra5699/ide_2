@@ -1,0 +1,11 @@
+wait 1800
+dump
+cmd OpenSettings
+wait 400
+clickzone SettingCat(1)
+wait 300
+shot $OUT/shots/01_page_appearance.png
+cmd qa:setting:minimap
+wait 600
+dump
+quit

@@ -1,0 +1,7 @@
+cmd focus:off
+wait 1500
+cmd open:scripts/sync.py
+wait 2500
+cmd open:src/App.tsx
+wait 3000
+quit

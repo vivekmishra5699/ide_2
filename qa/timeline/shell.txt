@@ -1,0 +1,62 @@
+wait 1200
+cmd ToggleTerminal
+wait 2500
+text echo "Z=[$ZDOTDIR] H=[$HISTFILE] 0=[$0] E=[$QA_ZSHENV] P=[$QA_ZPROFILE] RC=[$QA_RC_COUNT] U=[$IDE2_USER_ZDOTDIR]"
+key enter
+wait 700
+term
+text clear
+key enter
+wait 300
+text ll -d /tmp
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+text qafunc hi
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+text false; echo "st=$?"
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+text zsh -i -c 'echo "nested Z=[$ZDOTDIR] RC=[$QA_RC_COUNT] H=[$HISTFILE]"; whence -w __ide2_precmd qafunc'
+key enter
+wait 1800
+term
+text clear
+key enter
+wait 300
+text whence -w __ide2_precmd; echo "pf=[$precmd_functions] pe=[$preexec_functions] opts=$- "
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+text env | grep IDE2_USER; echo envdone
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+text (exit 3)
+key enter
+wait 500
+term
+text clear
+key enter
+wait 300
+term
+dump
+quit

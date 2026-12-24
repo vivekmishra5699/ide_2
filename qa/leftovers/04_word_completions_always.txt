@@ -1,0 +1,15 @@
+# Item 3 with `"word_completions": "always"`: typing in code lists the
+# TypeScript server's items first and the file's words below them; with
+# "off", plain text gets no list at all (04 phase is the always one; the
+# off case: notes.txt below after switching through the settings hook).
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd goto:11:1
+key enter
+text tot
+wait 2500
+dump
+shot $OUT/shots/04_always.png
+key escape
+quit

@@ -1,0 +1,10 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 12000
+cmd perf:reset
+wait 20000
+cmd perf:report:idle
+dump
+quit

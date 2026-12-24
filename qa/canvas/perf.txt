@@ -1,0 +1,459 @@
+wait 1500
+cmd ToggleCodeCanvas
+wait 15000
+dump
+cmd perf:reset
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 -12 -9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+scroll 800 450 -12 9
+cmd perf:report:far-pan-all-tiles
+shot @OUT@/shots/perf-far.png
+cmd canvas:focus:alpha/app/src/renderer.rs
+wait 800
+cmd perf:reset
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+pinch 840 450 -0.08
+cmd perf:report:pinch-out-near-to-far
+cmd perf:reset
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+pinch 840 450 0.08
+cmd perf:report:pinch-in-far-to-near
+cmd canvas:focus:alpha/app/src/renderer.rs
+wait 800
+cmd canvas:zoom:0.2
+wait 300
+cmd perf:reset
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+cmd perf:report:mid-pan-bars
+cmd canvas:focus:alpha/app/src/renderer.rs
+wait 800
+cmd canvas:zoom:0.1
+wait 300
+cmd perf:reset
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 -25 -20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+scroll 800 450 -25 20
+cmd perf:report:mid-pan-thumbnails
+cmd canvas:focus:alpha/app/src/main.rs
+wait 800
+cmd perf:reset
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 -30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+scroll 800 450 0 30
+cmd perf:report:near-pan-text
+cmd perf:reset
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 -40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+scroll 800 450 40 0
+cmd perf:report:near-scroll-text
+shot @OUT@/shots/perf-near.png
+cmd canvas:fit
+wait 1500
+cmd perf:reset
+wait 3000
+cmd perf:report:idle-3s
+dump
+quit

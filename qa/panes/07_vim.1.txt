@@ -1,0 +1,59 @@
+# vim: :sp splits down, :vs right, ctrl-w h j k l move by direction,
+# ctrl-w H J K L move the pane to an edge, = evens, _ / | maximise,
+# :q closes a pane (its tabs join a neighbour), :only joins all.
+wait 800
+cmd open:alpha.conf
+cmd vim:on
+key escape
+text :sp
+key enter
+wait 200
+dump
+text :vs beta.conf
+key enter
+wait 200
+dump
+key ctrl+w
+text k
+dump
+key ctrl+w
+text j
+dump
+key ctrl+w
+text l
+dump
+key ctrl+w
+text h
+dump
+key ctrl+w
+text l
+key ctrl+w
+text H
+wait 200
+dump
+shot $OUT/shots/07_ctrl_w_H.png
+key ctrl+w
+text =
+dump
+key ctrl+w
+text _
+dump
+key ctrl+w
+text =
+key ctrl+w
+text J
+dump
+key ctrl+w
+text |
+dump
+key ctrl+w
+text =
+text :q
+key enter
+wait 200
+dump
+text :only
+key enter
+wait 200
+dump
+quit

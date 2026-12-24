@@ -1,0 +1,49 @@
+wait 2500
+cmd ToggleChat
+cmd open:app.py
+wait 300
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[multi app.py]] first conversation edits app.py
+wait 2500
+cmd review:hit:1:keep
+wait 400
+dump
+cmd threads:new
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[edit app.py]] second conversation edits the same file
+wait 2500
+dump
+shot $OUT/shots/14_01_second_same_file.png
+cmd threads:switch:0
+wait 500
+dump
+shot $OUT/shots/14_02_first_same_file.png
+cmd line:9
+cmd threads:send:1:[[edit app.py]] the second edits app.py again in the background
+wait 2500
+dump
+shot $OUT/shots/14_03_background_edit_on_screen.png
+cmd threads:switch:1
+wait 500
+dump
+cmd review:hit:1:reject
+wait 400
+dump
+buf 1 1
+cmd threads:switch:0
+wait 500
+cmd SplitEditor
+wait 400
+dump
+shot $OUT/shots/14_04_first_split.png
+cmd review:rejectall
+wait 400
+dump
+buf 1 12
+quit

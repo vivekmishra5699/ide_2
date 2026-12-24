@@ -1,0 +1,41 @@
+# (post-merge QA, LSP_PROJECT=qa/lsp/project-js, LSP_SETTINGS='{"format_on_save": true}',
+# DEBUG_TOOLS=…) ⌘R and F5 save every file first — with format on save each
+# file waits for its formatter, one after the other — and start only when
+# the last is written ("run: waiting for Save All" in the log): the program
+# runs the edited, formatted text of both files ("A 2" "B 2", then the
+# debugger stops in a.js with b.v = 3). Both files are written formatted.
+wait 1500
+cmd open:b.js
+cmd open:a.js
+wait 6000
+cmd open:b.js
+cmd goto:1:23
+key backspace
+text 2
+cmd open:a.js
+cmd goto:2:18
+key backspace
+text 2
+cmd goto:3:0
+text console.log(   "C",3   );
+key enter
+wait 300
+key cmd+r
+wait 4000
+term
+# The terminal has the keyboard after ⌘R: give it back to the editor.
+click 700 300
+cmd open:b.js
+cmd goto:1:23
+key backspace
+text 3
+cmd open:a.js
+cmd dbg:add:4
+key f5
+wait 8000
+cmd dbg:watch:b.v
+wait 800
+dump
+key shift+f5
+wait 1000
+quit

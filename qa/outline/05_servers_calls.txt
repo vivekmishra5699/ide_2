@@ -1,0 +1,57 @@
+wait 1200
+cmd open:src/shapes.ts
+wait 1500
+cmd FocusOutline
+key escape
+wait 6000
+dump
+shot $OUT/shots/05_server_outline.png
+key ctrl+g
+text 58
+key enter
+key cmd+right
+key enter
+text export function extra(n: number): number {
+key enter
+text return n;
+key enter
+text }
+wait 250
+dump
+wait 1500
+dump
+shot $OUT/shots/05_after_edit.png
+key ctrl+g
+text 39
+key enter
+key cmd+left
+key alt+right
+key alt+right
+key alt+right
+key alt+left
+key alt+shift+h
+wait 3000
+dump
+shot $OUT/shots/05_calls_in.png
+clickzone Outline(CallTwisty(1))
+wait 2000
+dump
+clickzone Outline(CallsDirection)
+wait 2500
+dump
+shot $OUT/shots/05_calls_out.png
+clickzone Outline(CallsDirection)
+wait 2500
+clicknth 1 Outline(CallRow(
+wait 1500
+dump
+cmd open:go/shapes.go
+wait 1000
+key ctrl+g
+text 25
+key enter
+key alt+shift+h
+wait 500
+dump
+shot $OUT/shots/05_calls_go.png
+quit

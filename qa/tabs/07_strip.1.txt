@@ -1,0 +1,30 @@
+# The tab strip: titles tinted by the worst problem and git state; same
+# names show their folder; an overflowing strip scrolls with the wheel and
+# keeps the active tab in view.
+wait 800
+cmd open:notes.conf
+cmd open:broken.py
+cmd open:alpha.conf
+cmd open:one/util.conf
+cmd open:two/util.conf
+wait 8000
+dump
+shot $OUT/shots/07_tints.png
+cmd open:beta.conf
+cmd open:gamma.conf
+cmd open:delta.conf
+cmd open:a-rather-long-file-name-one.conf
+cmd open:b-rather-long-file-name-two.conf
+cmd open:c-rather-long-file-name-three.conf
+cmd open:notes.conf
+cmd open:broken.py
+wait 300
+dump
+wheel 900 46 -6
+wait 300
+dump
+shot $OUT/shots/07_scrolled.png
+cmd open:c-rather-long-file-name-three.conf
+wait 300
+dump
+quit

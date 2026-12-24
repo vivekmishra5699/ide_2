@@ -1,0 +1,44 @@
+wait 1500
+cmd open:src/app.js
+wait 300
+cmd goto:12:0
+key shift+down
+key shift+down
+key shift+down
+key shift+down
+key cmd+f
+text cursor
+wait 200
+dump
+shot $OUT/shots/17_find_in_selection.png
+clickzone FindToggleSelection
+wait 100
+dump
+key escape
+cmd goto:12:0
+key shift+down
+key shift+down
+key shift+down
+key shift+down
+key cmd+alt+f
+text cursor
+key tab
+text pos
+key cmd+enter
+wait 200
+buf 1 16
+dump
+key escape
+cmd Undo
+wait 100
+cmd goto:5:18
+key cmd+e
+wait 100
+dump
+key cmd+g
+wait 100
+dump
+key cmd+g
+wait 100
+dump
+quit

@@ -1,0 +1,10 @@
+// Project settings for the qa/settings fixture.
+{
+  "[python]": { "tab_width": 3 },
+  "trim_trailing_whitespace": false,
+  // Refused at project level (could run code / leak):
+  "extension_host": false,
+  "lsp_auto_install": true,
+  "inline_completions": true,
+  "inline_completions_disabled_globs": ["**/fixtures/**"],
+}

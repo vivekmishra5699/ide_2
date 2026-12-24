@@ -1,0 +1,8 @@
+wait 2000
+cmd open:docs/notes.md
+wait 800
+dump
+cmd open:py/app.py
+wait 800
+dump
+quit

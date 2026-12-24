@@ -1,0 +1,62 @@
+# Links in terminal output: ⌘-hover underlines, ⌘-click opens.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+text sh print_links.sh
+key enter
+wait 1500
+term
+cmd term:links
+# ⌘-hover the localhost URL: underlined (hover=Url), hand cursor.
+cmd term:hovertext:localhost:59173
+dump
+shot $OUT/shots/01_hover_localhost.png
+# ⌘-hover the wrapped absolute path: one link across two rows.
+cmd term:hovertext:README
+dump
+shot $OUT/shots/01_hover_wrapped_path.png
+# ⌘-hover a path that names no file: nothing.
+cmd term:hovertext:issing.ts
+dump
+cmd term:mods:none
+# ⌘-click src/a.ts:12:5 → the editor at 12:5.
+cmd term:clicktext:src/a.ts
+wait 400
+dump
+# ⌘-click the Python traceback line → x.py:3.
+clickzone TerminalBody
+cmd term:clicktext:x.py
+wait 400
+dump
+# ⌘-click the Rust location → src/main.rs:5:13.
+clickzone TerminalBody
+cmd term:clicktext:src/main.rs
+wait 400
+dump
+# ⌘-click ./sub/y.py:2 → sub/y.py:2.
+clickzone TerminalBody
+cmd term:clicktext:/sub/y.py
+wait 400
+dump
+# ⌘-click the absolute path (wrapped over two rows) → README.md.
+clickzone TerminalBody
+cmd term:clicktext:README
+wait 400
+dump
+# ⌘-click the non-local URL → the system browser (only recorded in a test).
+clickzone TerminalBody
+cmd term:clicktext:example.com
+wait 300
+dump
+# ⌘-click localhost → browser panel.
+clickzone TerminalBody
+cmd term:clicktext:localhost:59173
+wait 1500
+dump
+shot $OUT/shots/01_after_localhost.png
+# ⌘-click the OSC 8 hyperlink "the admin page" → 127.0.0.1 → browser panel.
+clickzone TerminalBody
+cmd term:clicktext:admin page
+wait 1500
+dump
+quit

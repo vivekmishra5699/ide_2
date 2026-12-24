@@ -1,0 +1,33 @@
+wait 800
+cmd open:src/app.ts
+wait 1500
+cmd open:main.py
+wait 2500
+cmd ToggleTerminal
+wait 1200
+text node server.js
+key enter
+wait 1500
+cmd ShowResourceMeter
+wait 6000
+dump
+clickzone Resource(Act(lsp:typescript, Sleep))
+wait 3500
+dump
+shot @OUT@/sleep.png
+cmd open:src/app.ts
+wait 1200
+dump
+wait 6000
+dump
+cmd goto:6:24
+cmd ShowHover
+wait 3000
+dump
+cmd goto:12:0
+text console.
+wait 3000
+dump
+key escape
+shot @OUT@/wake.png
+quit

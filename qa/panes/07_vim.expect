@@ -1,0 +1,18 @@
+# :sp: a pane below with the same file, focused.
+1 STATE panes: n=2 focused=1 zoom=- tree=col\(0.50: 0, 1\)
+# :vs beta.conf: right of it, showing beta.
+1 STATE panes: n=3 focused=2 zoom=- tree=col\(0.50: 0, row\(0.50: 1, 2\)\)
+1 STATE pane 2: .* shows=beta.conf
+# k → the top pane; j → the left bottom one (overlapping most); l, h.
+1 STATE panes: n=3 focused=0 zoom=-
+1 STATE panes: n=3 focused=1 zoom=-
+# ctrl-w H from the right bottom pane: it goes to the far left, full height.
+1 STATE panes: n=3 focused=2 zoom=- tree=row\(0.50: 2, col\(0.50: 0, 1\)\)
+1 STATE pane 2: rect=284,28,842,876
+# = evens (already even), _ maximises, J moves it to the bottom.
+1 STATE panes: n=3 focused=2 zoom=2
+1 STATE panes: n=3 focused=2 zoom=- tree=col\(0.67: col\(0.50: 0, 1\), 2\)
+1 STATE panes: n=3 focused=2 zoom=2 tree=col
+# :q closes the pane; :only leaves one.
+1 STATE panes: n=2 focused=[01] zoom=-
+1 STATE panes: n=1 focused=0 zoom=- tree=0

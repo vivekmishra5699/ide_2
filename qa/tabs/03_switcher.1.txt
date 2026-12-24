@@ -1,0 +1,48 @@
+# ⌃Tab switcher: the group's tabs by recency; ⌃Tab moves down while ⌃ is
+# held, ⌃⇧Tab up, letting go of ⌃ switches; a quick tap flips between the
+# last two files; Esc cancels; Enter and a click pick too.
+wait 800
+cmd open:alpha.conf
+cmd open:beta.conf
+cmd open:gamma.conf
+cmd type:w
+cmd open:delta.conf
+cmd tabs:rclick:beta.conf
+cmd tabs:menu:Pin Tab
+cmd open:delta.conf
+wait 300
+dump
+key ctrl+tab
+wait 200
+dump
+key ctrl+tab
+wait 300
+shot $OUT/shots/03_switcher.png
+dump
+cmd tabs:release
+wait 200
+dump
+# A quick tap: back to the file before.
+key ctrl+tab
+cmd tabs:release
+wait 200
+dump
+key ctrl+tab
+cmd tabs:release
+wait 200
+dump
+# ⌃⇧Tab starts from the least recent.
+key ctrl+shift+tab
+dump
+key escape
+dump
+# Enter, and the arrows.
+key ctrl+tab
+key down
+key enter
+dump
+key ctrl+tab
+wait 200
+clickzone TabPopup(Row(2))
+dump
+quit

@@ -1,0 +1,22 @@
+# (qa2-nav) Follow-cursor never uses an older text's ranges. OUTLINE_BIG=1:
+# big.ts (20,000 lines, a parse takes ~160 ms after the 150 ms pause). The
+# caret at the start of line 5 (`  }` closing `method0`), the panel shown:
+# `method0@2` selected. Enter: the caret is on line 6, still in `method0`
+# (now lines 2–6); the old ranges have line 6 as the blank line between
+# the methods, i.e. `Widget0@1` — the dump right after the key must still
+# say `method0@2` (before the fix: `Widget0@1` until the parse came), and
+# after the parse `method0@2` with `version=N/N`.
+wait 1200
+cmd open:big/big.ts
+wait 2500
+cmd FocusOutline
+wait 800
+key escape
+cmd goto:5:1
+wait 600
+dump
+key enter
+dump
+wait 1500
+dump
+quit

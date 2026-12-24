@@ -1,0 +1,39 @@
+wait 1800
+cmd open:.env
+wait 300
+key cmd+down
+text EXTRA=1
+cmd settings:ghost
+wait 600
+dump
+shot $OUT/shots/05_env_not_sent.png
+cmd open:app.py
+wait 300
+key cmd+down
+text pri
+wait 900
+key escape
+cmd settings:ghost
+wait 500
+dump
+shot $OUT/shots/05_ghost_in_app_py.png
+cmd open:docs/README.md
+wait 300
+key cmd+down
+text Hello
+cmd settings:ghost
+wait 600
+dump
+cmd open:app.py
+wait 300
+clickzone StatusInlineCompletions
+wait 300
+key cmd+down
+text nt
+wait 900
+key escape
+cmd settings:ghost
+wait 500
+dump
+shot $OUT/shots/05_switched_off.png
+quit

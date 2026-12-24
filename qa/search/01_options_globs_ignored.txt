@@ -1,0 +1,55 @@
+wait 1500
+cmd open:src/app.js
+wait 300
+key cmd+shift+f
+wait 200
+text cursor
+wait 700
+dump
+move 150 600
+shot $OUT/shots/01_any_case.png
+key cmd+alt+c
+wait 500
+dump
+key cmd+alt+c
+key cmd+alt+w
+wait 500
+dump
+shot $OUT/shots/02_whole_word.png
+key cmd+alt+w
+key cmd+alt+r
+key cmd+a
+text curs(or
+wait 400
+dump
+shot $OUT/shots/03_bad_regex.png
+key cmd+a
+text cursor_\w
+wait 500
+dump
+cmd search:filters
+cmd search:include:src
+wait 500
+dump
+cmd search:include:
+cmd search:exclude:*.py, tests
+cmd search:query:cursor
+wait 500
+dump
+cmd search:exclude:
+cmd search:include:./docs
+wait 500
+dump
+cmd search:include:
+cmd search:query:fetchData
+wait 500
+dump
+clickzone Search(ToggleIgnored)
+wait 800
+dump
+shot $OUT/shots/04_ignored_included.png
+cmd search:include:src/{a
+wait 300
+dump
+shot $OUT/shots/05_bad_glob.png
+quit

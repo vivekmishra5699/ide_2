@@ -1,0 +1,23 @@
+wait 1500
+cmd ToggleChat
+wait 6000
+cmd res:show
+cmd res:sample
+wait 3000
+dump
+cmd threads:add
+cmd threads:warm
+wait 6000
+cmd res:sample
+wait 3000
+dump
+cmd threads:add
+cmd threads:warm
+cmd threads:add
+cmd threads:warm
+wait 8000
+cmd res:sample
+wait 3000
+dump
+shot $OUT/shots/01_four_idle_meter.png
+quit

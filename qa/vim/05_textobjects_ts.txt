@@ -1,0 +1,43 @@
+wait 1200
+cmd open:app.ts
+wait 500
+cmd vim:on
+key escape
+text 11Gdaf
+buf 9 12
+text u
+text 16Gcifreturn a * b;
+key escape
+buf 15 17
+text u
+text 5Gfcdaa
+buf 5 5
+text u
+text 5Gf"ciaflag
+key escape
+buf 5 5
+text u
+text 23Gf1daa
+buf 23 23
+text u
+text 3Gdac
+buf 1 4
+text u
+text gg]m
+dump
+text ]m
+dump
+text ]m
+dump
+text [m
+dump
+text ]M
+dump
+text 6Gvif
+dump
+shot $OUT/shots/05_vif.png
+key escape
+text 15Gvaf
+dump
+key escape
+quit

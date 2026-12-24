@@ -1,0 +1,17 @@
+[
+  // The project's own tasks (Zed's shape; VS Code's {"tasks": […]} works too).
+  {
+    "label": "where am I",
+    "command": "echo",
+    "args": ["at=${relativeFile}:${lineNumber}:${columnNumber}", "sel=${selectedText:nothing}", "sym=${symbol}", "zed=$ZED_FILENAME"],
+    "env": { "TASK_GREETING": "hello from ${workspaceFolderBasename}" },
+    "cwd": "src"
+  },
+  {
+    "label": "greet",
+    "command": "echo \"$TASK_GREETING in $(basename $PWD)\"",
+    "env": { "TASK_GREETING": "hi" },
+    "cwd": "pyapp",
+    "use_new_terminal": true
+  }
+]

@@ -1,0 +1,28 @@
+wait 1500
+cmd ToggleChat
+cmd chatsend:[[ask]] which setup?
+wait 800
+dump
+shot $OUT/shots/01_form.png
+clicknth 0 ChatX(FormSubmit
+wait 200
+dump
+clicknth 1 ChatX(FormPick(
+clicknth 2 ChatX(FormPick(
+clicknth 4 ChatX(FormPick(
+clicknth 1 ChatX(FormOther(
+text Search
+wait 200
+dump
+shot $OUT/shots/02_filled.png
+clicknth 0 ChatX(FormSubmit
+wait 800
+dump
+shot $OUT/shots/03_answered.png
+cmd chatsend:[[ask]] again
+wait 800
+clicknth 0 ChatX(FormSkip
+wait 800
+dump
+shot $OUT/shots/04_skipped.png
+quit

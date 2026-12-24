@@ -1,0 +1,5 @@
+echo "CHECK commits: $(git rev-list --count HEAD) (want 2)"
+echo "CHECK hook rewrite in HEAD: $(git show HEAD:src/util.js | sed -n 2p) (want: let count = 0;)"
+echo "CHECK label edit in HEAD: $(git show HEAD:src/util.js | grep -c 'item #') (want 1)"
+echo "CHECK signed (gpgsig header): $(git cat-file -p HEAD | grep -c '^gpgsig') (want 1)"
+echo "CHECK status: [$(git status --porcelain | tr '\n' ' ')] (want empty)"

@@ -1,0 +1,27 @@
+wait 1500
+cmd open:src/App.tsx
+wait 3000
+cmd open:scripts/work.py
+wait 3000
+cmd open:src/App.tsx
+wait 3000
+cmd res:show
+wait 2500
+dump
+shot SHOTS/01_meter_held.png
+cmd open:README.md
+wait 1500
+move 300 200
+wait 1500
+dump
+key cmd+shift+o
+wait 4000
+dump
+key escape
+cmd open:src/App.tsx
+wait 800
+cmd goto:24:1
+text con
+wait 3000
+dump
+quit

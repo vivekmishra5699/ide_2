@@ -1,0 +1,18 @@
+# Panes: math.test.js on the left, pyapp/test_unit.py split to the right
+# (focused). Both gutters show their run marks; a click on the mark of
+# `fails on purpose` (line 15) in the left, unfocused pane gives that pane
+# the focus and runs that test; its result mark shows in the left pane.
+wait 1500
+cmd open:math.test.js
+wait 800
+cmd SplitEditor
+wait 500
+cmd open:pyapp/test_unit.py
+wait 1500
+dump
+shot $OUT/shots/14a_two_panes.png
+clickzone Tests(Gutter(14,
+wait 4000
+dump
+shot $OUT/shots/14b_left_ran.png
+quit

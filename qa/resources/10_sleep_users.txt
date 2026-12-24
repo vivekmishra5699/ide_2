@@ -1,0 +1,72 @@
+wait 800
+cmd open:src/util.ts
+wait 300
+cmd open:src/app.ts
+wait 6000
+cmd res:sleep:typescript
+wait 1500
+cmd goto:12:0
+text con
+wait 6000
+dump
+key escape
+cmd goto:12:0
+key shift+end
+key backspace
+cmd res:sleep:typescript
+wait 1500
+cmd goto:6:24
+cmd ShowHover
+wait 6000
+dump
+key escape
+cmd res:sleep:typescript
+wait 1500
+cmd goto:11:14
+key f12
+wait 6000
+dump
+cmd open:src/app.ts
+cmd res:sleep:typescript
+wait 1500
+move 466 301
+click 466 301 cmd
+wait 6000
+dump
+cmd open:src/app.ts
+cmd res:sleep:typescript
+wait 1500
+cmd goto:6:19
+key shift+f12
+wait 6000
+dump
+key escape
+cmd open:src/app.ts
+cmd res:sleep:typescript
+wait 1500
+cmd goto:10:7
+key f2
+wait 6000
+dump
+key escape
+cmd res:sleep:typescript
+wait 1500
+cmd goto:13:7
+key cmd+.
+wait 6000
+dump
+key escape
+cmd res:sleep:typescript
+wait 1500
+key cmd+shift+o
+wait 6000
+dump
+key escape
+cmd res:sleep:typescript
+wait 1500
+cmd goto:13:22
+key shift+end
+text 5;
+wait 7000
+dump
+quit

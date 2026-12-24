@@ -1,0 +1,40 @@
+# Item 1: unfocused panes keep their last drawing while unchanged. Three
+# panes (main.ts | util.ts on the right | a second view of main.ts below);
+# every change an unfocused pane must show — the focused view's typing in
+# the second view, a problem arriving from the server, the pointer over its
+# gutter, find matches, a theme change, a scroll of the unfocused pane —
+# then a shot. run.sh runs this twice (cache on, then off) and the shots
+# must be identical pixel for pixel.
+wait 1500
+cmd open:src/main.ts
+wait 6000
+cmd SplitEditor
+cmd open:src/util.ts
+cmd panes:focus:0
+cmd SplitEditorDown
+cmd panes:focus:0
+wait 3000
+shot $OUT/shots/01_start.png
+cmd goto:14:1
+text const late: string = 42;
+key enter
+wait 5000
+shot $OUT/shots/02_typed_problem.png
+move 870 300
+wait 500
+shot $OUT/shots/03_hover_unfocused_gutter.png
+move 30 700
+key cmd+f
+text total
+wait 800
+shot $OUT/shots/04_find.png
+key escape
+wait 300
+cmd theme:Light
+wait 800
+shot $OUT/shots/05_theme.png
+scroll 1100 400 -60
+wait 800
+shot $OUT/shots/06_scroll_unfocused.png
+dump
+quit

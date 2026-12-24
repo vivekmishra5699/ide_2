@@ -1,0 +1,11 @@
+# The same project with no extension: the built-in ESLint and Tailwind
+# add-ons serve it (for comparing memory with the extensions' servers).
+wait 2500
+cmd open:src/lint.js
+wait 6000
+cmd open:index.html
+wait 8000
+cmd lsp:hover:5:20
+wait 2500
+dump
+quit

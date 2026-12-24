@@ -1,0 +1,37 @@
+# While Claude drives: the bar at the foot of Run and Debug ("Claude is
+# debugging · loop.py" with Continue / Step / Stop / Take over), the
+# status-bar chip opens Run and Debug, Step steps, Take over answers
+# Claude's waiting call, refuses its next ones and leaves the program
+# running for the user. No Claude CLI involved.
+wait 1500
+cmd open:loop.py
+cmd FocusDebug
+wait 500
+cmd idetool:debug_start:{"file":"loop.py","stop_on_entry":true}
+wait 4000
+dump
+shot @OUT@/bar_paused.png
+clickzone ClaudeDebug(2)
+wait 1500
+dump
+cmd FocusExplorer
+wait 300
+clickzone ClaudeDebug(0)
+wait 500
+dump
+cmd idetool:debug_continue:{"timeout":120}
+wait 1500
+dump
+move 30 300
+wait 200
+shot @OUT@/bar_running.png
+clickzone ClaudeDebug(4)
+wait 800
+dump
+shot @OUT@/after_take_over.png
+cmd idetool:debug_status:{}
+wait 500
+key shift+f5
+wait 1500
+dump
+quit

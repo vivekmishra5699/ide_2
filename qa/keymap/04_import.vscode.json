@@ -1,0 +1,13 @@
+// A VS Code keybindings.json (as VS Code writes it).
+[
+    {
+        "key": "cmd+shift+d",
+        "command": "editor.action.copyLinesDownAction",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+    { "key": "cmd+k cmd+e", "command": "workbench.action.files.save", "when": "editorTextFocus" },
+    { "key": "cmd+i", "command": "-editor.action.triggerSuggest" },
+    { "key": "ctrl+r", "command": "workbench.action.openRecent" },
+    { "key": "cmd+alt+g", "command": "gitlens.showQuickCommitFileDetails" },
+    { "key": "cmd+shift+u", "command": "editor.action.somethingWeLack" }
+]

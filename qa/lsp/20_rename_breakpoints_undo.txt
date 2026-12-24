@@ -1,0 +1,48 @@
+# (acceptance pass; LSP_PROJECT=qa/lsp/project-move) Where the explorer's
+# rename meets the language server and the debugger (one `after_path_moved`
+# for both): breakpoints on util.ts:3 and lib/math.ts:2; util.ts → money.ts
+# moves the breakpoint (`src/money.ts:3`) while tsserver rewrites the import
+# (`./money`); ⌘Z in the explorer moves both back (`src/util.ts:3`,
+# `./util`); the folder src/lib → src/core takes math.ts's breakpoint along
+# (`src/core/math.ts:2`, `./core/math`). Check `grep "STATE dbg bps" log.txt`
+# and the BUF lines.
+wait 1500
+cmd open:src/main.ts
+wait 7000
+cmd open:src/lib/math.ts
+cmd dbg:add:2
+cmd open:src/util.ts
+cmd dbg:add:3
+wait 300
+dump
+cmd RenameFile
+wait 300
+key cmd+a
+text money.ts
+key enter
+wait 4000
+cmd open:src/main.ts
+buf 1 2
+dump
+cmd FocusExplorer
+key cmd+z
+wait 4000
+cmd open:src/main.ts
+buf 1 2
+dump
+# The undo left src/util.ts selected: four rows up is the folder src/lib.
+cmd FocusExplorer
+key up
+key up
+key up
+key up
+dump
+key f2
+key cmd+a
+text core
+key enter
+wait 4000
+cmd open:src/main.ts
+buf 1 2
+dump
+quit

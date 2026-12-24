@@ -1,0 +1,57 @@
+wait 1200
+cmd open:big/big.ts
+wait 2500
+dump
+cmd perf:reset
+key cmd+down
+wait 300
+key cmd+up
+wait 300
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+wait 300
+cmd perf:report:caret-panel-hidden
+cmd bench:type60
+wait 6000
+cmd FocusOutline
+wait 800
+key escape
+dump
+shot $OUT/shots/06_big_panel.png
+cmd perf:reset
+key cmd+down
+wait 300
+key cmd+up
+wait 300
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+key pagedown
+wait 300
+cmd perf:report:caret-panel-shown
+dump
+shot $OUT/shots/06_big_follow.png
+cmd perf:reset
+scroll 150 400 -600
+scroll 150 400 -600
+scroll 150 400 -600
+scroll 150 400 -600
+scroll 150 400 600
+wait 300
+cmd perf:report:panel-scroll
+dump
+shot $OUT/shots/06_big_sticky.png
+cmd bench:type60
+wait 6000
+dump
+quit

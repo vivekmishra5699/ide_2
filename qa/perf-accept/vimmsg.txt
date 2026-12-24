@@ -1,0 +1,13 @@
+cmd focus:off
+wait 800
+cmd open:src/App.tsx
+wait 3000
+cmd vim:on
+key escape
+text :set foo
+key enter
+wait 1000
+dump
+wait 9000
+dump
+quit

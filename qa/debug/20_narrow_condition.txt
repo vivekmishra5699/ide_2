@@ -1,0 +1,34 @@
+# (qa2-nav; IDE2_WINDOW_SIZE=900x900) The inline condition field in a
+# narrow pane: two panes of ~300 px (loop.py | hover.py), the left focused; a
+# right-click in its gutter at line 8 and Add Conditional Breakpoint… open
+# the field under line 8 inside the left pane (`20_condition_narrow.png`:
+# the band stays within the pane, the field under the chips when there is
+# no room beside them — before the fix the band was at least 240 px wide
+# and the field was not drawn at all below 60 px: typing went into an
+# invisible field); typing `n > 4` + Enter
+# gives `loop.py:8 if(n > 4)`. Then a click in the breakpoint lane of the
+# RIGHT, unfocused pane at line 5's row (x 619 = its gutter + 27, y 182)
+# sets `hover.py:5` — the click lands in that pane's file and line.
+wait 1500
+cmd open:loop.py
+wait 1000
+cmd SplitEditor
+wait 500
+cmd open:hover.py
+wait 800
+cmd FocusGroupLeft
+wait 300
+cmd dbg:gutter:8
+wait 300
+cmd dbg:menu:Add Conditional Breakpoint…
+wait 400
+shot @OUT@/20_condition_narrow.png
+text n > 4
+key enter
+wait 300
+dump
+click 619 182
+wait 500
+dump
+shot @OUT@/20_bp_unfocused.png
+quit

@@ -1,0 +1,11 @@
+// Badges (compiled to dist/theme.css, with a source map)
+.badge {
+  color: #fff;
+  background: #7c3aed;
+  border-radius: 999px;
+  padding: 0 8px;
+
+  &.big {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,15 @@
+# (post-merge QA) With QA_SETUP creating `.venv` and `exe.py` (prints
+# sys.executable) and DEBUG tools linked: ⌘R runs it with the project's
+# .venv python; F5 debugs it with the .venv python too; a new terminal
+# opened afterwards is activated.
+wait 2000
+cmd open:exe.py
+wait 500
+key cmd+r
+wait 4000
+term
+key f5
+wait 8000
+term
+dump
+quit

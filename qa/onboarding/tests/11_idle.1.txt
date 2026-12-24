@@ -1,0 +1,10 @@
+wait 3000
+cmd perf:reset
+wait 5000
+cmd perf:report:page
+cmd SetupCheck
+wait 4000
+cmd perf:reset
+wait 5000
+cmd perf:report:sheet
+quit

@@ -1,0 +1,73 @@
+# Drag and drop in the tree: a move with an Undo toast, several entries at
+# once, a folder into itself refused, a collapsed folder opening while
+# hovered (drop target highlighted), ⌥ copying, a drag onto the editor
+# opening the file, and files dropped from Finder (injected: a real Finder
+# drag can't be scripted) copied into the folder under the pointer.
+# Rows: 0 assets 67, 1 docs 89, 2 src 111, 3 app.js 133, 4 notes.txt 155,
+# 5 README.md 177.
+wait 1500
+drag 120 133 120 111
+wait 300
+dump
+#! log moved[\"app.js>src/app.js\"]
+#! log Moved 1 item into src
+shot $OUT/shots/03-moved-undo-toast.png
+clickzone ToastButton
+wait 300
+dump
+#! log selected=Some("app.js") edit=None rows=["assets", "docs", "src", "src/lib", "src/main.py", "src/util.py", "app.js", "notes.txt", "README.md"]
+# Collapse src: rows as above again.
+click 120 111
+# notes.txt and README.md together onto docs.
+click 120 155
+click 120 177 cmd
+drag 120 177 120 89
+wait 300
+dump
+#! log moved[\"notes.txt>docs/notes.txt\", \"README.md>docs/README.md\"]
+#! log Moved 2 items into docs
+# Rows: 0 assets, 1 docs, 2 docs/guide.md 111, 3 docs/notes.txt,
+# 4 docs/README.md, 5 src, 6 app.js 199.
+# docs onto its own child: refused.
+drag 120 89 120 111
+wait 200
+dump
+#! log Can't move a folder into itself
+# Hover: app.js held over the collapsed assets folder opens it.
+press 120 199
+move 120 120
+move 120 70
+wait 900
+dump
+#! log drag=["app.js"]->folder:assets
+#! log "assets/logo.txt"
+shot $OUT/shots/03-drop-highlight.png
+# ⌥ at the drop copies.
+release alt
+wait 300
+dump
+#! exists assets/app.js
+#! exists app.js
+#! log Copied 1 item into assets
+# Rows: 0 assets, 1 assets/app.js, 2 assets/logo.txt, 3 docs, 4 guide.md,
+# 5 notes.txt, 6 README.md, 7 src, 8 app.js 243. Onto the editor: opens.
+drag 120 243 700 400
+wait 400
+dump
+#! log active=[Some(2)] tabs=["docs/README.md@0", "docs/notes.txt@0", "app.js@0"]
+# Dropped from Finder: onto docs/guide.md's row (into docs), below the
+# rows (into the root), onto the editor (opened, not copied).
+cmd explorer:drop:120,155,$OUT/outside/ext.txt
+cmd explorer:drop:120,600,$OUT/outside/extdir
+wait 800
+cmd explorer:drop:700,400,$OUT/outside/ext.txt
+wait 400
+dump
+#! exists docs/ext.txt
+#! exists extdir/inner.txt
+#! missing ext.txt
+#! log not over the tree, opened instead
+#! missing src/app.js
+#! exists docs/notes.txt
+#! exists docs/README.md
+quit

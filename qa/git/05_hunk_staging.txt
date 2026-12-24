@@ -1,0 +1,31 @@
+wait 1500
+cmd open:app.py
+wait 700
+click 800 300
+cmd line:1
+cmd goto:15:4
+key cmd+alt+y
+wait 800
+dump
+key cmd+'
+wait 300
+dump
+shot $OUT/shots/05a-staged-expanded.png
+cmd goto:2:0
+key cmd+alt+shift+y
+wait 800
+dump
+clickzone Unstage)
+wait 800
+dump
+shot $OUT/shots/05b-unstaged.png
+cmd git:hunk:3:stage
+wait 800
+dump
+cmd goto:2:0
+key end
+text  Edited after staging.
+wait 600
+dump
+shot $OUT/shots/05c-partly.png
+quit

@@ -1,0 +1,36 @@
+# Dragging tabs between panes (real mouse events): onto another pane's
+# body (moves there), onto an edge (a new pane on that side), onto a
+# strip (joins it), with alt (a second view; the tab stays), and a file
+# dragged from the explorer onto a pane's edge.
+wait 800
+cmd open:alpha.conf
+cmd open:beta.conf
+cmd open:gamma.conf
+cmd open:delta.conf
+cmd SplitEditor
+wait 200
+dump
+# gamma onto the right pane's middle.
+cmd panes:dragtab:gamma.conf:1121:450
+dump
+# beta onto the right pane's bottom edge: a new pane below it.
+cmd panes:dragtab:beta.conf:1121:865
+dump
+# alpha with alt onto the new pane's tab strip: a second view there.
+cmd panes:dragtab:alpha.conf+alt:1300:470
+dump
+# A tab onto its own pane's middle does nothing.
+cmd panes:dragtab:untitled:560:450
+dump
+# notes.conf dragged from the explorer onto the left pane's left edge,
+# with a look at the drop indicator on the way.
+press 120 200
+move 200 300
+move 290 400
+move 300 450
+shot $OUT/shots/05_drop_zone.png
+release
+wait 300
+dump
+shot $OUT/shots/05_after.png
+quit

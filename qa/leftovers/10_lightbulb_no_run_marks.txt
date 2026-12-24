@@ -1,0 +1,11 @@
+# Item 2 with `"test_gutter": false`: no run marks, so the bulb takes the
+# slot on math.test.ts line 3 (the test's line) too.
+wait 1500
+cmd open:src/math.test.ts
+wait 6000
+cmd goto:3:24
+wait 2500
+zones
+dump
+shot $OUT/shots/10_bulb_on_test_line.png
+quit

@@ -1,0 +1,52 @@
+wait 1500
+cmd open:src/app.js
+wait 200
+cmd open:src/util.py
+wait 300
+key cmd+alt+f
+key cmd+alt+r
+text (\w+)_width = (\d+)
+key tab
+text ${1}_size = $2\t# was $1
+wait 200
+dump
+shot $OUT/shots/12_findbar_regex_replace.png
+key cmd+enter
+wait 200
+buf 1 5
+cmd Undo
+wait 100
+buf 1 5
+key enter
+wait 200
+buf 1 5
+key escape
+cmd Undo
+wait 100
+cmd open:src/app.js
+wait 200
+key cmd+shift+f
+wait 200
+cmd search:regex
+cmd search:query:fetchData\((\w+)\)
+cmd search:replace:loadData($1, { retry: true })
+wait 700
+dump
+move 150 400
+shot $OUT/shots/13_project_replace_preview.png
+clickzone Search(ReplaceAll)
+wait 200
+dump
+shot $OUT/shots/14_project_replace_confirm.png
+clickzone Search(ConfirmReplace)
+wait 1200
+dump
+shot $OUT/shots/15_project_replaced.png
+buf 1 9
+cmd Undo
+wait 200
+buf 1 9
+cmd Redo
+wait 200
+buf 5 6
+quit

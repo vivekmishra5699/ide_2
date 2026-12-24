@@ -1,0 +1,43 @@
+wait 1200
+cmd open:Makefile
+wait 300
+dump
+cmd goto:4:14
+key enter
+text x
+key cmd+]
+buf 4 6
+key cmd+[
+key shift+tab
+buf 5 5
+key cmd+left
+key tab
+key tab
+key backspace
+buf 5 5
+key cmd+s
+wait 300
+dump
+shot $OUT/shots/04_makefile.png
+cmd open:two.js
+wait 400
+dump
+cmd goto:3:4
+key backspace
+buf 3 3
+key tab
+buf 3 3
+cmd goto:3:13
+key enter
+text y
+buf 3 4
+cmd open:lf.txt
+wait 300
+dump
+key tab
+buf 1 1
+cmd open:main.go
+wait 400
+dump
+shot $OUT/shots/04_go.png
+quit

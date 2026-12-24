@@ -1,0 +1,44 @@
+# The right side of the work-tree diff is the file: typing there changes
+# the diff at once, ⌘S writes the file (through its own tab, opened in the
+# background at the first edit, since the file wasn't open), the left side
+# stays as it was. Then an edit made in the file's own tab shows in the
+# diff, and ⌘S from the diff saves it too.
+wait 1500
+cmd FocusSourceControl
+wait 800
+clickzone GitOpen(0)
+wait 1500
+dump
+# A click on new line 26 (row 26 of the right side), 10 cells into the
+# text (x = 913 + 10.2 × 9.6), puts the caret at column 10 (cursor=26:11).
+click 1011 600
+wait 100
+dump
+# A drag on the right side selects (line 26 col 12 → line 27).
+drag 1011 600 1100 620
+wait 100
+dump
+click 1011 600
+key end
+key space
+text # typed in the diff
+wait 300
+dump
+shot $OUT/shots/02a-typed.png
+key cmd+s
+wait 1200
+dump
+# The file's own tab (opened at the first edit): type on line 2 there.
+cmd open:app.py
+wait 300
+cmd goto:2:0
+text # added in the file tab
+wait 200
+cmd PrevTab
+wait 400
+dump
+shot $OUT/shots/02b-from-file-tab.png
+key cmd+s
+wait 1200
+dump
+quit

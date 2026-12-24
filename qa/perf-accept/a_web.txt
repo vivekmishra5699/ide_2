@@ -1,0 +1,39 @@
+cmd focus:off
+wait 800
+cmd open:src/App.tsx
+wait 7000
+cmd goto:3:1
+text const zz: number = "s";
+wait 5000
+dump
+move 560 322
+wait 3000
+dump
+key escape
+move 1000 600
+cmd goto:3:1
+key enter
+key up
+text const q = useSt
+wait 3000
+dump
+key escape
+key enter
+text setTimeout(
+wait 3000
+dump
+key escape
+cmd ToggleTerminal
+wait 3000
+text sleep 2; echo hello-qa-out
+key enter
+wait 5000
+term
+text git add -A && git commit -qm two
+key enter
+wait 4000
+text sleep 2; echo extfile > created_outside.txt; printf '\nappended\n' >> README.md
+key enter
+wait 6000
+dump
+quit

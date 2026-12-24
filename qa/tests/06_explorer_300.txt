@@ -1,0 +1,29 @@
+# Test Explorer on 300 tests (TESTS_PROJECT=the generated big project):
+# the scan finds 30 files × 10 tests; Run All runs them in one
+# `node --test` with the 30 files (over 40 files the runner is left to find
+# them); 30 fail;
+# Run Failed runs just those 30 (30 files, 30 name patterns); the
+# filter and "failed only" narrow the tree; a row click opens the test.
+wait 1500
+cmd FocusTestExplorer
+wait 2500
+dump
+shot $OUT/shots/06a_explorer.png
+clickzone Tests(RunAll)
+wait 12000
+dump
+shot $OUT/shots/06b_after_run.png
+clickzone Tests(RunFailed)
+wait 6000
+dump
+cmd tests:filter:file07
+wait 300
+dump
+clickzone Tests(FailedOnly)
+wait 300
+dump
+clickzone Tests(Row(3))
+wait 1000
+dump
+shot $OUT/shots/06c_failed_only.png
+quit

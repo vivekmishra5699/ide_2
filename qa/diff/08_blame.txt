@@ -1,0 +1,33 @@
+# Blame: the inline blame's card (message, author, date, SHA, Copy SHA,
+# Open Commit opens the commit's diff tab), and Git: Toggle Blame Column
+# (every line's author and age left of the numbers, its own card on hover).
+wait 1500
+cmd open:app.py
+wait 500
+cmd goto:17:0
+wait 1500
+dump
+cmd diff:blamehover:0
+wait 300
+dump
+shot $OUT/shots/08a-card.png
+clickzone DiffTab(BlameCopy)
+wait 200
+dump
+cmd diff:blamehover:0
+wait 300
+clickzone DiffTab(BlameOpen)
+wait 2000
+dump
+shot $OUT/shots/08b-commit-from-blame.png
+cmd PrevTab
+wait 300
+cmd ToggleBlameColumn
+wait 1200
+dump
+shot $OUT/shots/08c-column.png
+cmd diff:blamehover:29
+wait 300
+dump
+shot $OUT/shots/08d-column-card.png
+quit

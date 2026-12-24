@@ -1,0 +1,13 @@
+# Load Coverage File…: the project's lcov.info is offered in a list; Enter
+# loads it; src/calc.js is tinted from it (lines 7 and 13 uncovered).
+wait 1500
+cmd open:src/calc.js
+wait 800
+cmd LoadCoverageFile
+wait 300
+dump
+key enter
+wait 1000
+dump
+shot $OUT/shots/08_lcov.png
+quit

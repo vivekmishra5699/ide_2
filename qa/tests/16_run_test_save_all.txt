@@ -1,0 +1,27 @@
+# (qa2-nav) Run Test waits for Save All, like ⌘R / F5. Run with
+# QA_SETTINGS='{"format_on_save": true}' (tsserver formats JS). Two dirty
+# files: math.test.js line 16 now `add(1, 2)` (so `fails on purpose`
+# passes once that text is on disk) with a bad indent, and src/calc.js
+# with a bad indent. A click on line 15's mark: Save All formats and
+# writes both (one formatter after the other) before node runs, so the
+# test passes (`STATE tests-result … fails on purpose = Passed`) and the
+# files are clean and formatted (`STATE tabs` without `(modified)`).
+wait 1500
+cmd open:src/calc.js
+wait 1500
+cmd goto:2:1
+text      
+cmd open:math.test.js
+wait 2500
+cmd goto:16:30
+key delete
+text 2
+cmd goto:16:1
+text   
+wait 300
+dump
+clickzone Tests(Gutter(14,
+wait 6000
+dump
+term
+quit

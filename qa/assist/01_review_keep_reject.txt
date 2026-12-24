@@ -1,0 +1,44 @@
+wait 3000
+cmd ToggleChat
+cmd open:app.py
+wait 300
+clickzone ChatMenuOpen(Mode)
+wait 200
+clickzone ChatMenuPick(1)
+wait 200
+cmd chatsend:[[multi app.py]]
+wait 2500
+cmd ToggleChat
+cmd open:app.py
+wait 600
+dump
+shot $OUT/shots/01_hunks.png
+cmd line:14
+key end
+text # mine
+wait 300
+dump
+cmd review:hit:1:reject
+wait 300
+buf 1 3
+buf 13 15
+dump
+key cmd+z
+wait 300
+buf 1 3
+buf 13 15
+dump
+key cmd+shift+z
+wait 300
+cmd line:7
+key cmd+alt+enter
+wait 300
+dump
+key alt+f5
+wait 100
+key cmd+alt+backspace
+wait 400
+buf 1 30
+dump
+shot $OUT/shots/01_done.png
+quit

@@ -1,0 +1,52 @@
+# (acceptance pass) The app's own shortcuts that are allowed to run while
+# the terminal has the keyboard still do (the allow-list in `handle_key`):
+# ⌘P / ⇧⌘P open the finder / palette, ⌘B hides the side bar, ⌃` hides and
+# shows the terminal (focused again), ⇧⌃` makes a second terminal and ⇧⌘[
+# cycles back, ⌘F opens the terminal's find bar, ⌘W closes the editor tab
+# behind it; after each the next typed line still reaches the shell.
+# (⌘C / ⌘V are left out: they would touch the real clipboard.)
+wait 2000
+cmd ToggleTerminal
+wait 2500
+key cmd+p
+wait 300
+dump
+key escape
+wait 200
+key cmd+shift+p
+wait 300
+dump
+key escape
+wait 200
+key cmd+b
+wait 200
+dump
+key cmd+b
+key ctrl+`
+wait 300
+dump
+key ctrl+`
+wait 500
+text echo after-toggle
+key enter
+wait 500
+key ctrl+shift+`
+wait 2000
+dump
+key cmd+shift+[
+wait 300
+dump
+key cmd+f
+text after
+wait 300
+dump
+key escape
+key cmd+w
+wait 300
+dump
+text echo still-typing
+key enter
+wait 600
+term
+dump
+quit

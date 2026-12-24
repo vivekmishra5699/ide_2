@@ -1,0 +1,66 @@
+# QA pass after the merge (proj-ts). Expected:
+# 1. Split editors under the map: a click over the other group neither
+#    switches group nor flies the map (cam unchanged, groups focused=1).
+# 2. ⌘-click under the "Editor Esc" close button looks up instead of
+#    closing (visible=true).
+# 3. ⌘-click `console`: its card (lib.dom.d.ts, 2.3 MB) has code (rows>4).
+# 5. (end) ⌘F shows the filter field with a caret and "Type to filter
+#    files" (screenshot); typing filters (filter="vec" matches=1); Esc
+#    clears it, the next Esc closes the map.
+# 4. The TypeScript server put to sleep from the Resources tab stays asleep
+#    (no hover wakes it from a panel); ⌘-click on the map wakes it, says
+#    "Starting the language server…", and the card still comes.
+wait 1200
+cmd open:src/index.ts
+wait 300
+cmd open:src/util/format.ts
+wait 300
+key cmd+\
+wait 300
+cmd open:src/broken.ts
+wait 4000
+key cmd+alt+m
+wait 2000
+cmd canvas:fit
+wait 800
+dump
+click 500 450
+wait 900
+dump
+cmd canvas:focus:src/index.ts
+wait 800
+cmd canvas:cmdclick:src/index.ts:18:4
+wait 4000
+cmd canvas:cards
+click 1330 57 cmd
+wait 600
+dump
+shot @OUT@/shots/qa-cross-console-card.png
+key escape
+wait 300
+key ctrl+shift+m
+wait 1200
+clickzone Resource(Act(lsp:typescript, Sleep))
+wait 2000
+dump
+key cmd+alt+m
+wait 1200
+cmd canvas:focus:src/index.ts
+wait 800
+cmd canvas:cmdclick:src/index.ts:12:29
+wait 300
+dump
+wait 6000
+cmd canvas:cards
+dump
+key cmd+f
+wait 300
+shot @OUT@/shots/qa-cross-cmd-f.png
+text vec
+wait 400
+dump
+key escape
+key escape
+wait 300
+dump
+quit

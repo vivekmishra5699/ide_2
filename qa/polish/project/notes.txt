@@ -1,0 +1,3 @@
+Plain notes for word completions.
+alphabet alphanumeric alpine
+The quick brown fox jumps over the lazy dog.

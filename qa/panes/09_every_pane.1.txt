@@ -1,0 +1,28 @@
+# Every pane is a full editor: with three panes, the two without focus
+# still draw their git change marks and the expanded change, a fold, a
+# breakpoint, a selection, whitespace marks and the ruler, find matches
+# (a second view of the searched file), sticky scroll and the minimap.
+wait 800
+cmd open:alpha.conf
+cmd goto:3:1
+cmd type:CHANGED
+wait 1200
+cmd GitToggleHunk
+cmd fold:12
+cmd goto:5:1
+cmd ToggleBreakpoint
+cmd goto:6:9
+key shift+end
+cmd SplitEditor
+cmd open:data.json
+cmd goto:60:1
+cmd ScrollCursorTop
+cmd panes:focus:0
+cmd SplitEditorDown
+cmd goto:1:1
+key cmd+f
+text local
+wait 600
+dump
+shot $OUT/shots/09_every_pane.png
+quit

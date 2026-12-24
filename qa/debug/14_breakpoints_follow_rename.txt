@@ -1,0 +1,41 @@
+# (post-merge QA) Breakpoints follow their file when it is renamed or
+# moved in the explorer: loop.py (open, conditional + plain breakpoints)
+# renamed to renamed.py; crash.py (closed tab) moved into sub/; F5 on
+# renamed.py stops at its breakpoint; the store (`debug-state.json`) has
+# the new paths.
+wait 1500
+cmd open:crash.py
+cmd dbg:add:3
+cmd CloseTab
+cmd open:loop.py
+cmd FocusDebug
+wait 300
+cmd dbg:add:8
+cmd dbg:cond:9:i > 1
+wait 300
+dump
+cmd RenameFile
+wait 300
+key cmd+a
+text renamed.py
+key enter
+wait 1200
+dump
+cmd open:crash.py
+cmd RenameFile
+wait 300
+key cmd+a
+text sub/crash2.py
+key enter
+wait 1200
+cmd CloseTab
+cmd open:renamed.py
+wait 300
+dump
+shot @OUT@/14_after_rename.png
+key f5
+wait 6000
+dump
+key shift+f5
+wait 1500
+quit

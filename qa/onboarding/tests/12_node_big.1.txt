@@ -1,0 +1,11 @@
+wait 1500
+clickzone Onb(Setup)
+wait 2000
+clickzone Onb(Fix(Node))
+wait 1500
+dump
+shot $OUT/shots/01_running.png
+wait 20000
+dump
+shot $OUT/shots/02_done.png
+quit

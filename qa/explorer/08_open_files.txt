@@ -1,0 +1,97 @@
+# Explorer operations on files that are open (post-merge QA; `#!` file
+# checks run after the script): a moved or
+# renamed open file keeps a usable path (it saves to the new place, opening
+# it again finds the same tab), its breakpoints follow it, a folder move
+# takes its open files along and undo brings them back, a duplicate of an
+# unsaved file copies what is on disk, deleting the file in the preview tab
+# closes that tab.
+# Rows: 0 assets 67, 1 docs 89, 2 src 111, 3 app.js 133, 4 notes.txt 155,
+# 5 README.md 177.
+wait 1500
+# The preview tab's file is moved to the Trash: its tab closes.
+click 120 67
+# 0 assets, 1 assets/logo.txt 89, 2 docs 111, 3 src 133, ...
+click 120 89
+wait 300
+dump
+#! log >preview:logo.txt]
+key cmd+backspace
+wait 300
+dump
+#! missing assets/logo.txt
+#! log tabs=["README.md@0"]
+click 120 67
+# A duplicate of an open file with unsaved text copies the file on disk.
+dclick 120 177
+wait 300
+cmd type:DIRTY-README
+click 120 177
+key cmd+d
+wait 300
+key escape
+wait 300
+#! exists README copy.md
+#! contains README copy.md|# Explorer QA fixture
+#! lacks README copy.md|DIRTY-README
+# notes.txt kept (double click), edited, cut and pasted into src.
+dclick 120 155
+wait 300
+cmd type:DIRTY-NOTES
+click 120 155
+key cmd+x
+click 120 111
+# src expanded: 0 assets, 1 docs, 2 src, 3 src/lib, 4 src/main.py 155,
+# 5 src/notes.txt 177, 6 src/util.py 199, 7 app.js 221, 8 README copy.md,
+# 9 README.md.
+key cmd+v
+wait 400
+dump
+#! log tabs=["README.md@0*", "src/notes.txt@0*"]
+#! nolog notes.txt/ lines=
+# Moving an unsaved file is not a change on disk.
+#! nolog changed on disk
+# Opening it again finds the same tab (no second one); saving writes the
+# new place.
+cmd open:src/notes.txt
+cmd Save
+wait 300
+dump
+#! contains src/notes.txt|DIRTY-NOTES
+#! log tabs=["README.md@0*", "src/notes.txt@0"]
+#! nolog Could not save
+# A breakpoint in app.js follows it into docs (drag).
+cmd open:app.js
+key f9
+dump
+#! log STATE dbg bps=["app.js:1 [Plain]"]
+drag 120 221 120 89
+wait 400
+dump
+#! exists docs/app.js
+#! log STATE dbg bps=["docs/app.js:1 [Plain]"]
+# docs expanded: 0 assets, 1 docs, 2 docs/app.js, 3 docs/guide.md, 4 src
+# 155, 5 src/lib, 6 src/main.py 199, 7 src/notes.txt, 8 src/util.py, ...
+# main.py kept and edited, then its folder src moved into assets: the tab
+# follows (assets/src/main.py) and saves there; ⌘Z moves it back.
+dclick 120 199
+wait 300
+cmd type:DIRTY-MAIN
+drag 120 155 120 67
+wait 400
+dump
+#! log tabs=["README.md@0*", "assets/src/notes.txt@0", "docs/app.js@0", "assets/src/main.py@0*"]
+#! nolog main.py/ lines=
+cmd Save
+wait 300
+dump
+#! log "Saved main.py"
+click 120 67
+key cmd+z
+wait 400
+dump
+#! exists src/main.py
+#! missing assets/src
+# Saved at assets/src/main.py, then moved back with its folder.
+#! contains src/main.py|DIRTY-MAIN
+#! log tabs=["README.md@0*", "src/notes.txt@0", "docs/app.js@0", "src/main.py@0"]
+quit

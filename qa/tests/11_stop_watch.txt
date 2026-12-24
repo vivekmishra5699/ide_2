@@ -1,0 +1,22 @@
+# Stop cancels a run: a 20 s test runs (status chip "Running tests"),
+# Stop Test Run (Ctrl+C to its terminal) ends it within a second or two.
+# Watch mode: math.test.js's tests run again each time it is saved.
+wait 1500
+cmd open:slow.test.js
+wait 1200
+clickzone Tests(Gutter(2,
+wait 2500
+dump
+cmd StopTestRun
+wait 2500
+term
+dump
+cmd open:math.test.js
+wait 1000
+cmd ToggleTestWatch
+cmd goto:27:1
+text // touched
+cmd Save
+wait 4000
+dump
+quit

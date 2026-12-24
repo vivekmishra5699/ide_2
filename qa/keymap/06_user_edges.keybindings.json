@@ -1,0 +1,13 @@
+﻿// Edge cases of the user's file (qa2-app). The file starts with a BOM.
+[
+  // A plain letter: typing, never a shortcut (the file says so).
+  { "key": "a", "command": "workbench.action.files.save" },
+  // A chord whose first stroke is also a single-stroke binding (⌘E, Use
+  // Selection for Find): ⌘E becomes the chord's prefix.
+  { "key": "cmd+e cmd+e", "command": "editor.action.deleteLines" },
+  // A context default removed: ⌘K in a focused terminal no longer clears.
+  { "key": "cmd+k", "command": "-workbench.action.terminal.clear", "when": "terminalFocus" },
+  // A default removed, then added back on the same key.
+  { "key": "shift+cmd+k", "command": "-editor.action.deleteLines" },
+  { "key": "shift+cmd+k", "command": "editor.action.deleteLines" },
+]

@@ -1,0 +1,41 @@
+wait 1500
+cmd search:smartcase:off
+cmd open:src/app.js
+wait 300
+key ctrl+shift+f
+wait 200
+text cursor
+wait 700
+dump
+shot $OUT/shots/21_quick_finder.png
+key down
+key down
+key down
+wait 100
+dump
+key enter
+wait 400
+dump
+key ctrl+shift+f
+wait 400
+dump
+key cmd+enter
+wait 600
+dump
+cmd search:query:Cursor
+wait 500
+dump
+cmd OpenSettings
+wait 300
+text smart case
+wait 300
+shot $OUT/shots/22_smart_case_setting.png
+key escape
+cmd search:smartcase:on
+cmd search:query:Cursor
+wait 500
+dump
+cmd search:query:cursor
+wait 500
+dump
+quit

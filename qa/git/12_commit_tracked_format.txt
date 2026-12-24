@@ -1,0 +1,25 @@
+# Post-merge QA: "Commit Tracked" saves every unsaved file first, and Save
+# All now waits on each file's formatter (format on save) — the commit must
+# wait for those saves, or it commits what was on disk before them.
+wait 1500
+cmd open:src/util.js
+wait 5000
+cmd goto:10:0
+cmd type:/* saved edit */ 
+cmd Save
+wait 2500
+cmd goto:11:0
+cmd type:/* edited util */ 
+cmd open:src/two.js
+cmd goto:1:0
+cmd type:/* edited two */ 
+wait 300
+cmd FocusSourceControl
+wait 600
+clickzone GitFocusCommit
+text Commit both edits
+clickzone GitCommit
+wait 6000
+dump
+shot $OUT/shots/12-after-commit.png
+quit

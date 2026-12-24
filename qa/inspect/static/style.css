@@ -1,0 +1,49 @@
+body {
+  background: #111;
+  color: #ddd;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 16px;
+}
+
+.top h1 {
+  margin: 0 0 4px;
+}
+
+.card {
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.prices td,
+.prices th {
+  padding: 4px 12px;
+  text-align: left;
+}
+
+.price {
+  font-family: ui-monospace, monospace;
+  color: #7dd3fc;
+}
+
+.price.sale {
+  color: #fbbf24;
+}
+
+.list .second {
+  font-weight: bold;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+@media (min-width: 200px) {
+  .btn:hover {
+    background: #2563eb;
+  }
+}

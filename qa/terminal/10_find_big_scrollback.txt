@@ -1,0 +1,28 @@
+# (post-merge QA) ⌘F over a full scrollback (10,000 lines of 135 columns).
+# `ms=` in `STATE termfind` is the last search's time. A search slower than
+# 12 ms makes the next keystrokes wait for a 90 ms pause in the typing
+# (keys are not held up by one full search each); with more matches than
+# the 5000 kept, the newest ones (next to the prompt) are the ones found.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+text for i in $(seq 1 12000); do echo "row $i lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna"; done; echo "last needle"
+key enter
+wait 9000
+key cmd+f
+text d
+dump
+# Typed quickly: one search after the pause, not one per key.
+text olor
+dump
+wait 300
+dump
+# Over 5000 matches: the current one is in the newest rows (at=-1… or 0…).
+text zz
+wait 300
+dump
+key cmd+a
+text needle
+wait 300
+dump
+quit

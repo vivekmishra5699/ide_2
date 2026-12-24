@@ -1,0 +1,5 @@
+# alpha is not in the session any more; reopening it brings back its folds.
+wait 1000
+cmd open:alpha.conf
+dump
+quit

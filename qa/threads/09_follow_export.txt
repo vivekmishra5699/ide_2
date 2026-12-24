@@ -1,0 +1,27 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd ClaudeFollowAgent
+cmd chatsend:[[edit app.py]] Follow me to app.py
+wait 900
+dump
+shot $OUT/shots/01_followed_to_app.png
+key cmd+y
+wait 700
+cmd threads:new
+cmd chatsend:Second conversation in front
+wait 600
+cmd threads:send:0:[[edit src/util.py]] background edit asks
+wait 900
+dump
+shot $OUT/shots/02_background_ask_no_jump.png
+cmd threads:switch:0
+wait 500
+dump
+shot $OUT/shots/03_review_tab_on_switch.png
+cmd ClaudeExportConversation
+wait 400
+dump
+buf 1 30
+shot $OUT/shots/04_export.png
+quit

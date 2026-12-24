@@ -1,0 +1,30 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:[[slow 6]] The first conversation is shown
+cmd threads:new
+wait 200
+cmd chatsend:[[bash ls -la]] The second asks to run a command
+wait 1200
+cmd threads:switch:0
+wait 400
+dump
+shot $OUT/shots/01_waiting_in_background.png
+clickzone Threads(Chip)
+wait 400
+dump
+shot $OUT/shots/02_brought_forward.png
+key cmd+y
+wait 800
+dump
+cmd chatsend:[[ide browser_read {}]] front may use the browser
+wait 900
+cmd threads:send:0:[[ide browser_read {}]] background may not
+wait 900
+cmd threads:send:0:[[ide diagnostics {}]] diagnostics always works
+wait 900
+cmd threads:send:0:[[perm mcp__ide2__debug_start]] nor ask for the debugger
+wait 900
+dump
+shot $OUT/shots/03_after.png
+quit

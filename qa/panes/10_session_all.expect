@@ -1,0 +1,24 @@
+# Phase 1: six panes, zen on; the last pane holds only the Project Diff.
+1 STATE zen: on=true
+1 STATE tabstrip: .*pin:beta.conf
+1 STATE tabstrip: .*preview:notes.conf
+1 STATE tabstrip: .* g5\[>Uncommitted Changes\]
+1 STATE pdf: id=\d+ file=guide.pdf visible=true
+# Phase 2: zen mode is kept across a restart (zenMode.restore, accept2),
+# and leaving it brings back the side bar it hid (zen mode never wrote it
+# to the settings); the pin, the preview,
+# the PDF tab (it was dropped from the session), the unsaved delta.conf in
+# two panes and the diff's unsaved edit (in gamma.conf's own tab) are
+# back; the Project Diff's pane does not come back empty.
+2 STATE zen: on=true centered=false sidebar=false
+2 STATE zen: on=false centered=false sidebar=true
+2 STATE hotexit: restored .*delta.conf
+2 STATE hotexit: restored .*gamma.conf
+2 STATE tabstrip: .*pin:beta.conf
+2 STATE tabstrip: .*preview:notes.conf
+2 STATE tabstrip: .*guide.pdf
+2 STATE tabstrip: .*delta.conf\*.*delta.conf\*
+2 STATE tabstrip: .*gamma.conf\*
+2 STATE pdf: id=\d+ file=guide.pdf visible=true
+2 !STATE pane \d+: .*tabs=0
+2 !Uncommitted Changes

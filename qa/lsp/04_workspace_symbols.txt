@@ -1,0 +1,28 @@
+wait 1500
+cmd open:src/main.ts
+wait 7000
+key cmd+t
+wait 300
+shot $OUT/shots/04_ws_empty.png
+dump
+text Squ
+wait 1500
+dump
+shot $OUT/shots/04_ws_squ.png
+key backspace
+key backspace
+key backspace
+text area
+wait 1500
+dump
+shot $OUT/shots/04_ws_area.png
+key down
+key enter
+wait 800
+dump
+key cmd+t
+text formatPr
+key enter
+wait 1500
+dump
+quit

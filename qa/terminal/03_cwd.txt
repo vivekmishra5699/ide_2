@@ -1,0 +1,23 @@
+# Paths resolve against the terminal's working directory: the shell's own
+# directory (after `cd sub`), then what the shell reports with OSC 7.
+wait 2000
+cmd ToggleTerminal
+wait 2500
+text cd sub && clear && echo "y.py:2:1 is only in sub/"
+key enter
+wait 1500
+term
+dump
+cmd term:clicktext:y.py
+wait 400
+dump
+clickzone TerminalBody
+# OSC 7 says the shell is in src/: `a.ts:3` resolves there.
+text cd .. && clear && printf '\033]7;file://host$PROJ/src\a' && echo "a.ts:3 resolves through OSC 7"
+key enter
+wait 1500
+term
+cmd term:clicktext:a.ts
+wait 400
+dump
+quit

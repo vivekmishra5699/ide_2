@@ -1,0 +1,50 @@
+# PDF viewer: guide.pdf from Go to File opens in a tab (not as text) shown
+# by a native web view over the editor area; WebKit loaded it as a PDF
+# (STATE pdf … report=[probe {"type":"application/pdf"…}]); a snapshot of
+# the view (shots/pdf_view.png) shows the page; zoom changes the page zoom;
+# find selects text in the document; with the find bar open the view starts
+# below it; the view hides under the palette and
+# comes back; a split shows it in the pane; closing the tab removes it.
+cmd open:src/long.py
+wait 800
+key cmd+p
+text guide.pdf
+wait 400
+key enter
+wait 2500
+cmd polish:pdf:probe
+wait 800
+dump
+cmd polish:pdf:shot:$OUT/shots/pdf_view.png
+wait 1500
+shot $OUT/shots/pdf_tab.png
+key cmd+=
+key cmd+=
+wait 300
+cmd polish:pdf:find:lighthouse
+wait 800
+cmd polish:pdf:find:nothing-here
+wait 800
+dump
+# (post-merge QA) The find bar over the PDF: the view starts below it (it
+# hid the bar, drawn on the GPU surface underneath).
+key cmd+f
+wait 300
+dump
+key escape
+wait 300
+key cmd+shift+p
+wait 300
+dump
+key esc
+wait 300
+cmd SplitEditor
+wait 800
+dump
+cmd JoinEditorGroups
+wait 300
+dump
+cmd CloseTab
+wait 400
+dump
+quit

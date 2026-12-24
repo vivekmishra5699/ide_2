@@ -1,0 +1,18 @@
+# Run with PROJ_SRC=qa/tests/project and IDE2_WINDOW_SIZE=1280x800 / 900x700:
+# the tests chip and the conversations summary side by side in the status bar.
+wait 1500
+cmd open:math.test.js
+wait 1200
+cmd RunAllTests
+wait 7000
+cmd ToggleChat
+wait 300
+cmd chatsend:[[slow 25]] a busy conversation
+cmd threads:new
+cmd chatsend:[[bash ls]] one waiting for you
+wait 1500
+cmd ToggleChat
+wait 400
+dump
+shot $OUT/shots/01_statusbar.png
+quit

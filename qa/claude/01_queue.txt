@@ -1,0 +1,25 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:[[slow 10]] first turn
+wait 700
+cmd chatsend:second message
+cmd chatsend:third message
+wait 300
+dump
+shot $OUT/shots/01_queue.png
+clickzone ChatX(QueueEdit(1))
+wait 200
+dump
+cmd chatx:type:third message, edited
+key enter
+wait 200
+dump
+clickzone ChatX(QueueRemove(0))
+wait 200
+dump
+shot $OUT/shots/02_after_edit_remove.png
+wait 4500
+dump
+shot $OUT/shots/03_flushed.png
+quit

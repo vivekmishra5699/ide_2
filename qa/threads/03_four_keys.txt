@@ -1,0 +1,46 @@
+wait 1500
+cmd ToggleChat
+wait 300
+cmd chatsend:[[slow 12]] Profile the checkout path
+key cmd+n
+cmd chatx:type:[[slow 12]] Add a cache to total()
+key enter
+key cmd+n
+cmd chatx:type:[[slow 30]] Explain slugify
+key enter
+key cmd+n
+cmd chatx:type:[[slow 12]] Review src/util.py
+key enter
+wait 1500
+dump
+shot $OUT/shots/01_four_working.png
+key cmd+shift+]
+wait 200
+dump
+key cmd+shift+[
+wait 200
+key cmd+shift+[
+wait 200
+dump
+cmd threads:rename:1:Cache for total()
+cmd threads:collapse
+wait 200
+shot $OUT/shots/02_collapsed.png
+cmd threads:collapse
+cmd threads:notify-click:0
+wait 300
+dump
+cmd ToggleChat
+wait 300
+shot $OUT/shots/03_panel_hidden_chip.png
+clickzone Threads(Chip)
+wait 300
+dump
+wait 4500
+dump
+shot $OUT/shots/04_four_done.png
+cmd threads:close:3
+wait 300
+dump
+shot $OUT/shots/05_closed_one.png
+quit

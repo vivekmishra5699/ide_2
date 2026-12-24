@@ -1,0 +1,5 @@
+wait 1000
+cmd open:crlfcheck.conf
+buf 1 1
+dump
+quit
