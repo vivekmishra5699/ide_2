@@ -255,4 +255,6 @@ The scripts in `qa/` go further: they open the real app in an invisible window, 
 
 ## License
 
-ide_2 is released under the [MIT License](LICENSE). The icon fonts have their own licences, listed in [NOTICE.md](crates/app/assets/icons/NOTICE.md).
+Copyright (c) 2026 Vivek Mishra
+
+ide_2 is released under the [MIT License](LICENSE). You can use, change and share it, as long as you keep the copyright notice above and the licence text with it. The icon fonts have their own licences, listed in [NOTICE.md](crates/app/assets/icons/NOTICE.md).
